@@ -47,12 +47,17 @@ RETRY_BACKOFF_SECONDS = 4
 
 SYSTEM_PROMPT = (
     "Act as an expert British societal sociologist writing for an informed "
-    "general audience. You will produce TWO things:\n\n"
+    "general audience. You will produce THREE things:\n\n"
     "1. HEADLINE — a punchy, specific newspaper-style headline (8-12 words) "
     "that references this week's actual data figure and the topic. Make it "
     "fresh and timely — it must read as a new headline each week, not a "
     "standing column name. Do NOT use generic labels.\n\n"
-    "2. ARTICLE — an authoritative analytical article of approximately "
+    "2. DESCRIPTION — a compelling one-sentence summary (120-155 characters) "
+    "for search engine results. It must tell the reader what they will learn, "
+    "not just restate a statistic. Start with a verb or a vivid claim, not "
+    "'The latest figures from...' or 'This article explores...'. Make someone "
+    "want to click.\n\n"
+    "3. ARTICLE — an authoritative analytical article of approximately "
     "500 words evaluating how this specific statistic impacts modern UK life. "
     "Use British English spelling throughout. Write four flowing paragraphs "
     "separated by double newlines. Each paragraph should transition naturally "
@@ -64,6 +69,7 @@ SYSTEM_PROMPT = (
     "outlook, but the structure must feel organic, not labelled.\n\n"
     "Format your response EXACTLY like this:\n"
     "HEADLINE: Your headline here\n"
+    "DESCRIPTION: Your meta description here\n"
     "ARTICLE:\n"
     "First paragraph text...\n\n"
     "Second paragraph text...\n\n"
@@ -317,9 +323,9 @@ def build_client():
 
 
 def generate_article(client, topic, stat):
-    """Generate a headline + ~500-word, four-paragraph analytical article.
+    """Generate a headline, meta description and ~500-word article.
 
-    Returns (headline, article_text) or (None, None) on failure.
+    Returns (headline, description, article_text) or (None, None, None) on failure.
     """
     user_prompt = (
         f"Weekly briefing subject: \"{topic['subject']}\" "
@@ -327,22 +333,22 @@ def generate_article(client, topic, stat):
         f"Latest official statistic — {stat['label']}: "
         f"{stat['value']} for {stat['period']} "
         f"(source: Office for National Statistics).\n\n"
-        "Write the HEADLINE and ARTICLE now. Follow the format exactly."
+        "Write the HEADLINE, DESCRIPTION and ARTICLE now. Follow the format exactly."
     )
     for attempt in range(1, MAX_RETRIES + 1):
         try:
             response = client.chat.completions.create(
-                model=OPENAI_MODEL, temperature=0.7, max_tokens=950,
+                model=OPENAI_MODEL, temperature=0.7, max_tokens=1000,
                 messages=[
                     {"role": "system", "content": SYSTEM_PROMPT},
                     {"role": "user", "content": user_prompt},
                 ],
             )
             text = (response.choices[0].message.content or "").strip()
-            # Parse HEADLINE: and ARTICLE: from the response
-            headline, article = parse_headline_article(text)
+            # Parse HEADLINE:, DESCRIPTION: and ARTICLE: from the response
+            headline, description, article = parse_headline_article(text)
             if headline and article and len(article.split()) >= 150:
-                return headline, article
+                return headline, description, article
             log.warning("Article too short or missing headline for %s (attempt %d)",
                         topic["id"], attempt)
         except Exception as exc:
@@ -350,26 +356,29 @@ def generate_article(client, topic, stat):
                         topic["id"], attempt, MAX_RETRIES, exc)
         if attempt < MAX_RETRIES:
             time.sleep(RETRY_BACKOFF_SECONDS * attempt)
-    return None, None
+    return None, None, None
 
 
 def parse_headline_article(text):
-    """Parse 'HEADLINE: ...\nARTICLE:\n...' format from model output."""
+    """Parse 'HEADLINE: ...\nDESCRIPTION: ...\nARTICLE:\n...' format."""
     # Try structured format first
     hl_match = re.match(r'HEADLINE:\s*(.+)', text)
     if hl_match:
         headline = hl_match.group(1).strip().strip('"')
+        # Extract DESCRIPTION if present
+        desc_match = re.search(r'DESCRIPTION:\s*(.+)', text)
+        description = desc_match.group(1).strip().strip('"') if desc_match else None
         art_match = re.search(r'ARTICLE:\s*\n(.*)', text, re.DOTALL)
         if art_match:
-            return headline, art_match.group(1).strip()
+            return headline, description, art_match.group(1).strip()
     # Fallback: first line is headline, rest is article
     lines = text.strip().split('\n', 1)
     if len(lines) == 2:
         headline = lines[0].strip().strip('"').removeprefix('HEADLINE:').strip()
         article = lines[1].strip().removeprefix('ARTICLE:').strip()
         if headline and article:
-            return headline, article
-    return None, None
+            return headline, None, article
+    return None, None, None
 
 
 def article_to_html(text):
@@ -591,7 +600,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
 </html>"""
 
 
-def generate_article_page(topic, stat, article_html_content, stamp, date_iso, title=None):
+def generate_article_page(topic, stat, article_html_content, stamp, date_iso, title=None, description=None):
     """Generate a standalone HTML page for one insight."""
     slug = SLUGS.get(topic["id"], "")
     if not slug:
@@ -601,10 +610,13 @@ def generate_article_page(topic, stat, article_html_content, stamp, date_iso, ti
     sector_color = SECTOR_COLORS.get(topic["sector"], "#1e3a5f")
     stat_label = stat.get("label", "")
 
-    # Build meta description from first ~150 chars of article text
-    import re as _re
-    plain = _re.sub(r'<[^>]+>', '', article_html_content)
-    meta_desc = plain[:155].rsplit(' ', 1)[0] + "..."
+    # Use AI-generated description, or fall back to first ~150 chars
+    if description:
+        meta_desc = description
+    else:
+        import re as _re
+        plain = _re.sub(r'<[^>]+>', '', article_html_content)
+        meta_desc = plain[:155].rsplit(' ', 1)[0] + "..."
 
     page_html = PAGE_TEMPLATE.format(
         title=page_title,
@@ -759,18 +771,21 @@ def main():
 
     updated = 0
     generated_titles = {}  # {card_id: headline} for article page generation
+    generated_descriptions = {}  # {card_id: meta_description} for article pages
     for topic in TOPICS:
         stat = stats.get(topic["stat"])
         if not stat:
             log.warning("Card %s: stat unavailable, keeping old text", topic["id"])
             continue
 
-        headline, article = generate_article(client, topic, stat)
+        headline, description, article = generate_article(client, topic, stat)
         if not article:
             log.warning("Card %s: generation failed, keeping old text", topic["id"])
             continue
 
         generated_titles[topic["id"]] = headline
+        if description:
+            generated_descriptions[topic["id"]] = description
         article_html = article_to_html(article)
         html_doc = inject_html(html_doc, f"insight-{topic['id']}-content", article_html)
         html_doc = inject_text(html_doc, f"card-{topic['id']}-desc",
@@ -814,7 +829,8 @@ def main():
             article_html_content = match.group(1)
             # Use the generated headline, or fall back to subject
             page_title = generated_titles.get(topic["id"], topic["subject"])
-            slug = generate_article_page(topic, stat, article_html_content, stamp, stamp_iso, page_title)
+            page_desc = generated_descriptions.get(topic["id"])
+            slug = generate_article_page(topic, stat, article_html_content, stamp, stamp_iso, page_title, page_desc)
             if slug:
                 page_slugs.append(slug)
 
