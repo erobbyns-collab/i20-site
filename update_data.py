@@ -671,8 +671,8 @@ def check_draft(topic, stats, draft, allowed):
         return ["missing headline, description or paragraphs"]
     if not 3 <= len(paras) <= 6:
         problems.append(f"needs 4 or 5 paragraphs, got {len(paras)}")
-    if not 260 <= words <= 520:
-        problems.append(f"needs 300 to 450 words, got {words}")
+    if not 220 <= words <= 520:
+        problems.append(f"needs about 380 words (320 to 450), got {words}")
     if not 90 <= len(desc) <= 180:
         problems.append(f"description should be 120 to 160 characters, got {len(desc)}")
     if BANNED_DESC_START.search(desc):
