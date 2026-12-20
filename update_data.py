@@ -1,24 +1,44 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-update_data.py — i20.co.uk weekly content pipeline (v2).
+update_data.py — i20.co.uk content pipeline (v3).
 
-Runs unattended every Monday via GitHub Actions:
-  1. FETCH  — pulls latest ONS CSV time series data.
-  2. CHART  — generates coloured area charts from historical data (matplotlib).
-  3. WRITE  — sends figures + topic to gpt-4o-mini for ~500-word analysis.
-  4. INJECT — rewrites index.html article bodies, card teasers and timestamp.
-  5. SAVE   — atomic write so a crash never corrupts the live site.
+Runs every weekday morning via GitHub Actions:
+
+  1. FETCH    Latest Office for National Statistics (ONS) time series for each
+              tracked topic. Every topic has its own statistic that actually
+              measures it.
+  2. DETECT   A topic gets a new article only when ONS has published a newer
+              period than the last one i20 wrote about. On most days nothing is
+              new and the script exits without touching the site.
+  3. WRITE    gpt-4o-mini drafts the article from a fact sheet computed here.
+              Every number in the draft is checked against that fact sheet, and
+              a draft that cites anything else is rejected and rewritten.
+  4. PUBLISH  Each article gets its own permanent page that is never
+              overwritten. Topic pages, the homepage, sitemap and RSS feed are
+              rebuilt from the archive in _pipeline/articles.json (the leading
+              underscore keeps that folder off the public site).
+
+Usage:
+  python update_data.py             normal run (fetch, publish anything new)
+  python update_data.py --rebuild   regenerate every page from the archive,
+                                    without fetching or writing anything new
+                                    (use after changing a template)
+
+Set I20_FAKE_WRITER=1 to test without an OpenAI key (writes placeholder text).
 """
 
 from __future__ import annotations
 
 import csv
+import email.utils
 import html
 import io
+import json
 import logging
 import os
 import re
+import shutil
 import sys
 import tempfile
 import time
@@ -30,433 +50,929 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import requests
-from openai import OpenAI
 
 # --------------------------------------------------------------------------
-# Configuration
+# Paths and settings
 # --------------------------------------------------------------------------
 
-INDEX_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "index.html")
-CHARTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts")
+ROOT = os.path.dirname(os.path.abspath(__file__))
+ARCHIVE_FILE = os.path.join(ROOT, "_pipeline", "articles.json")
+INSIGHTS_DIR = os.path.join(ROOT, "insights")
+CHARTS_DIR = os.path.join(ROOT, "charts")
+SITE = "https://i20.co.uk"
 
 OPENAI_MODEL = "gpt-4o-mini"
 OPENAI_TIMEOUT_SECONDS = 90
-HTTP_TIMEOUT_SECONDS = 20
+HTTP_TIMEOUT_SECONDS = 25
 MAX_RETRIES = 3
 RETRY_BACKOFF_SECONDS = 4
+GA_ID = "G-KFDVTZ9X7M"
 
-SYSTEM_PROMPT = (
-    "Act as an expert British societal sociologist writing for an informed "
-    "general audience. You will produce THREE things:\n\n"
-    "1. HEADLINE — a punchy, specific newspaper-style headline (8-12 words) "
-    "that references this week's actual data figure and the topic. Make it "
-    "fresh and timely — it must read as a new headline each week, not a "
-    "standing column name. Do NOT use generic labels.\n\n"
-    "2. DESCRIPTION — a compelling one-sentence summary (120-155 characters) "
-    "for search engine results. It must tell the reader what they will learn, "
-    "not just restate a statistic. Start with a verb or a vivid claim, not "
-    "'The latest figures from...' or 'This article explores...'. Make someone "
-    "want to click.\n\n"
-    "3. ARTICLE — an authoritative analytical article of approximately "
-    "500 words evaluating how this specific statistic impacts modern UK life. "
-    "Use British English spelling throughout. Write four flowing paragraphs "
-    "separated by double newlines. Each paragraph should transition naturally "
-    "into the next — do NOT begin any paragraph with stock phrases like "
-    "'Looking ahead', 'In conclusion', 'Moving forward', 'Turning to', or "
-    "'It is worth noting'. Vary your openings: use concrete observations, "
-    "rhetorical questions, historical comparisons, or striking details. "
-    "The article should move from context to evidence to implications to "
-    "outlook, but the structure must feel organic, not labelled.\n\n"
-    "Format your response EXACTLY like this:\n"
-    "HEADLINE: Your headline here\n"
-    "DESCRIPTION: Your meta description here\n"
-    "ARTICLE:\n"
-    "First paragraph text...\n\n"
-    "Second paragraph text...\n\n"
-    "Third paragraph text...\n\n"
-    "Fourth paragraph text..."
-)
-
-# ONS CSV download — stable public endpoint.
 ONS_CSV = "https://www.ons.gov.uk/generator?format=csv&uri={uri}"
 
-STAT_SOURCES = {
-    "cpih_inflation": {
-        "label": "CPIH annual inflation rate (%)",
-        "uri": "/economy/inflationandpriceindices/timeseries/l55o/mm23",
-    },
-    "unemployment": {
-        "label": "UK unemployment rate, ages 16+ (%)",
-        "uri": "/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
-    },
-    "employment_rate": {
-        "label": "UK employment rate, ages 16-64 (%)",
-        "uri": "/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/lf24/lms",
-    },
-    "economic_inactivity": {
-        "label": "UK economic inactivity rate, ages 16-64 (%)",
-        "uri": "/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf2s/lms",
-    },
-    "gdp_growth": {
-        "label": "UK GDP quarter-on-quarter growth (%)",
-        "uri": "/economy/grossdomesticproductgdp/timeseries/ihyq/pn2",
-    },
-    "vacancies": {
-        "label": "UK job vacancies, total (thousands)",
-        "uri": "/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ap2y/unem",
-    },
+SECTORS = {
+    "technology": "Technology",
+    "jobs": "Jobs",
+    "economy": "Economy",
+    "healthcare": "Healthcare",
+    "housing": "Housing",
 }
-
-# Sector accent colours — must match CSS custom properties in index.html
 SECTOR_COLORS = {
-    "Economy":    "#1e3a5f",
-    "Technology": "#0d9488",
-    "Healthcare": "#e8634a",
-    "Education":  "#d97706",
-    "Housing":    "#2d8a56",
-    "Politics":   "#6C3483",
+    "technology": "#0d9488",
+    "jobs": "#d97706",
+    "economy": "#1e3a5f",
+    "healthcare": "#e8634a",
+    "housing": "#2d8a56",
 }
 
-# Maps card number → stat key (which ONS series anchors which card)
+# --------------------------------------------------------------------------
+# Topics. Each one is tied to a single ONS series that measures it directly.
+#
+#   kind    rate     a percentage; changes are in percentage points
+#           count_k  a count published in thousands
+#           per1000  a rate per 1,000 employees
+#           growth   month-on-month growth in %, compared as values not changes
+#   span    3        rolling three-month period (Labour Force Survey, vacancies,
+#                    earnings); compared with the previous non-overlapping three
+#                    months, as ONS does
+#           1        single month
+#   hub     the topic page slug. Three reuse URLs that already have Google
+#           impressions, so that search history is kept.
+#   context other topics whose latest figure is added to the fact sheet
+#
+# The intro text is written by hand, contains no figures, and never changes.
+# --------------------------------------------------------------------------
+
 TOPICS = [
-    {"id": "01", "subject": "High-street bank branch closures and banking deserts", "sector": "Economy",    "stat": "gdp_growth"},
-    {"id": "02", "subject": "Declining voter turnout and democratic disengagement",  "sector": "Politics",   "stat": "economic_inactivity"},
-    {"id": "03", "subject": "Regional productivity gap between London/SE and other UK regions", "sector": "Economy", "stat": "gdp_growth"},
-    {"id": "04", "subject": "Gig economy workers lacking pension provision",         "sector": "Economy",    "stat": "employment_rate"},
-    {"id": "05", "subject": "Rural broadband connectivity and the digital divide",   "sector": "Technology", "stat": "gdp_growth"},
-    {"id": "06", "subject": "Government services going digital-only, excluding vulnerable groups", "sector": "Technology", "stat": "economic_inactivity"},
-    {"id": "07", "subject": "AI displacing entry-level and graduate jobs",            "sector": "Technology", "stat": "vacancies"},
-    {"id": "08", "subject": "UK data centre expansion and digital infrastructure growth", "sector": "Technology", "stat": "gdp_growth"},
-    {"id": "09", "subject": "NHS dental deserts and access to dental care",           "sector": "Healthcare", "stat": "cpih_inflation"},
-    {"id": "10", "subject": "The 8am GP appointment scramble and primary care access","sector": "Healthcare", "stat": "economic_inactivity"},
-    {"id": "11", "subject": "Social care workforce shortages and recruitment crisis", "sector": "Healthcare", "stat": "vacancies"},
-    {"id": "12", "subject": "Long-term sickness keeping people out of the workforce","sector": "Healthcare", "stat": "economic_inactivity"},
-    {"id": "13", "subject": "AI in education and the state-school vs private-school divide", "sector": "Education", "stat": "unemployment"},
-    {"id": "14", "subject": "Persistent school absence and its generational effects","sector": "Education",  "stat": "economic_inactivity"},
-    {"id": "15", "subject": "Teacher retention crisis and experienced staff leaving","sector": "Education",  "stat": "vacancies"},
-    {"id": "16", "subject": "SEND funding shortfall and pressure on local authorities","sector": "Education", "stat": "cpih_inflation"},
-    {"id": "17", "subject": "Older private renters and the generation stuck renting past 50", "sector": "Housing", "stat": "cpih_inflation"},
-    {"id": "18", "subject": "Public trust in Westminster and Parliament",             "sector": "Politics",   "stat": "cpih_inflation"},
-    {"id": "19", "subject": "Children living in temporary accommodation",             "sector": "Housing",    "stat": "unemployment"},
-    {"id": "20", "subject": "Empty homes across the UK while housing demand rises",   "sector": "Housing",    "stat": "gdp_growth"},
+    {
+        "id": "youth-unemployment", "hub": "ai-and-the-entry-level-job", "sector": "technology",
+        "name": "AI and the entry-level job",
+        "measure": "Youth unemployment rate (ages 16 to 24)",
+        "uri": "/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgwy/lms",
+        "kind": "rate", "span": 3, "slug": "uk-youth-unemployment-rate",
+        "context": ["unemployment"],
+        "angle": ("what the youth unemployment rate says about the entry-level jobs market at a "
+                  "time when employers are adopting AI tools. The data cannot show whether AI is a "
+                  "cause. Treat it as one possible explanation alongside others, such as the wider "
+                  "economy or the cost of hiring, and do not assert any of them as fact."),
+        "intro": ("Entry-level roles are where employers' use of AI could show up first, and young "
+                  "people depend on those roles more than anyone. The clearest official signal is the "
+                  "unemployment rate for 16 to 24-year-olds from the ONS Labour Force Survey. It counts "
+                  "everyone in that age group who is looking for work and able to start, including "
+                  "students. On its own it cannot show why the rate moves, so each update here sets out "
+                  "what the figure does and does not tell us."),
+    },
+    {
+        "id": "tech-vacancies", "hub": "tech-job-vacancies", "sector": "technology",
+        "name": "Tech hiring",
+        "measure": "Job vacancies in information and communication",
+        "uri": "/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jp9p/lms",
+        "kind": "count_k", "span": 3, "slug": "uk-tech-job-vacancies",
+        "context": ["vacancies"],
+        "angle": ("what demand for workers in information and communication suggests about tech "
+                  "hiring. Any link to AI is a possibility to discuss, not a finding."),
+        "intro": ("The information and communication sector covers publishing, broadcasting, telecoms, "
+                  "and computer programming and IT services. The ONS Vacancy Survey counts how many jobs "
+                  "in the sector employers are actively trying to fill, averaged over three months. It is "
+                  "a useful read on demand for tech workers, although it cannot separate roles affected "
+                  "by AI from the rest."),
+    },
+    {
+        "id": "unemployment", "hub": "uk-unemployment-rate", "sector": "jobs",
+        "name": "Unemployment",
+        "measure": "Unemployment rate (ages 16 and over)",
+        "uri": "/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
+        "kind": "rate", "span": 3, "slug": "uk-unemployment-rate",
+        "context": ["vacancies"],
+        "angle": ("what the change means for people looking for work, and whether it fits a cooling "
+                  "or strengthening jobs market. Note that the Labour Force Survey has had low response "
+                  "rates in recent years, so small moves deserve caution."),
+        "intro": ("The headline unemployment rate is the share of economically active people aged 16 "
+                  "and over who are out of work, looking for a job and able to start. It comes from the "
+                  "ONS Labour Force Survey and covers rolling three-month periods. ONS has warned that "
+                  "low survey response rates make the figures less reliable than they used to be, so "
+                  "small changes should be read with care."),
+    },
+    {
+        "id": "vacancies", "hub": "uk-job-vacancies", "sector": "jobs",
+        "name": "Job vacancies",
+        "measure": "Total UK job vacancies",
+        "uri": "/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ap2y/lms",
+        "kind": "count_k", "span": 3, "slug": "uk-job-vacancies",
+        "context": ["unemployment"],
+        "angle": "what the number of vacancies says about how hard it is to find a job and how keen employers are to hire.",
+        "intro": ("Vacancies measure how many jobs employers are actively recruiting for, from the ONS "
+                  "Vacancy Survey of businesses, averaged over three months. Falling vacancies are often "
+                  "an early sign that the jobs market is cooling, before unemployment starts to rise."),
+    },
+    {
+        "id": "redundancies", "hub": "uk-redundancies", "sector": "jobs",
+        "name": "Redundancies",
+        "measure": "Redundancy rate (per 1,000 employees)",
+        "uri": "/employmentandlabourmarket/peoplenotinwork/redundancies/timeseries/beir/lms",
+        "kind": "per1000", "span": 3, "slug": "uk-redundancy-rate",
+        "context": ["unemployment"],
+        "angle": "whether employers are cutting jobs, and what the rate means for workers' job security.",
+        "intro": ("The redundancy rate counts how many people per 1,000 employees were made redundant "
+                  "in the three months before they were surveyed, from the ONS Labour Force Survey. It "
+                  "rises sharply in downturns, which makes it one of the more direct signals of whether "
+                  "employers are cutting jobs."),
+    },
+    {
+        "id": "pay", "hub": "uk-wage-growth", "sector": "economy",
+        "name": "Pay growth",
+        "measure": "Annual growth in average total pay",
+        "uri": "/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kac3/lms",
+        "kind": "rate", "span": 3, "slug": "uk-wage-growth",
+        "context": ["inflation"],
+        "angle": ("whether pay is keeping up with prices. Compare with inflation only using the "
+                  "inflation figure in the fact sheet, and say which periods each figure covers."),
+        "intro": ("Average weekly earnings track what employees are paid, including bonuses, compared "
+                  "with a year earlier and averaged over three months. Setting pay growth against "
+                  "inflation shows whether wages are rising faster than prices."),
+    },
+    {
+        "id": "inflation", "hub": "uk-inflation-rate", "sector": "economy",
+        "name": "Inflation",
+        "measure": "CPI annual inflation rate",
+        "uri": "/economy/inflationandpriceindices/timeseries/d7g7/mm23",
+        "kind": "rate", "span": 1, "slug": "uk-inflation-rate",
+        "context": ["pay"],
+        "angle": ("what the rate means for household budgets and for the Bank of England, whose "
+                  "inflation target is 2%."),
+        "intro": ("The Consumer Prices Index measures how much the prices of a typical basket of goods "
+                  "and services have changed over the past year. It is the measure the Bank of England "
+                  "targets, and the one most people mean by 'the inflation rate'."),
+    },
+    {
+        "id": "gdp", "hub": "uk-gdp-monthly", "sector": "economy",
+        "name": "The economy",
+        "measure": "Monthly GDP growth (month on month)",
+        "uri": "/economy/grossdomesticproductgdp/timeseries/ecyx/mgdp",
+        "kind": "growth", "span": 1, "slug": "uk-gdp-growth",
+        "context": [],
+        "angle": ("what the month's figure says about the economy. Single months are volatile and "
+                  "often revised, so avoid reading too much into one month."),
+        "intro": ("Monthly GDP estimates how much the UK economy grew or shrank compared with the "
+                  "previous month. Single months are volatile and often revised, so ONS puts more weight "
+                  "on three-month comparisons, but the monthly figure is the first look at how the "
+                  "economy is doing."),
+    },
+    {
+        "id": "long-term-sick", "hub": "too-ill-to-work", "sector": "healthcare",
+        "name": "Too ill to work",
+        "measure": "People aged 16 to 64 inactive because of long-term sickness",
+        "uri": "/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf69/lms",
+        "kind": "count_k", "span": 3, "slug": "uk-long-term-sickness-inactivity",
+        "context": [],
+        "angle": ("what the figure means for the workforce, the benefits system and the NHS. Do not "
+                  "cite any policy costs, targets or figures that are not in the fact sheet."),
+        "intro": ("Economic inactivity means being neither in work nor looking for it. The number of 16 "
+                  "to 64-year-olds who give long-term sickness as the main reason has become one of the "
+                  "most closely watched figures in UK labour market policy. The estimate comes from the "
+                  "ONS Labour Force Survey and covers rolling three-month periods."),
+    },
+    {
+        "id": "health-care-vacancies", "hub": "social-care-workforce-gap", "sector": "healthcare",
+        "name": "Health and care staffing",
+        "measure": "Job vacancies in human health and social work",
+        "uri": "/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jp9w/lms",
+        "kind": "count_k", "span": 3, "slug": "uk-health-and-social-care-vacancies",
+        "context": ["vacancies"],
+        "angle": ("what the figure says about recruitment pressure in the NHS and social care. The "
+                  "series combines both and cannot separate them."),
+        "intro": ("This series counts open vacancies across the NHS, private healthcare and social care "
+                  "combined, from the ONS Vacancy Survey averaged over three months. It does not split "
+                  "hospitals from care homes, but it is the most frequent official read on how hard the "
+                  "sector is finding it to recruit."),
+    },
+    {
+        "id": "rents", "hub": "uk-rent-inflation", "sector": "housing",
+        "name": "Rents",
+        "measure": "Annual change in rents (CPIH actual rents for housing)",
+        "uri": "/economy/inflationandpriceindices/timeseries/l56s/mm23",
+        "kind": "rate", "span": 1, "slug": "uk-rent-inflation",
+        "context": ["inflation"],
+        "angle": ("what the figure means for renters. It covers social as well as private rents, so "
+                  "say so rather than describing it as private rents alone."),
+        "intro": ("This is the annual rate of change in the rents people actually pay for their homes, "
+                  "as measured within the CPIH inflation index. It covers both private and social "
+                  "renters, so it moves more slowly than figures for private rents alone, but it is "
+                  "published every month alongside inflation."),
+    },
 ]
+TOPIC_BY_ID = {t["id"]: t for t in TOPICS}
+TOPIC_ORDER = {t["id"]: i for i, t in enumerate(TOPICS)}
 
-
-# URL slugs for individual article pages
-SLUGS = {
-    "01": "high-street-bank-deserts",
-    "02": "the-turnout-crisis",
-    "03": "regional-productivity-divide",
-    "04": "gig-economy-pension-void",
-    "05": "rural-broadband-last-mile",
-    "06": "digital-only-by-default",
-    "07": "ai-and-the-entry-level-job",
-    "08": "britains-data-centre-boom",
-    "09": "nhs-dentistry-deserts",
-    "10": "the-eight-am-gp-scramble",
-    "11": "social-care-workforce-gap",
-    "12": "too-ill-to-work",
-    "13": "ai-state-school-divide",
-    "14": "persistent-absence-generation",
-    "15": "teacher-retention-cliff",
-    "16": "send-funding-squeeze",
-    "17": "generation-rent-at-fifty",
-    "18": "trust-in-westminster",
-    "19": "childhoods-in-temporary-accommodation",
-    "20": "empty-homes-paradox",
+# Pages from the old 20-briefing format. Each becomes a redirect to the
+# closest current page, marked noindex, so old links keep working.
+RETIRED = {
+    "high-street-bank-deserts": "/",
+    "the-turnout-crisis": "/",
+    "regional-productivity-divide": "/insights/uk-gdp-monthly.html",
+    "gig-economy-pension-void": "/insights/uk-wage-growth.html",
+    "rural-broadband-last-mile": "/",
+    "digital-only-by-default": "/",
+    "britains-data-centre-boom": "/insights/tech-job-vacancies.html",
+    "nhs-dentistry-deserts": "/",
+    "the-eight-am-gp-scramble": "/",
+    "ai-state-school-divide": "/insights/ai-and-the-entry-level-job.html",
+    "persistent-absence-generation": "/",
+    "teacher-retention-cliff": "/",
+    "send-funding-squeeze": "/",
+    "generation-rent-at-fifty": "/insights/uk-rent-inflation.html",
+    "trust-in-westminster": "/",
+    "childhoods-in-temporary-accommodation": "/",
+    "empty-homes-paradox": "/",
 }
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
+MON3 = [m[:3].upper() for m in MONTHS]
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-7s %(message)s", stream=sys.stdout)
 log = logging.getLogger("i20")
 
 
 # --------------------------------------------------------------------------
-# Step 1 — Fetch ONS CSV data (latest value + historical series)
+# Periods
 # --------------------------------------------------------------------------
 
-MONTH_NAMES = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"]
+def pkey(year, month):
+    return year * 12 + (month - 1)
+
+
+def from_key(key):
+    return key // 12, key % 12 + 1
+
+
+def period_label(key, span):
+    """'July to September 2026', 'November 2025 to January 2026' or 'November 2026'."""
+    y, m = from_key(key)
+    if span == 1:
+        return f"{MONTHS[m - 1]} {y}"
+    sy, sm = from_key(key - (span - 1))
+    if sy == y:
+        return f"{MONTHS[sm - 1]} to {MONTHS[m - 1]} {y}"
+    return f"{MONTHS[sm - 1]} {sy} to {MONTHS[m - 1]} {y}"
+
+
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def human_date(iso):
+    d = datetime.strptime(iso[:10], "%Y-%m-%d")
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+
+
+# --------------------------------------------------------------------------
+# Number formatting. All numbers shown to readers or the writer go through
+# these, so the fact sheet, the page and the checks agree exactly.
+# --------------------------------------------------------------------------
+
+def fmt_value(kind, v):
+    if kind in ("rate", "growth"):
+        return f"{v:.1f}%"
+    if kind == "count_k":
+        return f"{round(v * 1000):,}"
+    if kind == "per1000":
+        return f"{v:.1f} per 1,000 employees"
+    raise ValueError(kind)
+
+
+def fmt_short(kind, v):
+    """Compact form for cards and figure boxes."""
+    if kind == "per1000":
+        return f"{v:.1f}"
+    return fmt_value(kind, v)
+
+
+def threshold(kind):
+    return 0.5 if kind == "count_k" else 0.05
+
+
+def describe_change(kind, cur, old):
+    """Return (direction, short_text, long_text) for cur compared with old."""
+    d = cur - old
+    if abs(d) < threshold(kind):
+        return "unchanged", "No change", "unchanged"
+    direction = "up" if d > 0 else "down"
+    arrow = "▲" if d > 0 else "▼"
+    if kind == "rate":
+        size = f"{abs(d):.1f} percentage points"
+        short = f"{arrow} {abs(d):.1f} pts"
+    elif kind == "per1000":
+        size = f"{abs(d):.1f} per 1,000 employees"
+        short = f"{arrow} {abs(d):.1f}"
+    elif kind == "count_k":
+        pct = abs(d) / old * 100 if old else 0
+        size = f"{round(abs(d) * 1000):,} ({pct:.1f}%)"
+        short = f"{arrow} {round(abs(d) * 1000):,}"
+    else:  # growth: compare the growth rates themselves
+        size = f"{abs(d):.1f} percentage points"
+        short = f"{arrow} {abs(d):.1f} pts"
+    return direction, short, f"{direction} {size}"
+
+
+# --------------------------------------------------------------------------
+# Step 1 — Fetch ONS data
+# --------------------------------------------------------------------------
 
 def parse_ons_csv(text):
-    """Parse ONS CSV into list of (label, float_value) keeping all data rows."""
-    reader = csv.reader(io.StringIO(text))
-    rows = []
-    for row in reader:
+    """Return (meta, monthly_rows). monthly_rows = [(key, value)], oldest first."""
+    meta, rows = {}, []
+    for row in csv.reader(io.StringIO(text)):
         if len(row) < 2:
             continue
-        date_cell = row[0].strip()
-        val_cell = row[1].strip()
-        if not date_cell or not val_cell:
-            continue
-        try:
-            val = float(val_cell)
-        except ValueError:
-            continue
-        rows.append((date_cell, val))
-    return rows
+        a, b = row[0].strip(), row[1].strip()
+        m = re.match(r"^(\d{4}) ([A-Z]{3})$", a)
+        if m and m.group(2) in MON3:
+            try:
+                rows.append((pkey(int(m.group(1)), MON3.index(m.group(2)) + 1), float(b)))
+            except ValueError:
+                pass
+        elif not re.match(r"^\d{4}", a):
+            meta[a] = b
+    rows.sort()
+    return meta, rows
 
 
-def fetch_ons_series(uri):
-    """Download ONS CSV; return (latest_dict, historical_list) or (None, [])."""
-    url = ONS_CSV.format(uri=uri)
+def fetch_topic(topic):
+    url = ONS_CSV.format(uri=topic["uri"])
     for attempt in range(1, MAX_RETRIES + 1):
         try:
             resp = requests.get(url, timeout=HTTP_TIMEOUT_SECONDS,
-                                headers={"User-Agent": "i20.co.uk weekly-insights-bot"})
+                                headers={"User-Agent": "i20.co.uk data pipeline (info@i20.co.uk)"})
             resp.raise_for_status()
-            rows = parse_ons_csv(resp.text)
-            if not rows:
-                log.warning("ONS CSV %s returned no usable rows", uri)
-                return None, []
-            # Filter to monthly rows for historical chart (contains 3-letter month)
-            monthly = [(d, v) for d, v in rows
-                       if any(m in d.upper() for m in MONTH_NAMES)]
-            latest_date, latest_val = rows[-1]
-            latest = {"value": str(latest_val), "period": latest_date}
-            # Return last 60 monthly points for charting (5 years)
-            return latest, monthly[-60:]
+            meta, rows = parse_ons_csv(resp.text)
+            if len(rows) < 13:
+                log.warning("%s: only %d monthly rows", topic["id"], len(rows))
+                return None
+            return build_stats(topic, meta, rows)
         except (requests.RequestException, ValueError) as exc:
-            log.warning("ONS CSV %s attempt %d/%d: %s", uri, attempt, MAX_RETRIES, exc)
+            log.warning("%s attempt %d/%d: %s", topic["id"], attempt, MAX_RETRIES, exc)
             if attempt < MAX_RETRIES:
                 time.sleep(RETRY_BACKOFF_SECONDS * attempt)
-    return None, []
+    return None
 
 
-def fetch_all_stats():
-    """Fetch every stat; return {key: {latest, label, history}}."""
-    stats = {}
-    for key, cfg in STAT_SOURCES.items():
-        latest, history = fetch_ons_series(cfg["uri"])
-        if latest and latest["value"]:
-            stats[key] = {"value": latest["value"], "period": latest["period"],
-                          "label": cfg["label"], "history": history}
-            log.info("Fetched %-22s = %s (%s), %d history points",
-                     key, latest["value"], latest["period"], len(history))
-        else:
-            log.error("Could not fetch '%s'", key)
-    return stats
+def build_stats(topic, meta, rows):
+    kind, span = topic["kind"], topic["span"]
+    values = dict(rows)
+    key, cur = rows[-1]
+    prev_key, year_key = key - span, key - 12
+    if prev_key not in values or year_key not in values:
+        raise ValueError("missing comparison periods")
+    prev, year_ago = values[prev_key], values[year_key]
+
+    window = [(k, v) for k, v in rows if k > key - 60]
+    hi_k, hi_v = max(window, key=lambda kv: (kv[1], kv[0]))
+    lo_k, lo_v = min(window, key=lambda kv: (kv[1], -kv[0]))
+
+    release = meta.get("Release date", "")
+    try:
+        release = human_date(datetime.strptime(release, "%d-%m-%Y").strftime("%Y-%m-%d"))
+    except ValueError:
+        pass
+
+    d_prev = describe_change(kind, cur, prev)
+    d_year = describe_change(kind, cur, year_ago)
+    return {
+        "period": key,
+        "period_label": period_label(key, span),
+        "value": cur, "value_text": fmt_value(kind, cur),
+        "prev": prev, "prev_label": period_label(prev_key, span), "prev_text": fmt_value(kind, prev),
+        "prev_dir": d_prev[0], "prev_short": d_prev[1], "prev_long": d_prev[2],
+        "year": year_ago, "year_label": period_label(year_key, span), "year_text": fmt_value(kind, year_ago),
+        "year_dir": d_year[0], "year_short": d_year[1], "year_long": d_year[2],
+        "high_text": fmt_value(kind, hi_v), "high_label": period_label(hi_k, span),
+        "low_text": fmt_value(kind, lo_v), "low_label": period_label(lo_k, span),
+        "series_title": meta.get("Title", ""), "cdid": meta.get("CDID", ""),
+        "dataset": meta.get("Source dataset ID", ""),
+        "release_date": release, "next_release": meta.get("Next release", ""),
+        "ons_url": "https://www.ons.gov.uk" + topic["uri"],
+        "history": [[k, v] for k, v in rows[-60:]],
+    }
 
 
 # --------------------------------------------------------------------------
-# Step 2 — Generate sector-coloured area charts
+# Step 2 — Charts
 # --------------------------------------------------------------------------
 
-def generate_chart(stat_key, stat_data, sector_color, out_path):
-    """Create a filled area chart from historical monthly data."""
-    history = stat_data.get("history", [])
-    if len(history) < 6:
-        log.warning("Insufficient data for chart %s (%d points)", stat_key, len(history))
-        return False
+def draw_chart(topic, stats, out_path):
+    hist = stats["history"]
+    keys = [k for k, _ in hist]
+    vals = [v for _, v in hist]
+    color = SECTOR_COLORS[topic["sector"]]
+    xs = list(range(len(keys)))
 
-    labels = [h[0] for h in history]
-    values = [h[1] for h in history]
-
-    # Thin out x-axis labels: show every 6th
-    x_positions = list(range(len(labels)))
-    display_labels = []
-    display_ticks = []
-    for i, lbl in enumerate(labels):
-        if i % 6 == 0:
-            # Shorten "2024 JAN" to "Jan 24"
-            parts = lbl.split()
-            if len(parts) == 2:
-                short = parts[1].capitalize()[:3] + " " + parts[0][2:]
-            else:
-                short = lbl
-            display_labels.append(short)
-            display_ticks.append(i)
-
-    fig, ax = plt.subplots(figsize=(7, 2.8), dpi=150)
+    fig, ax = plt.subplots(figsize=(7, 2.8), dpi=130)
     fig.patch.set_facecolor("#f0f1f3")
     ax.set_facecolor("#f0f1f3")
-
-    ax.fill_between(x_positions, values, alpha=0.18, color=sector_color)
-    ax.plot(x_positions, values, color=sector_color, linewidth=2.2)
-
-    ax.set_xticks(display_ticks)
-    ax.set_xticklabels(display_labels, fontsize=8, color="#52526a")
+    if topic["kind"] == "growth":
+        ax.bar(xs, vals, color=[color if v >= 0 else "#b4413a" for v in vals], width=0.75)
+        ax.axhline(0, color="#8a8a9e", linewidth=0.8)
+    else:
+        ax.fill_between(xs, vals, min(vals) - (max(vals) - min(vals)) * 0.1, alpha=0.18, color=color)
+        ax.plot(xs, vals, color=color, linewidth=2.2)
+    ticks = [i for i, k in enumerate(keys) if from_key(k)[1] == 1]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([str(from_key(keys[i])[0]) for i in ticks], fontsize=8, color="#52526a")
     ax.tick_params(axis="y", labelsize=8, colors="#52526a")
-    ax.yaxis.set_major_formatter(mticker.FormatStrFormatter("%.1f"))
-
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#d0d1d8")
-    ax.spines["bottom"].set_color("#d0d1d8")
+    if topic["kind"] == "count_k":
+        ax.yaxis.set_major_formatter(mticker.FuncFormatter(lambda v, _: f"{v:,.0f}k"))
+    else:
+        ax.yaxis.set_major_formatter(mticker.FormatStrFormatter("%.1f"))
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color("#d0d1d8")
     ax.grid(axis="y", color="#e2e3e8", linewidth=0.5)
-
-    ax.set_title(stat_data["label"], fontsize=10, color="#1a1a2e",
-                 fontweight="500", loc="left", pad=10)
-
+    ax.set_title(topic["measure"], fontsize=10, color="#1a1a2e", loc="left", pad=10)
     plt.tight_layout()
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     fig.savefig(out_path, bbox_inches="tight", facecolor=fig.get_facecolor())
     plt.close(fig)
-    log.info("Chart saved: %s", out_path)
-    return True
-
-
-def generate_all_charts(stats):
-    """Generate one chart per stat key, saved to charts/ directory."""
-    generated = set()
-    for key, data in stats.items():
-        # Pick sector colour from the first topic that uses this stat
-        color = "#1e3a5f"
-        for t in TOPICS:
-            if t["stat"] == key:
-                color = SECTOR_COLORS.get(t["sector"], color)
-                break
-        out = os.path.join(CHARTS_DIR, f"{key}.png")
-        if generate_chart(key, data, color, out):
-            generated.add(key)
-    return generated
 
 
 # --------------------------------------------------------------------------
-# Step 3 — Generate ~500-word articles with gpt-4o-mini
+# Step 3 — Writing, with a fact check on every number
 # --------------------------------------------------------------------------
 
-def build_client():
-    api_key = os.environ.get("OPENAI_API_KEY")
-    if not api_key:
-        log.critical("OPENAI_API_KEY not set. Aborting.")
-        sys.exit(1)
-    return OpenAI(api_key=api_key, timeout=OPENAI_TIMEOUT_SECONDS)
+SYSTEM_PROMPT = (
+    "You write for i20, an independent UK publication that explains official statistics on the day "
+    "they are published. Readers are informed UK adults. Use British English spelling.\n\n"
+    "You will be given a fact sheet for one new release from the Office for National Statistics. "
+    "Write a short news analysis of it.\n\n"
+    "Hard rules:\n"
+    "1. The fact sheet is your only source of numbers. Do not state any figure, percentage, amount "
+    "or date that is not in it. Do not invent quotes, surveys, forecasts, policy announcements or "
+    "anyone's views.\n"
+    "2. Describe each change exactly as the fact sheet does (up, down or unchanged, and by how much). "
+    "Do not use dramatic words such as plummet, soar, surge, skyrocket, staggering or alarming.\n"
+    "3. Do not claim causes the data cannot show. You may discuss possible explanations, clearly "
+    "framed as possibilities.\n"
+    "4. Name periods exactly as the fact sheet does, for example 'July to September 2026'.\n"
+    "5. No headings, bullet points or markdown.\n\n"
+    "Return a JSON object with exactly these keys:\n"
+    '  "headline": 8 to 14 words. It must state the measure, the latest figure, and whether it rose, '
+    "fell or held steady.\n"
+    '  "description": one sentence of 120 to 160 characters for search results, saying what the '
+    "reader will learn.\n"
+    '  "paragraphs": an array of 4 to 6 paragraphs, 400 to 600 words in total. Open with what '
+    "happened. Then compare with the previous period and with a year earlier. Then use the five-year "
+    "range for context. Finish with what it means, using the angle given."
+)
+
+BANNED_HEADLINE_WORDS = re.compile(r"\b(plummet\w*|soar\w*|surg\w*|skyrocket\w*|staggering|alarming|shock\w*|crash\w*)\b", re.I)
+NUMBER_RE = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?")
 
 
-def generate_article(client, topic, stat):
-    """Generate a headline, meta description and ~500-word article.
+def fact_sheet(topic, stats, latest):
+    lines = [
+        f"Topic: {topic['name']}",
+        f"Measure: {topic['measure']}. ONS series {stats['cdid']} ({stats['series_title']}).",
+        f"Latest period: {stats['period_label']}",
+        f"Latest value: {stats['value_text']}",
+    ]
+    if topic["kind"] == "growth":
+        lines += [
+            f"Previous month ({stats['prev_label']}): {stats['prev_text']}",
+            f"Same month a year earlier ({stats['year_label']}): {stats['year_text']}",
+            "A positive figure means the economy grew that month; negative means it shrank.",
+        ]
+    else:
+        lines += [
+            f"Previous comparable period ({stats['prev_label']}): {stats['prev_text']}. "
+            f"Change: {stats['prev_long']}.",
+            f"A year earlier ({stats['year_label']}): {stats['year_text']}. "
+            f"Change over the year: {stats['year_long']}.",
+        ]
+    lines += [
+        f"Five-year high: {stats['high_text']} ({stats['high_label']}). "
+        f"Five-year low: {stats['low_text']} ({stats['low_label']}).",
+        f"Released by ONS on {stats['release_date']}. Next release: {stats['next_release']}.",
+    ]
+    for cid in topic["context"]:
+        c = latest.get(cid)
+        if c:
+            ct = TOPIC_BY_ID[cid]
+            lines.append(f"For context, {ct['measure']}: {c['value_text']} in {c['period_label']}.")
+    lines.append(f"Angle: {topic['angle']}")
+    return "\n".join(lines)
 
-    Returns (headline, description, article_text) or (None, None, None) on failure.
-    """
-    user_prompt = (
-        f"Weekly briefing subject: \"{topic['subject']}\" "
-        f"(sector: {topic['sector']}).\n"
-        f"Latest official statistic — {stat['label']}: "
-        f"{stat['value']} for {stat['period']} "
-        f"(source: Office for National Statistics).\n\n"
-        "Write the HEADLINE, DESCRIPTION and ARTICLE now. Follow the format exactly."
-    )
+
+def numbers_in(text):
+    out = []
+    for tok in NUMBER_RE.findall(text):
+        try:
+            out.append(float(tok.replace(",", "")))
+        except ValueError:
+            pass
+    return out
+
+
+def allowed_numbers(sheet):
+    allowed = set()
+    for n in numbers_in(sheet):
+        for v in (n, abs(n)):
+            allowed.update({round(v, 2), round(v, 1), float(round(v))})
+            if v >= 1000:
+                allowed.update({round(v / 1000, 1), float(round(v / 1000))})
+            if v >= 100000:
+                allowed.update({round(v / 1e6, 1), round(v / 1e6, 2)})
+    allowed.update(float(i) for i in range(0, 13))
+    allowed.update(float(y) for y in range(1990, 2036))
+    allowed.update({16.0, 24.0, 64.0, 100.0, 1000.0})
+    return allowed
+
+
+def check_draft(topic, stats, draft, allowed):
+    """Return a list of problems; empty means the draft can be published."""
+    problems = []
+    headline = (draft.get("headline") or "").strip()
+    desc = (draft.get("description") or "").strip()
+    paras = [p.strip() for p in (draft.get("paragraphs") or []) if isinstance(p, str) and p.strip()]
+    words = sum(len(p.split()) for p in paras)
+
+    if not headline or not desc or not paras:
+        return ["missing headline, description or paragraphs"]
+    if not 4 <= len(paras) <= 6:
+        problems.append(f"needs 4 to 6 paragraphs, got {len(paras)}")
+    if not 350 <= words <= 750:
+        problems.append(f"needs 400 to 600 words, got {words}")
+    if not 90 <= len(desc) <= 180:
+        problems.append(f"description should be 120 to 160 characters, got {len(desc)}")
+    if BANNED_HEADLINE_WORDS.search(headline + " " + desc):
+        problems.append("headline or description uses a dramatic word that rule 2 forbids")
+    if re.search(r"\b(HEADLINE|DESCRIPTION|ARTICLE)\s*:", " ".join([headline, desc] + paras)):
+        problems.append("contains a leftover label such as DESCRIPTION:")
+
+    bad = sorted({n for n in numbers_in(" ".join([headline, desc] + paras))
+                  if round(n, 2) not in allowed and round(abs(n), 2) not in allowed})
+    if bad:
+        problems.append("uses numbers that are not in the fact sheet: " + ", ".join(f"{b:g}" for b in bad))
+
+    if not (topic["kind"] == "growth" and abs(stats["value"]) < 0.05):
+        targets = {round(stats["value"], 1)}
+        if topic["kind"] == "count_k":
+            targets |= {round(stats["value"] * 1000), round(stats["value"], 0),
+                        round(stats["value"] / 1000, 1), round(stats["value"] / 1000, 2)}
+        if not any(round(n, 2) in targets or round(n, 1) in targets or round(n) in targets
+                   for n in numbers_in(headline)):
+            problems.append(f"headline must state the latest figure ({stats['value_text']})")
+    return problems
+
+
+def write_article(client, topic, stats, latest):
+    """Return {'headline','description','paragraphs'} or None."""
+    sheet = fact_sheet(topic, stats, latest)
+    allowed = allowed_numbers(sheet + "\n" + topic["measure"])
+    messages = [{"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": "Fact sheet:\n" + sheet + "\n\nReturn the JSON object now."}]
+
     for attempt in range(1, MAX_RETRIES + 1):
         try:
-            response = client.chat.completions.create(
-                model=OPENAI_MODEL, temperature=0.7, max_tokens=1000,
-                messages=[
-                    {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": user_prompt},
-                ],
-            )
-            text = (response.choices[0].message.content or "").strip()
-            # Parse HEADLINE:, DESCRIPTION: and ARTICLE: from the response
-            headline, description, article = parse_headline_article(text)
-            if headline and article and len(article.split()) >= 150:
-                return headline, description, article
-            log.warning("Article too short or missing headline for %s (attempt %d)",
-                        topic["id"], attempt)
+            if client == "fake":
+                draft = fake_draft(topic, stats)
+            else:
+                resp = client.chat.completions.create(
+                    model=OPENAI_MODEL, temperature=0.5, max_tokens=1400,
+                    response_format={"type": "json_object"}, messages=messages)
+                draft = json.loads(resp.choices[0].message.content or "{}")
         except Exception as exc:
-            log.warning("OpenAI failed for %s attempt %d/%d: %s",
-                        topic["id"], attempt, MAX_RETRIES, exc)
-        if attempt < MAX_RETRIES:
+            log.warning("%s: writer failed on attempt %d: %s", topic["id"], attempt, exc)
             time.sleep(RETRY_BACKOFF_SECONDS * attempt)
-    return None, None, None
+            continue
+
+        problems = check_draft(topic, stats, draft, allowed)
+        if not problems:
+            return {"headline": draft["headline"].strip(),
+                    "description": draft["description"].strip(),
+                    "paragraphs": [p.strip() for p in draft["paragraphs"] if p.strip()]}
+        log.warning("%s: draft %d rejected: %s", topic["id"], attempt, "; ".join(problems))
+        messages += [{"role": "assistant", "content": json.dumps(draft)},
+                     {"role": "user", "content": "That draft breaks the rules: " + "; ".join(problems)
+                      + ". Rewrite it, using only numbers from the fact sheet. Return the JSON object."}]
+    return None
 
 
-def parse_headline_article(text):
-    """Parse 'HEADLINE: ...\nDESCRIPTION: ...\nARTICLE:\n...' format."""
-    # Try structured format first
-    hl_match = re.match(r'HEADLINE:\s*(.+)', text)
-    if hl_match:
-        headline = hl_match.group(1).strip().strip('"')
-        # Extract DESCRIPTION if present
-        desc_match = re.search(r'DESCRIPTION:\s*(.+)', text)
-        description = desc_match.group(1).strip().strip('"') if desc_match else None
-        art_match = re.search(r'ARTICLE:\s*\n(.*)', text, re.DOTALL)
-        if art_match:
-            return headline, description, art_match.group(1).strip()
-    # Fallback: first line is headline, rest is article
-    lines = text.strip().split('\n', 1)
-    if len(lines) == 2:
-        headline = lines[0].strip().strip('"').removeprefix('HEADLINE:').strip()
-        article = lines[1].strip().removeprefix('ARTICLE:').strip()
-        if headline and article:
-            return headline, None, article
-    return None, None, None
-
-
-def article_to_html(text):
-    """Convert plain-text article (double-newline separated) into <p> tags."""
-    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
-    return "".join(f"<p>{html.escape(p, quote=False)}</p>" for p in paragraphs)
-
-
-def summarise_for_card(text, stat):
-    """First sentence + latest figure for card teaser."""
-    first = re.split(r"(?<=[.!?])\s+", text, maxsplit=1)[0]
-    return f"{first} Latest figure: {stat['value']} ({stat['period']})."
+def fake_draft(topic, s):
+    """Deterministic placeholder used for testing without an API key."""
+    filler = ("This is placeholder text written by the test mode of the i20 pipeline, so the page "
+              "layout can be checked without calling the writing service. ")
+    return {
+        "headline": f"{topic['measure']} {s['prev_dir']} at {s['value_text']} in {s['period_label']}",
+        "description": (f"Test article: {topic['measure'].lower()} was {s['value_text']} in "
+                        f"{s['period_label']}. What changed and what it means.")[:158],
+        "paragraphs": [
+            f"{topic['measure']} was {s['value_text']} in {s['period_label']}. " + filler * 4,
+            f"That is {s['prev_long']} on {s['prev_label']}, when it was {s['prev_text']}. " + filler * 4,
+            f"A year earlier, in {s['year_label']}, it was {s['year_text']}. " + filler * 4,
+            f"Over five years it has ranged from {s['low_text']} to {s['high_text']}. " + filler * 4,
+        ],
+    }
 
 
 # --------------------------------------------------------------------------
-# Step 4 — Inject into index.html
+# Step 4 — Pages
 # --------------------------------------------------------------------------
 
-def inject_text(html_doc, element_id, new_text):
-    """Replace inner text of a <p>/<span>/<strong> element by id."""
-    pattern = re.compile(
-        r'(<(?P<tag>p|span|strong)\b[^>]*\bid="' + re.escape(element_id) +
-        r'"[^>]*>)(.*?)(</(?P=tag)>)', re.DOTALL)
-    safe = html.escape(new_text, quote=False)
-    updated, n = pattern.subn(lambda m: m.group(1) + safe + m.group(4), html_doc, count=1)
-    if n == 0:
-        log.error("Element '%s' not found — skipped", element_id)
-        return html_doc
-    return updated
+def esc(text):
+    return html.escape(str(text), quote=True)
 
 
-def inject_html(html_doc, element_id, new_html):
-    """Replace innerHTML of a <div> element by id (no escaping — caller provides safe HTML)."""
-    pattern = re.compile(
-        r'(<div\b[^>]*\bid="' + re.escape(element_id) +
-        r'"[^>]*>)(.*?)(</div>)', re.DOTALL)
-    updated, n = pattern.subn(lambda m: m.group(1) + new_html + m.group(3), html_doc, count=1)
-    if n == 0:
-        log.error("Div '%s' not found — skipped", element_id)
-        return html_doc
-    return updated
+def head(title, description, path, image, og_type="article", ld=None, robots=None):
+    ld_html = ""
+    for block in ld or []:
+        ld_html += ('  <script type="application/ld+json">'
+                    + json.dumps(block, ensure_ascii=False).replace("</", "<\\/") + "</script>\n")
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(description)}">
+{f'  <meta name="robots" content="{robots}">' + chr(10) if robots else ''}  <link rel="canonical" href="{SITE}{path}">
+  <link rel="alternate" hreflang="en-GB" href="{SITE}{path}">
+  <link rel="alternate" type="application/rss+xml" title="i20" href="{SITE}/feed.xml">
+  <meta property="og:type" content="{og_type}">
+  <meta property="og:url" content="{SITE}{path}">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(description)}">
+  <meta property="og:image" content="{SITE}{image}">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_ID}');</script>
+{ld_html}</head>
+"""
 
 
-def inject_card_title(html_doc, card_num, new_title):
-    """Update the <h3 class='card-title'> inside a card with data-insight='XX'."""
-    safe_title = html.escape(new_title, quote=False)
-    # Update the card title <h3>
-    pattern = re.compile(
-        r'(data-insight="' + re.escape(card_num) + r'".*?'
-        r'<h3 class="card-title">)(.*?)(</h3>)', re.DOTALL)
-    updated, n = pattern.subn(r'\g<1>' + safe_title + r'\3', html_doc, count=1)
-    if n == 0:
-        log.error("Card title for card %s not found — skipped", card_num)
-        return html_doc
-    # Update the aria-label on the same card
-    updated = re.sub(
-        r'(aria-label="Read insight ' + re.escape(card_num) + r': )([^"]*)',
-        r'\g<1>' + safe_title.replace('&', '&amp;'),
-        updated, count=1)
-    return updated
+FOOTER = """  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; {year} i20.co.uk</span><span>&middot;</span>
+      <a href="mailto:info@i20.co.uk">info@i20.co.uk</a><span>&middot;</span>
+      <span>Data from the <a href="https://www.ons.gov.uk" rel="noopener">Office for National Statistics</a></span><span>&middot;</span>
+      <a href="/terms.html">Terms</a><span>&middot;</span>
+      <a href="/privacy.html">Privacy</a><span>&middot;</span>
+      <a href="/cookies.html">Cookies</a><span>&middot;</span>
+      <a href="/sitemap.xml">Sitemap</a><span>&middot;</span>
+      <a href="/feed.xml">RSS</a>
+    </div>
+  </footer>
+"""
+
+PUBLISHER = {"@type": "Organization", "name": "i20", "url": SITE,
+             "logo": {"@type": "ImageObject", "url": f"{SITE}/google-news-logo.png", "width": 1000, "height": 1000}}
 
 
-def inject_insight_title(html_doc, element_id, new_title):
-    """Update the <h2 class='insight-title'> by id."""
-    safe_title = html.escape(new_title, quote=False)
-    pattern = re.compile(
-        r'(<h2 class="insight-title" id="' + re.escape(element_id) +
-        r'">)(.*?)(</h2>)', re.DOTALL)
-    updated, n = pattern.subn(r'\g<1>' + safe_title + r'\3', html_doc, count=1)
-    if n == 0:
-        log.error("Insight title '%s' not found — skipped", element_id)
-        return html_doc
-    return updated
+def footer():
+    return FOOTER.format(year=datetime.now(timezone.utc).year)
 
 
-def save_atomically(path, content):
-    directory = os.path.dirname(path)
-    fd, tmp = tempfile.mkstemp(dir=directory, suffix=".tmp")
+def figures_block(topic, s):
+    if topic["kind"] == "growth":
+        boxes = [
+            (f"Latest · {s['period_label']}", s["value_text"], ""),
+            (f"Previous month · {s['prev_label']}", s["prev_text"], ""),
+            (f"A year earlier · {s['year_label']}", s["year_text"], ""),
+        ]
+    else:
+        unit = " per 1,000 employees" if topic["kind"] == "per1000" else ""
+        boxes = [
+            (f"Latest · {s['period_label']}", fmt_short(topic["kind"], s["value"]), unit.strip()),
+            (f"vs {s['prev_label']}", s["prev_short"], f"from {s['prev_text']}"),
+            (f"vs {s['year_label']}", s["year_short"], f"from {s['year_text']}"),
+        ]
+    cells = "".join(
+        f'<div class="figure"><div class="figure-label">{esc(a)}</div>'
+        f'<div class="figure-value">{esc(b)}</div><div class="figure-note">{esc(c)}</div></div>'
+        for a, b, c in boxes)
+    return f'<div class="figures">{cells}</div>'
+
+
+def source_box(s, ai_note=True):
+    note = (" This analysis was drafted with AI from these figures, and every number in it is checked "
+            "automatically against the ONS data before publication.") if ai_note else ""
+    return (f'<div class="source-box"><strong>About this data.</strong> {esc(s["series_title"])} '
+            f'(series {esc(s["cdid"])}), Office for National Statistics, released {esc(s["release_date"])}. '
+            f'Next release: {esc(s["next_release"])}. '
+            f'<a href="{esc(s["ons_url"])}" rel="noopener">View the series on the ONS website</a>.{note}</div>')
+
+
+def related_list(heading, items):
+    if not items:
+        return ""
+    lis = "".join(f'<li><a href="/insights/{esc(a["slug"])}.html">{esc(a["headline"])}'
+                  f'<span class="when">{esc(human_date(a["published"]))} · data for {esc(a["period_label"])}</span></a></li>'
+                  for a in items)
+    return f'<section class="related"><h2>{esc(heading)}</h2><ul>{lis}</ul></section>'
+
+
+def render_article(a, archive):
+    topic = TOPIC_BY_ID[a["topic"]]
+    s = a["stats"]
+    path = f"/insights/{a['slug']}.html"
+    image = f"/charts/{a['slug']}.png"
+    title = f"{a['headline']} | i20"
+    others = [x for x in archive["articles"] if x["topic"] == a["topic"] and x["slug"] != a["slug"]]
+    others.sort(key=lambda x: x["published"], reverse=True)
+    ld = [{
+        "@context": "https://schema.org", "@type": "NewsArticle",
+        "headline": a["headline"][:110], "description": a["description"],
+        "datePublished": a["published"], "dateModified": a["published"],
+        "author": {"@type": "Organization", "name": "i20", "url": SITE},
+        "publisher": PUBLISHER, "mainEntityOfPage": SITE + path,
+        "image": SITE + image, "inLanguage": "en-GB", "isAccessibleForFree": True,
+        "isBasedOn": s["ons_url"],
+    }, {
+        "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "i20", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": topic["name"], "item": f"{SITE}/insights/{topic['hub']}.html"},
+            {"@type": "ListItem", "position": 3, "name": a["headline"]}]},
+    ]
+    body = "".join(f"<p>{esc(p)}</p>" for p in a["paragraphs"])
+    share_url = urllib.parse.quote(SITE + path, safe="")
+    share_text = urllib.parse.quote(a["headline"], safe="")
+    return head(title, a["description"], path, image, ld=ld) + f"""<body>
+  <div class="page-wrap" data-sector="{topic['sector']}">
+    <nav class="crumbs"><a href="/">i20</a> &rsaquo; <a href="/insights/{topic['hub']}.html">{esc(topic['name'])}</a></nav>
+    <article class="article-card">
+      <div class="article-stripe"></div>
+      <header class="article-header">
+        <div class="article-sector">{SECTORS[topic['sector']]} · {esc(topic['name'])}</div>
+        <h1 class="article-title">{esc(a['headline'])}</h1>
+        <p class="article-date">Published <time datetime="{a['published']}">{human_date(a['published'])}</time> · ONS data for {esc(a['period_label'])}</p>
+      </header>
+      {figures_block(topic, s)}
+      <div class="article-chart"><img src="{image}" alt="Chart of {esc(topic['measure'].lower())} over the past five years" width="910" height="364" loading="lazy"></div>
+      <div class="article-body has-drop">{body}</div>
+      {source_box(s)}
+      <div class="share-bar"><span class="share-label">Share</span>
+        <a class="share-btn share-btn--x" href="https://twitter.com/intent/tweet?text={share_text}&amp;url={share_url}" rel="noopener" target="_blank">&#x1D54F;</a>
+        <a class="share-btn share-btn--li" href="https://www.linkedin.com/sharing/share-offsite/?url={share_url}" rel="noopener" target="_blank">LinkedIn</a>
+      </div>
+    </article>
+    {related_list("Earlier analysis on this topic", others[:5])}
+    <p class="crumbs" style="margin-top:1.5rem"><a href="/insights/{topic['hub']}.html">All analysis on {esc(topic['name'])} &rarr;</a></p>
+  </div>
+{footer()}</body>
+</html>
+"""
+
+
+def render_hub(topic, s, archive):
+    path = f"/insights/{topic['hub']}.html"
+    image = f"/charts/topic-{topic['id']}.png"
+    items = sorted([a for a in archive["articles"] if a["topic"] == topic["id"]],
+                   key=lambda x: x["published"], reverse=True)
+    desc = (f"{topic['measure']} in the UK: the latest ONS figure, how it has changed, a five-year "
+            f"chart and every i20 analysis of it.")
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": topic["name"],
+           "description": desc, "url": SITE + path, "publisher": PUBLISHER, "inLanguage": "en-GB"}]
+    latest_line = ""
+    if items:
+        latest_line = (f'<p class="latest-link"><a href="/insights/{items[0]["slug"]}.html">'
+                       f'Read the latest analysis: {esc(items[0]["headline"])} &rarr;</a></p>')
+    return head(f"{topic['name']}: {topic['measure']} | i20", desc, path, image, og_type="website", ld=ld) + f"""<body>
+  <div class="page-wrap" data-sector="{topic['sector']}">
+    <nav class="crumbs"><a href="/">i20</a> &rsaquo; {SECTORS[topic['sector']]}</nav>
+    <article class="article-card">
+      <div class="article-stripe"></div>
+      <header class="article-header">
+        <div class="article-sector">{SECTORS[topic['sector']]} · {esc(topic['measure'])}</div>
+        <h1 class="article-title">{esc(topic['name'])}</h1>
+        <p class="article-date">Latest ONS data: {esc(s['period_label'])} · released {esc(s['release_date'])} · next release {esc(s['next_release'])}</p>
+      </header>
+      {figures_block(topic, s)}
+      <div class="article-chart"><img src="{image}" alt="Chart of {esc(topic['measure'].lower())} over the past five years" width="910" height="364" loading="lazy"></div>
+      <div class="article-body"><p>{esc(topic['intro'])}</p>{latest_line}</div>
+      {source_box(s, ai_note=False)}
+    </article>
+    {related_list("All analysis on this topic", items)}
+  </div>
+{footer()}</body>
+</html>
+"""
+
+
+def render_home(archive):
+    latest = archive["latest"]
+    # Newest day first; within a day, in topic order (AI and jobs lead)
+    arts = sorted(archive["articles"], key=lambda x: (x["published"][:10], -TOPIC_ORDER[x["topic"]]), reverse=True)
+    updated = human_date(max(a["published"] for a in arts)) if arts else ""
+
+    upcoming = []
+    for s in latest.values():
+        try:
+            d = datetime.strptime(s.get("next_release", ""), "%d %B %Y")
+            if d.date() >= datetime.now(timezone.utc).date():
+                upcoming.append(d)
+        except ValueError:
+            pass
+    next_line = f"<span>Next ONS release <strong>{human_date(min(upcoming).strftime('%Y-%m-%d'))}</strong></span>" if upcoming else ""
+
+    rows = "".join(
+        f'<a class="latest-item" data-sector="{TOPIC_BY_ID[a["topic"]]["sector"]}" href="/insights/{esc(a["slug"])}.html">'
+        f'<span class="bar"></span><span class="txt"><span class="meta">{esc(TOPIC_BY_ID[a["topic"]]["name"])}</span>'
+        f'<span class="ttl" style="display:block">{esc(a["headline"])}</span></span>'
+        f'<span class="date">{esc(human_date(a["published"]))}</span></a>'
+        for a in arts[:8])
+
+    cards = ""
+    for t in TOPICS:
+        s = latest.get(t["id"])
+        if not s:
+            continue
+        if t["kind"] == "growth":
+            change = f"Previous month: {s['prev_text']}"
+        else:
+            change = f"{s['prev_short']} on {s['prev_label']}"
+        cards += (
+            f'<a class="card" data-sector="{t["sector"]}" href="/insights/{t["hub"]}.html">'
+            f'<div class="card-stripe"></div><div class="card-inner">'
+            f'<div class="card-sector">{SECTORS[t["sector"]]}</div>'
+            f'<h3 class="card-title">{esc(t["name"])}</h3>'
+            f'<div class="card-figure">{esc(fmt_short(t["kind"], s["value"]))}</div>'
+            f'<div class="card-measure">{esc(t["measure"])} · {esc(s["period_label"])}</div>'
+            f'<div class="card-change">{esc(change)}</div>'
+            f'<span class="card-cta">See the data and analysis &rarr;</span></div></a>')
+
+    legend = "".join(f'<span class="sector-pill" data-sector="{k}"><span class="dot"></span>{v}</span>'
+                     for k, v in SECTORS.items())
+    desc = ("Plain-English analysis of UK jobs, pay, prices and health from official ONS statistics, "
+            "published the morning each new figure is released.")
+    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "i20", "url": SITE,
+           "description": desc, "publisher": PUBLISHER, "inLanguage": "en-GB"}]
+    return head("i20 — UK jobs, pay and prices, explained from official data", desc, "/",
+                "/og-image.png", og_type="website", ld=ld) + f"""<body>
+  <header class="masthead">
+    <div class="masthead-top">
+      <h1 class="brand"><img src="/google-news-logo.png" alt="i20" width="120" height="120"></h1>
+      <div class="strapline-wrap"><p class="strapline">Britain&rsquo;s jobs, pay and prices, explained the morning the figures land.</p></div>
+    </div>
+    <div class="masthead-meta">
+      <span>Updated <strong>{updated}</strong></span>
+      {next_line}
+    </div>
+    <div class="sector-legend">{legend}</div>
+  </header>
+  <main>
+    <section class="section" aria-labelledby="latest-h">
+      <h2 class="section-label" id="latest-h">Latest analysis</h2>
+      <div class="latest">{rows}</div>
+    </section>
+    <section aria-labelledby="topics-h">
+      <h2 class="section-label section" id="topics-h" style="padding-bottom:1rem">What we track</h2>
+      <div class="dashboard">{cards}</div>
+    </section>
+  </main>
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <h2 class="about-heading">About i20</h2>
+      <p class="about-text">i20 turns official statistics from the Office for National Statistics into plain-English analysis. We track {len(TOPICS)} measures of how the UK is doing, from youth unemployment and tech hiring to pay, prices, rents and health.</p>
+      <p class="about-text">When ONS publishes a new figure, i20 publishes a new article the same morning, with the numbers, a five-year chart and what they mean. Articles are drafted with AI from the official figures, and every number quoted is checked automatically against the ONS data before anything is published.</p>
+    </div>
+  </section>
+{footer()}</body>
+</html>
+"""
+
+
+def render_retired(target):
+    url = SITE + target
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <title>This briefing has moved | i20</title>
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="{url}">
+  <meta http-equiv="refresh" content="0; url={target}">
+</head>
+<body>
+  <p>This briefing is no longer published. <a href="{target}">Continue to i20</a>.</p>
+</body>
+</html>
+"""
+
+
+def write_text(path, content):
+    """Atomic write; skips the write when nothing changed (keeps git diffs clean)."""
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            if f.read() == content:
+                return False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(content)
@@ -465,385 +981,167 @@ def save_atomically(path, content):
         if os.path.exists(tmp):
             os.remove(tmp)
         raise
+    return True
+
+
+def render_sitemap(archive):
+    def url(loc, lastmod=None):
+        lm = f"<lastmod>{lastmod[:10]}</lastmod>" if lastmod else ""
+        return f"  <url><loc>{SITE}{loc}</loc>{lm}</url>"
+    arts = archive["articles"]
+    newest = max((a["published"] for a in arts), default=None)
+    out = [url("/", newest)]
+    for t in TOPICS:
+        if t["id"] in archive["latest"]:
+            mine = [a["published"] for a in arts if a["topic"] == t["id"]]
+            out.append(url(f"/insights/{t['hub']}.html", max(mine) if mine else None))
+    for a in sorted(arts, key=lambda x: x["published"], reverse=True):
+        out.append(url(f"/insights/{a['slug']}.html", a["published"]))
+    for page in ("terms", "privacy", "cookies"):
+        out.append(url(f"/{page}.html"))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(out) + "\n</urlset>\n")
+
+
+def render_feed(archive):
+    arts = sorted(archive["articles"], key=lambda x: x["published"], reverse=True)[:30]
+
+    def rfc822(iso):
+        return email.utils.format_datetime(datetime.strptime(iso, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc))
+
+    items = "".join(
+        "    <item>\n"
+        f"      <title>{esc(a['headline'])}</title>\n"
+        f"      <link>{SITE}/insights/{a['slug']}.html</link>\n"
+        f'      <guid isPermaLink="true">{SITE}/insights/{a["slug"]}.html</guid>\n'
+        f"      <description>{esc(a['description'])}</description>\n"
+        f"      <pubDate>{rfc822(a['published'])}</pubDate>\n"
+        f"      <category>{esc(TOPIC_BY_ID[a['topic']]['name'])}</category>\n"
+        "    </item>\n" for a in arts)
+    built = rfc822(arts[0]["published"]) if arts else email.utils.format_datetime(datetime.now(timezone.utc))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n'
+            "    <title>i20 — UK jobs, pay and prices, explained from official data</title>\n"
+            f"    <link>{SITE}/</link>\n"
+            "    <description>Plain-English analysis of new Office for National Statistics releases, published the morning each figure lands.</description>\n"
+            "    <language>en-gb</language>\n"
+            f"    <lastBuildDate>{built}</lastBuildDate>\n"
+            f'    <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>\n'
+            f"    <image><url>{SITE}/google-news-logo.png</url><title>i20</title><link>{SITE}/</link></image>\n"
+            + items + "  </channel>\n</rss>\n")
+
+
+def rebuild_site(archive):
+    """Regenerate every derived page from the archive. Returns number of files changed."""
+    changed = 0
+    for a in archive["articles"]:
+        changed += write_text(os.path.join(INSIGHTS_DIR, f"{a['slug']}.html"), render_article(a, archive))
+    for t in TOPICS:
+        s = archive["latest"].get(t["id"])
+        if s:
+            changed += write_text(os.path.join(INSIGHTS_DIR, f"{t['hub']}.html"), render_hub(t, s, archive))
+    hubs = {t["hub"] for t in TOPICS}
+    for slug, target in RETIRED.items():
+        if slug not in hubs:
+            changed += write_text(os.path.join(INSIGHTS_DIR, f"{slug}.html"), render_retired(target))
+    changed += write_text(os.path.join(ROOT, "index.html"), render_home(archive))
+    changed += write_text(os.path.join(ROOT, "sitemap.xml"), render_sitemap(archive))
+    changed += write_text(os.path.join(ROOT, "feed.xml"), render_feed(archive))
+    return changed
+
+
+# --------------------------------------------------------------------------
+# Archive
+# --------------------------------------------------------------------------
+
+def load_archive():
+    if os.path.exists(ARCHIVE_FILE):
+        with open(ARCHIVE_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    return {"version": 3, "articles": [], "latest": {}}
+
+
+def save_archive(archive):
+    write_text(ARCHIVE_FILE, json.dumps(archive, ensure_ascii=False, indent=1) + "\n")
+
+
+def last_published_period(archive, topic_id):
+    periods = [a["period"] for a in archive["articles"] if a["topic"] == topic_id]
+    return max(periods) if periods else None
 
 
 # --------------------------------------------------------------------------
 # Orchestration
 # --------------------------------------------------------------------------
 
+def build_client():
+    if os.environ.get("I20_FAKE_WRITER") == "1":
+        log.warning("I20_FAKE_WRITER=1 — writing placeholder text, not real articles")
+        return "fake"
+    from openai import OpenAI
+    key = os.environ.get("OPENAI_API_KEY")
+    if not key:
+        log.critical("OPENAI_API_KEY not set.")
+        sys.exit(1)
+    return OpenAI(api_key=key, timeout=OPENAI_TIMEOUT_SECONDS)
 
 
-# --------------------------------------------------------------------------
-# Step 5 — Generate individual article pages for SEO
-# --------------------------------------------------------------------------
+def main(argv):
+    archive = load_archive()
 
-PAGE_TEMPLATE = """<!DOCTYPE html>
-<html lang="en-GB">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title} — i20</title>
-  <meta name="description" content="{meta_desc}">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="https://i20.co.uk/insights/{slug}.html">
-  <meta property="og:title" content="{title} — i20">
-  <meta property="og:description" content="{meta_desc}">
-  <meta property="og:image" content="https://i20.co.uk/charts/{stat_key}.png">
-  <meta property="og:locale" content="en_GB">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{title} — i20">
-  <meta name="twitter:description" content="{meta_desc}">
-  <meta name="twitter:image" content="https://i20.co.uk/charts/{stat_key}.png">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="canonical" href="https://i20.co.uk/insights/{slug}.html">
-  <link rel="alternate" hreflang="en-GB" href="https://i20.co.uk/insights/{slug}.html">
-  <link rel="alternate" hreflang="en" href="https://i20.co.uk/insights/{slug}.html">
-  <link rel="alternate" type="application/rss+xml" title="i20 — Weekly UK Insights" href="https://i20.co.uk/feed.xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFDVTZ9X7M"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-KFDVTZ9X7M');</script>
-  <script type="application/ld+json">
-  {{
-    "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    "headline": "{title}",
-    "datePublished": "{date_iso}",
-    "dateModified": "{date_iso}",
-    "author": {{"@type": "Organization", "name": "i20"}},
-    "publisher": {{"@type": "Organization", "name": "i20", "url": "https://i20.co.uk", "logo": {{"@type": "ImageObject", "url": "https://i20.co.uk/google-news-logo.png", "width": 1000, "height": 1000}}}},
-    "description": "{meta_desc}",
-    "mainEntityOfPage": "https://i20.co.uk/insights/{slug}.html",
-    "image": "https://i20.co.uk/charts/{stat_key}.png",
-    "inLanguage": "en-GB",
-    "isAccessibleForFree": true
-  }}
-  </script>
-  <style>
-    :root{{--bg-page:#f0f1f3;--bg-card:#fff;--text-primary:#1a1a2e;--text-secondary:#52526a;--text-muted:#8a8a9e;--border-light:#e2e3e8;--border-rule:#d0d1d8;--sector-economy:#1e3a5f;--sector-technology:#0d9488;--sector-healthcare:#e8634a;--sector-education:#d97706;--sector-housing:#2d8a56;--sector-politics:#6C3483;--font-display:"Fraunces",Georgia,serif;--font-body:"Newsreader",Georgia,serif;--font-ui:"Inter",-apple-system,"Segoe UI",sans-serif}}
-    *,*::before,*::after{{box-sizing:border-box;margin:0;padding:0}}
-    body{{background:var(--bg-page);color:var(--text-primary);font-family:var(--font-ui);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}}
-    .page-wrap{{max-width:740px;margin:0 auto;padding:2rem 1.5rem 4rem}}
-    .back-link{{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.06em;color:var(--text-muted);text-decoration:none;margin-bottom:2rem;transition:color .2s}}
-    .back-link:hover{{color:var(--text-primary)}}
-    .article-card{{background:var(--bg-card);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04)}}
-    .article-stripe{{height:5px}}
-    .article-header{{padding:2rem 2.5rem 1.5rem}}
-    .article-sector{{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.75rem}}
-    .article-title{{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.02em}}
-    .article-date{{font-size:.75rem;color:var(--text-muted);margin-top:.75rem}}
-    .article-chart{{padding:1.5rem 2.5rem;background:var(--bg-page);border-top:1px solid var(--border-light);border-bottom:1px solid var(--border-light)}}
-    .article-chart img{{width:100%;height:auto;border-radius:8px}}
-    .article-body{{padding:2rem 2.5rem 2.5rem;font-family:var(--font-body);font-size:1.12rem;line-height:1.8}}
-    .article-body p{{margin-bottom:1rem}}
-    .article-body p:last-child{{margin-bottom:0}}
-    .article-body p:first-of-type::first-letter{{font-family:var(--font-display);font-weight:700;font-size:3.2em;line-height:.8;float:left;padding:.06em .1em 0 0}}
-    .article-source{{padding:1.25rem 2.5rem;border-top:1px solid var(--border-light);font-size:.72rem;color:var(--text-muted)}}
-    .share-bar{{padding:1.25rem 2.5rem;border-top:1px solid var(--border-light);display:flex;align-items:center;gap:.75rem}}
-    .share-label{{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}}
-    .share-btn{{display:inline-flex;align-items:center;gap:.35rem;padding:.4rem .9rem;border-radius:6px;font-size:.75rem;font-weight:500;text-decoration:none;color:#fff;transition:opacity .2s}}
-    .share-btn:hover{{opacity:.85}}
-    .share-btn--x{{background:#000}}
-    .share-btn--li{{background:#0A66C2}}
-    .site-footer{{max-width:740px;margin:0 auto;padding:2rem 1.5rem 3rem;font-size:.75rem;color:var(--text-muted)}}
-    .footer-inner{{border-top:1px solid var(--border-rule);padding-top:1.25rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}}
-    .footer-inner a{{color:var(--text-secondary);text-decoration:none}}
-    @media(max-width:600px){{.article-header,.article-body,.article-chart,.article-source{{padding-left:1.25rem;padding-right:1.25rem}}}}
-  </style>
-</head>
-<body>
-  <div class="page-wrap">
-    <a href="https://i20.co.uk" class="back-link">&larr; Back to all 20 insights</a>
-    <article class="article-card">
-      <div class="article-stripe" style="background:{sector_color}"></div>
-      <div class="article-header">
-        <div class="article-sector" style="color:{sector_color}">{sector}</div>
-        <h1 class="article-title">{title}</h1>
-        <p class="article-date">Data refreshed {date_display}</p>
-      </div>
-      <div class="article-chart">
-        <img src="../charts/{stat_key}.png" alt="{stat_label} trend chart" onerror="this.parentElement.style.display='none'">
-      </div>
-      <div class="article-body">
-        {article_html}
-      </div>
-      <div class="article-source">i20 &middot; Analysis generated weekly from open UK government statistics via the Office for National Statistics.</div>
-      <div class="share-bar">
-        <span class="share-label">Share</span>
-        <a class="share-btn share-btn--x" href="https://twitter.com/intent/tweet?text={url_title}%20%E2%80%94%20i20&url=https%3A%2F%2Fi20.co.uk%2Finsights%2F{slug}.html" target="_blank" rel="noopener">&#x1D54F;</a>
-        <a class="share-btn share-btn--li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fi20.co.uk%2Finsights%2F{slug}.html" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </article>
-  </div>
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>&copy; {year} i20.co.uk</span>
-      <span>&middot;</span>
-      <a href="mailto:info@i20.co.uk">info@i20.co.uk</a>
-      <span>&middot;</span>
-      <span>Data from <a href="https://www.ons.gov.uk" target="_blank" rel="noopener">ONS</a></span>
-      <span>&middot;</span>
-      <a href="/terms.html">Terms</a>
-      <span>&middot;</span>
-      <a href="/privacy.html">Privacy</a>
-      <span>&middot;</span>
-      <a href="/cookies.html">Cookies</a>
-      <span>&middot;</span>
-      <a href="/sitemap.xml">Sitemap</a>
-      <span>&middot;</span>
-      <a href="/feed.xml">RSS</a>
-    </div>
-  </footer>
-</body>
-</html>"""
+    if "--rebuild" in argv:
+        n = rebuild_site(archive)
+        log.info("Rebuild complete: %d files changed", n)
+        return 0
 
-
-def generate_article_page(topic, stat, article_html_content, stamp, date_iso, title=None, description=None):
-    """Generate a standalone HTML page for one insight."""
-    slug = SLUGS.get(topic["id"], "")
-    if not slug:
-        return None
-
-    page_title = title or topic.get("subject", "Insight")
-    sector_color = SECTOR_COLORS.get(topic["sector"], "#1e3a5f")
-    stat_label = stat.get("label", "")
-
-    # Use AI-generated description, or fall back to first ~150 chars
-    if description:
-        meta_desc = description
-    else:
-        import re as _re
-        plain = _re.sub(r'<[^>]+>', '', article_html_content)
-        meta_desc = plain[:155].rsplit(' ', 1)[0] + "..."
-
-    page_html = PAGE_TEMPLATE.format(
-        title=page_title,
-        slug=slug,
-        sector=topic["sector"],
-        sector_color=sector_color,
-        stat_key=topic["stat"],
-        stat_label=stat_label,
-        meta_desc=html.escape(meta_desc, quote=True),
-        article_html=article_html_content,
-        date_display=stamp,
-        date_iso=date_iso,
-        year=datetime.now(timezone.utc).strftime("%Y"),
-        url_title=urllib.parse.quote(page_title, safe=""),
-    )
-
-    insights_dir = os.path.join(os.path.dirname(INDEX_FILE), "insights")
-    os.makedirs(insights_dir, exist_ok=True)
-    page_path = os.path.join(insights_dir, f"{slug}.html")
-
-    with open(page_path, "w", encoding="utf-8") as f:
-        f.write(page_html)
-    log.info("Page generated: insights/%s.html", slug)
-    return slug
-
-
-# --------------------------------------------------------------------------
-# Step 6 — Generate "This Week's Lead" editorial
-# --------------------------------------------------------------------------
-
-EDITORIAL_PROMPT = (
-    "You are the editor of i20, a weekly UK data publication. Based on the "
-    "statistics provided, write a 3-4 sentence editorial introduction picking "
-    "the single most striking or newsworthy data point this week. Be opinionated, "
-    "direct, and conversational — this is your voice, not a report. Use British "
-    "English. Write in first person plural ('we'). Do not use headings or markdown. "
-    "Respond with the text only."
-)
-
-
-def generate_editorial(client, stats):
-    """Generate the weekly lead editorial paragraph."""
-    stats_summary = "\n".join(
-        f"- {v['label']}: {v['value']} ({v['period']})" for v in stats.values()
-    )
-    try:
-        response = client.chat.completions.create(
-            model=OPENAI_MODEL, temperature=0.8, max_tokens=200,
-            messages=[
-                {"role": "system", "content": EDITORIAL_PROMPT},
-                {"role": "user", "content": f"This week's UK statistics:\n{stats_summary}"},
-            ],
-        )
-        text = (response.choices[0].message.content or "").strip()
-        if len(text.split()) >= 20:
-            return text
-    except Exception as exc:
-        log.warning("Editorial generation failed: %s", exc)
-    return None
-
-
-# --------------------------------------------------------------------------
-# Step 7 — Generate dynamic sitemap
-# --------------------------------------------------------------------------
-
-def generate_sitemap(updated_slugs, stamp_iso):
-    """Write sitemap.xml with homepage + all individual article pages."""
-    sitemap_path = os.path.join(os.path.dirname(INDEX_FILE), "sitemap.xml")
-    urls = ['  <url>\n    <loc>https://i20.co.uk/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n    <lastmod>{}</lastmod>\n  </url>'.format(stamp_iso)]
-    for page in ['terms', 'privacy', 'cookies']:
-        urls.append('  <url>\n    <loc>https://i20.co.uk/{}.html</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.3</priority>\n    <lastmod>{}</lastmod>\n  </url>'.format(page, stamp_iso))
-    for slug in sorted(SLUGS.values()):
-        urls.append('  <url>\n    <loc>https://i20.co.uk/insights/{}.html</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n    <lastmod>{}</lastmod>\n  </url>'.format(slug, stamp_iso))
-    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{}\n</urlset>\n'.format('\n'.join(urls))
-    with open(sitemap_path, "w", encoding="utf-8") as f:
-        f.write(sitemap)
-    log.info("Sitemap generated with %d URLs", len(urls))
-
-
-# --------------------------------------------------------------------------
-# Step 8 — Generate RSS feed
-# --------------------------------------------------------------------------
-
-def generate_rss(generated_titles, stats, stamp_iso):
-    """Write feed.xml with the 20 weekly articles."""
-    base = os.path.dirname(INDEX_FILE)
-    items = []
-    for topic in TOPICS:
-        slug = SLUGS.get(topic["id"], "")
-        if not slug:
-            continue
-        title = html.escape(generated_titles.get(topic["id"], topic["subject"]))
-        stat = stats.get(topic["stat"])
-        desc = html.escape(f"Weekly data briefing on {topic['subject']} — sector: {topic['sector']}.")
-        if stat:
-            desc = html.escape(f"{stat['label']}: {stat['value']} ({stat['period']}). Weekly analysis of {topic['subject']}.")
-        items.append(
-            '    <item>\n'
-            f'      <title>{title}</title>\n'
-            f'      <link>https://i20.co.uk/insights/{slug}.html</link>\n'
-            f'      <guid isPermaLink="true">https://i20.co.uk/insights/{slug}.html</guid>\n'
-            f'      <description>{desc}</description>\n'
-            f'      <pubDate>{stamp_iso}</pubDate>\n'
-            f'      <category>{html.escape(topic["sector"])}</category>\n'
-            '    </item>'
-        )
-    feed = (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
-        '  <channel>\n'
-        '    <title>i20 — 20 insights reshaping the modern UK</title>\n'
-        '    <link>https://i20.co.uk</link>\n'
-        '    <description>Twenty weekly data-driven briefings across the economy, technology, healthcare, education, housing and politics — powered by official UK statistics.</description>\n'
-        '    <language>en-gb</language>\n'
-        f'    <lastBuildDate>{stamp_iso}</lastBuildDate>\n'
-        '    <atom:link href="https://i20.co.uk/feed.xml" rel="self" type="application/rss+xml"/>\n'
-        '    <image>\n'
-        '      <url>https://i20.co.uk/google-news-logo.png</url>\n'
-        '      <title>i20</title>\n'
-        '      <link>https://i20.co.uk</link>\n'
-        '    </image>\n'
-        + '\n'.join(items) + '\n'
-        '  </channel>\n'
-        '</rss>\n'
-    )
-    feed_path = os.path.join(base, "feed.xml")
-    with open(feed_path, "w", encoding="utf-8") as f:
-        f.write(feed)
-    log.info("RSS feed generated with %d items", len(items))
-
-
-def main():
-    log.info("=== i20 weekly update starting (v2) ===")
-
-    if not os.path.exists(INDEX_FILE):
-        log.critical("index.html not found at %s", INDEX_FILE)
+    fetched = {}
+    for t in TOPICS:
+        s = fetch_topic(t)
+        if s:
+            fetched[t["id"]] = s
+            log.info("%-22s %s = %s", t["id"], s["period_label"], s["value_text"])
+        else:
+            log.error("%s: could not fetch, skipping", t["id"])
+    if not fetched:
+        log.critical("No data fetched — leaving the site untouched.")
         return 1
 
-    stats = fetch_all_stats()
-    if not stats:
-        log.critical("No statistics fetched — leaving site untouched.")
-        return 1
+    new_topics = [t for t in TOPICS if t["id"] in fetched
+                  and (last_published_period(archive, t["id"]) or -1) < fetched[t["id"]]["period"]]
+    if not new_topics:
+        log.info("No new ONS releases since the last article for any topic. Nothing to publish.")
+        return 0
 
-    # Generate charts
-    chart_keys = generate_all_charts(stats)
-    log.info("Charts generated for: %s", ", ".join(sorted(chart_keys)) or "none")
-
-    # Generate articles
+    archive["latest"].update(fetched)
     client = build_client()
-    with open(INDEX_FILE, "r", encoding="utf-8") as fh:
-        html_doc = fh.read()
-
-    updated = 0
-    generated_titles = {}  # {card_id: headline} for article page generation
-    generated_descriptions = {}  # {card_id: meta_description} for article pages
-    for topic in TOPICS:
-        stat = stats.get(topic["stat"])
-        if not stat:
-            log.warning("Card %s: stat unavailable, keeping old text", topic["id"])
+    published = 0
+    for t in new_topics:
+        s = fetched[t["id"]]
+        slug = f"{t['slug']}-{slugify(s['period_label'])}"
+        if any(a["slug"] == slug for a in archive["articles"]):
             continue
-
-        headline, description, article = generate_article(client, topic, stat)
-        if not article:
-            log.warning("Card %s: generation failed, keeping old text", topic["id"])
+        draft = write_article(client, t, s, archive["latest"])
+        if not draft:
+            log.error("%s: no draft passed the checks — will try again on the next run", t["id"])
             continue
+        stats = {k: v for k, v in s.items() if k != "history"}
+        archive["articles"].append({
+            "slug": slug, "topic": t["id"], "period": s["period"], "period_label": s["period_label"],
+            "published": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "stats": stats, **draft,
+        })
+        draw_chart(t, s, os.path.join(CHARTS_DIR, f"{slug}.png"))
+        published += 1
+        log.info("Published %s — %s", slug, draft["headline"])
 
-        generated_titles[topic["id"]] = headline
-        if description:
-            generated_descriptions[topic["id"]] = description
-        article_html = article_to_html(article)
-        html_doc = inject_html(html_doc, f"insight-{topic['id']}-content", article_html)
-        html_doc = inject_text(html_doc, f"card-{topic['id']}-desc",
-                               summarise_for_card(article, stat))
-        # Inject the fresh headline into card title, aria-label, and insight title
-        html_doc = inject_card_title(html_doc, topic["id"], headline)
-        html_doc = inject_insight_title(html_doc, f"insight-{topic['id']}-title", headline)
-        updated += 1
-        log.info("Card %s updated — \"%s\"", topic["id"], headline)
+    for t in TOPICS:
+        if t["id"] in fetched:
+            draw_chart(t, fetched[t["id"]], os.path.join(CHARTS_DIR, f"topic-{t['id']}.png"))
 
-    if updated == 0:
-        log.critical("Zero cards updated — refusing to rewrite index.html.")
-        return 1
-
-    stamp = datetime.now(timezone.utc).strftime("%d %B %Y, %H:%M UTC")
-    stamp_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    html_doc = inject_text(html_doc, "last-updated", stamp)
-
-    # Generate "This Week's Lead" editorial
-    editorial = generate_editorial(client, stats)
-    if editorial:
-        html_doc = inject_text(html_doc, "lead-editorial-content", editorial)
-        log.info("Editorial lead generated")
-
-    save_atomically(INDEX_FILE, html_doc)
-
-    # Generate individual article pages for SEO
-    page_slugs = []
-    for topic in TOPICS:
-        stat = stats.get(topic["stat"])
-        if not stat:
-            continue
-        content_el_id = f"insight-{topic['id']}-content"
-        # Extract the article HTML from the updated index.html
-        import re as _re
-        match = _re.search(
-            r'<div[^>]*\bid="' + _re.escape(content_el_id) + r'"[^>]*>(.*?)</div>',
-            html_doc, _re.DOTALL
-        )
-        if match:
-            article_html_content = match.group(1)
-            # Use the generated headline, or fall back to subject
-            page_title = generated_titles.get(topic["id"], topic["subject"])
-            page_desc = generated_descriptions.get(topic["id"])
-            slug = generate_article_page(topic, stat, article_html_content, stamp, stamp_iso, page_title, page_desc)
-            if slug:
-                page_slugs.append(slug)
-
-    # Generate dynamic sitemap
-    generate_sitemap(page_slugs, stamp_iso[:10])
-
-    # Generate RSS feed
-    generate_rss(generated_titles, stats, stamp_iso)
-
-    log.info("=== Done: %d/%d cards refreshed, %d pages generated ===",
-             updated, len(TOPICS), len(page_slugs))
+    save_archive(archive)
+    n = rebuild_site(archive)
+    log.info("=== Done: %d new article(s), %d files changed ===", published, n)
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

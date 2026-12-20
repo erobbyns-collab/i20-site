@@ -1,9 +1,17 @@
-name: Automated Weekly UK Society Data Update
+name: Publish new ONS releases
 
+# ONS publishes at 07:00 UK time. This checks every weekday shortly after and
+# writes an article only for topics with a newly released figure. On days with
+# nothing new it exits without committing anything.
 on:
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "30 7 * * 1-5"
   workflow_dispatch:
+    inputs:
+      rebuild:
+        description: "Rebuild every page from the archive, without fetching or writing anything new"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -14,9 +22,9 @@ concurrency:
 
 jobs:
   update-and-deploy:
-    name: Fetch data, generate insights, publish
+    name: Check ONS, publish anything new
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
 
     steps:
       - name: Check out repository
@@ -25,38 +33,38 @@ jobs:
           persist-credentials: true
           fetch-depth: 1
 
-      - name: Set up Python 3.10
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
+          python-version: "3.12"
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           python -m pip install "requests>=2.31" "openai>=1.30" "matplotlib>=3.8"
 
-      - name: Run weekly data + AI content update
+      - name: Run pipeline
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-        run: python update_data.py
+          REBUILD: ${{ inputs.rebuild }}
+        run: |
+          if [ "$REBUILD" = "true" ]; then
+            python update_data.py --rebuild
+          else
+            python update_data.py
+          fi
 
-      - name: Commit and push updated site
+      - name: Commit and push
         run: |
           git config user.name  "i20-insights-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Check for any changes (index.html and charts/)
-          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
-            echo "No changes — nothing to publish this week."
+          git add index.html sitemap.xml feed.xml insights charts _pipeline assets
+          if git diff --cached --quiet; then
+            echo "Nothing new to publish."
             exit 0
           fi
 
-          git add index.html
-          git add charts/ --force 2>/dev/null || true
-          git add insights/ --force 2>/dev/null || true
-          git add sitemap.xml 2>/dev/null || true
-          git add feed.xml 2>/dev/null || true
-
-          git commit -m "Automated weekly UK society data update"
+          git commit -m "Publish new ONS releases"
           git pull --rebase origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
