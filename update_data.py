@@ -61,7 +61,10 @@ INSIGHTS_DIR = os.path.join(ROOT, "insights")
 CHARTS_DIR = os.path.join(ROOT, "charts")
 SITE = "https://i20.co.uk"
 
-OPENAI_MODEL = os.environ.get("I20_MODEL", "gpt-4o-mini")
+# The stronger model is tried first; if the account cannot use it, the run
+# switches to the fallback automatically and logs a warning.
+OPENAI_MODEL = os.environ.get("I20_MODEL", "gpt-4.1")
+FALLBACK_MODEL = "gpt-4o-mini"
 OPENAI_TIMEOUT_SECONDS = 90
 HTTP_TIMEOUT_SECONDS = 25
 MAX_RETRIES = 3
@@ -516,8 +519,9 @@ SYSTEM_PROMPT = (
     "Do not use dramatic words such as plummet, soar, surge, skyrocket, staggering or alarming.\n"
     "3. Only call something a trend, or say it is consistent or steady, if the recent comparable "
     "periods in the fact sheet actually show that. If the figure rose and then fell, say so.\n"
-    "4. Do not claim causes the data cannot show. You may discuss possible explanations, clearly "
-    "framed as possibilities.\n"
+    "4. Do not claim causes or consequences the data cannot show (for example, that people's health "
+    "is improving because fewer are inactive through sickness). You may discuss possible "
+    "explanations, clearly framed as possibilities.\n"
     "5. Name periods exactly as the fact sheet does, for example 'July to September 2026'.\n"
     "6. Do not repeat a figure you have already given. Avoid filler such as 'it is important to "
     "note', 'overall', 'in conclusion', 'landscape', 'navigate', 'remains to be seen' and "
@@ -529,15 +533,54 @@ SYSTEM_PROMPT = (
     '  "description": one sentence of 120 to 160 characters for search results. State the latest '
     "figure and the most important comparison as a plain fact. Do not start with Explore, "
     "Discover, Learn, Find out, This article or This analysis.\n"
-    '  "paragraphs": an array of 4 or 5 paragraphs, 300 to 450 words in total. Open with what '
+    '  "paragraphs": an array of 4 or 5 paragraphs, about 380 words in total (320 to 450). Open with what '
     "happened. Then compare with the previous period and a year earlier, using the recent periods "
     "to describe the path honestly. Then give context from the five-year range. Finish with what it "
     "means, using the angle given."
 )
 
+TREND_WORDS = re.compile(r"\b(consistent(ly)?|continu(ing|ous|ed) (trend|decline|rise|fall|increase|decrease)|"
+                         r"steady (decline|rise|fall|increase|decrease)|(downward|upward) (trend|trajectory)|"
+                         r"sustained (decline|rise|fall|increase|decrease))\b", re.I)
+STEADY_WORDS = re.compile(r"\b(steady|unchanged|holds?|holding|stable|flat at)\b", re.I)
 BANNED_DESC_START = re.compile(r"^(explore|discover|learn|find out|this article|this analysis)\b", re.I)
 BANNED_HEADLINE_WORDS = re.compile(r"\b(plummet\w*|soar\w*|surg\w*|skyrocket\w*|staggering|alarming|shock\w*|crash\w*)\b", re.I)
 NUMBER_RE = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?")
+
+
+def describe_path(kind, recent):
+    """Plain-English path through the recent comparable periods, e.g. 'rose from 15.9%
+    (July to September 2025) to 16.4% (April to June 2026), then fell to 14.9% (July to
+    September 2026)'. Computed here so the writer cannot misread the direction.
+    Returns (text, moved_in_one_direction)."""
+    if len(recent) < 3:
+        return "", True
+    vals = []
+    for label, text in recent:
+        nums = numbers_in(text)
+        vals.append((label, text, nums[0] if nums else 0.0))
+    tol = 500 if kind == "count_k" else 0.05  # count_k texts are full numbers, e.g. 704,000
+    steps = []
+    for (_, _, v0), (_, _, v1) in zip(vals, vals[1:]):
+        d = v1 - v0
+        steps.append("unchanged" if abs(d) < tol else ("rose" if d > 0 else "fell"))
+    parts, i = [], 0
+    while i < len(steps):
+        j = i
+        while j + 1 < len(steps) and steps[j + 1] == steps[i]:
+            j += 1
+        a, b = vals[i], vals[j + 1]
+        if steps[i] == "unchanged" and not parts:
+            parts.append(f"was {a[1]} in {a[0]} and unchanged at {b[1]} in {b[0]}")
+        elif steps[i] == "unchanged":
+            parts.append(f"was unchanged at {b[1]} ({b[0]})")
+        elif not parts:
+            parts.append(f"{steps[i]} from {a[1]} ({a[0]}) to {b[1]} ({b[0]})")
+        else:
+            parts.append(f"{steps[i]} to {b[1]} ({b[0]})")
+        i = j + 1
+    one_direction = len({x for x in steps if x != "unchanged"}) <= 1
+    return ", then ".join(parts), one_direction
 
 
 def fact_sheet(topic, stats, latest):
@@ -548,7 +591,16 @@ def fact_sheet(topic, stats, latest):
         f"Latest value: {stats['value_text']}",
     ]
     if topic["kind"] == "growth":
+        def plain(v, label):
+            if abs(v) < 0.05:
+                return f"did not grow in {label} (0.0%)"
+            return f"{'grew' if v > 0 else 'shrank'} by {abs(v):.1f}% in {label}"
         lines += [
+            f"In plain terms: the economy {plain(stats['value'], stats['period_label'])}, after it "
+            f"{plain(stats['prev'], stats['prev_label'])}. The growth rate is "
+            + ("the same as" if stats["prev_dir"] == "unchanged" else
+               ("higher than" if stats["prev_dir"] == "up" else "lower than"))
+            + " the previous month's.",
             f"Previous month ({stats['prev_label']}): {stats['prev_text']}",
             f"Same month a year earlier ({stats['year_label']}): {stats['year_text']}",
             "A positive figure means the economy grew that month; negative means it shrank.",
@@ -563,6 +615,11 @@ def fact_sheet(topic, stats, latest):
     if stats.get("recent"):
         lines.append("Recent comparable periods, oldest first: "
                      + "; ".join(f"{lbl}: {val}" for lbl, val in stats["recent"]) + ".")
+        path, one_way = describe_path(topic["kind"], stats["recent"])
+        if path:
+            lines.append(f"Path over those periods (use this, do not contradict it): the figure {path}."
+                         + ("" if one_way else " It did not move in one direction throughout, so do not "
+                            "describe it as a consistent or continuing trend."))
     lines += [
         f"Five-year high: {stats['high_text']} ({stats['high_label']}). "
         f"Five-year low: {stats['low_text']} ({stats['low_label']}).",
@@ -625,6 +682,18 @@ def check_draft(topic, stats, draft, allowed):
     if re.search(r"\b(HEADLINE|DESCRIPTION|ARTICLE)\s*:", " ".join([headline, desc] + paras)):
         problems.append("contains a leftover label such as DESCRIPTION:")
 
+    if stats.get("recent"):
+        _, one_way = describe_path(topic["kind"], stats["recent"])
+        m = TREND_WORDS.search(" ".join([headline, desc] + paras))
+        if not one_way and m:
+            problems.append(f"says '{m.group(0)}', but the recent periods went up and down; "
+                            "describe the path as given in the fact sheet")
+    if stats["prev_dir"] != "unchanged":
+        m = STEADY_WORDS.search(headline + " " + desc)
+        if m:
+            problems.append(f"headline or description says '{m.group(0)}', but the figure changed "
+                            f"({stats['prev_long']} on the previous period)")
+
     bad = sorted({n for n in numbers_in(" ".join([headline, desc] + paras))
                   if round(n, 2) not in allowed and round(abs(n), 2) not in allowed})
     if bad:
@@ -645,6 +714,9 @@ def check_draft(topic, stats, draft, allowed):
     return problems
 
 
+MODEL_IN_USE = [OPENAI_MODEL]
+
+
 def write_article(client, topic, stats, latest):
     """Return {'headline','description','paragraphs'} or None."""
     sheet = fact_sheet(topic, stats, latest)
@@ -658,10 +730,14 @@ def write_article(client, topic, stats, latest):
                 draft = fake_draft(topic, stats)
             else:
                 resp = client.chat.completions.create(
-                    model=OPENAI_MODEL, temperature=0.5, max_tokens=1400,
+                    model=MODEL_IN_USE[0], temperature=0.4, max_tokens=1400,
                     response_format={"type": "json_object"}, messages=messages)
                 draft = json.loads(resp.choices[0].message.content or "{}")
         except Exception as exc:
+            if client != "fake" and MODEL_IN_USE[0] != FALLBACK_MODEL and "model" in str(exc).lower():
+                log.warning("Model %s unavailable (%s) — switching to %s", MODEL_IN_USE[0], exc, FALLBACK_MODEL)
+                MODEL_IN_USE[0] = FALLBACK_MODEL
+                continue
             log.warning("%s: writer failed on attempt %d: %s", topic["id"], attempt, exc)
             time.sleep(RETRY_BACKOFF_SECONDS * attempt)
             continue
