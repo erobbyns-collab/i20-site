@@ -1,0 +1,3938 @@
+{
+ "version": 3,
+ "articles": [
+  {
+   "slug": "uk-youth-unemployment-rate-july-to-september-2026",
+   "topic": "youth-unemployment",
+   "period": 24320,
+   "period_label": "July to September 2026",
+   "published": "2026-12-20T14:49:31Z",
+   "stats": {
+    "period": 24320,
+    "period_label": "July to September 2026",
+    "value": 14.9,
+    "value_text": "14.9%",
+    "prev": 16.4,
+    "prev_label": "April to June 2026",
+    "prev_text": "16.4%",
+    "prev_dir": "down",
+    "prev_short": "▼ 1.5 pts",
+    "prev_long": "down 1.5 percentage points",
+    "year": 15.9,
+    "year_label": "July to September 2025",
+    "year_text": "15.9%",
+    "year_dir": "down",
+    "year_short": "▼ 1.0 pts",
+    "year_long": "down 1.0 percentage points",
+    "high_text": "16.4%",
+    "high_label": "April to June 2026",
+    "low_text": "9.3%",
+    "low_label": "April to June 2022",
+    "recent": [
+     [
+      "July to September 2025",
+      "15.9%"
+     ],
+     [
+      "October to December 2025",
+      "16.1%"
+     ],
+     [
+      "January to March 2026",
+      "16.2%"
+     ],
+     [
+      "April to June 2026",
+      "16.4%"
+     ],
+     [
+      "July to September 2026",
+      "14.9%"
+     ]
+    ],
+    "series_title": "LFS: Unemployment rate: UK: All: Aged 16-24: %: SA",
+    "cdid": "MGWY",
+    "dataset": "LMS",
+    "release_date": "15 December 2026",
+    "next_release": "19 January 2027",
+    "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgwy/lms"
+   },
+   "headline": "UK youth unemployment rate falls to 14.9% in July to September 2026",
+   "description": "The youth unemployment rate is now 14.9%, down from 16.4% in the previous period and 15.9% a year earlier.",
+   "paragraphs": [
+    "The youth unemployment rate for those aged 16 to 24 has decreased to 14.9% in the period from July to September 2026. This represents a decline of 1.5 percentage points from the previous period, which saw a rate of 16.4% from April to June 2026. The latest figure also shows a decrease of 1.0 percentage point compared to the same period a year earlier, when the rate was 15.9% in July to September 2025.",
+    "Looking at the recent comparable periods, the youth unemployment rate has shown a downward trajectory. It was recorded at 15.9% in July to September 2025, then increased slightly to 16.1% in October to December 2025, followed by a further rise to 16.2% in January to March 2026. However, this trend reversed in the subsequent quarters, with the rate rising to 16.4% in April to June 2026 before falling to the current rate of 14.9%. This indicates a significant shift in the job market for young people over the last few months.",
+    "In the context of the last five years, the youth unemployment rate reached a high of 16.4% in April to June 2026, which is the highest rate recorded in this period. The lowest rate was 9.3% in April to June 2022. The current rate of 14.9% is still above this five-year low, suggesting that while there has been improvement, the job market for young people has not fully recovered to its best levels seen in the past.",
+    "The recent decline in the youth unemployment rate may reflect a more favourable environment for entry-level jobs. As employers increasingly adopt AI tools, it is possible that this shift is influencing hiring practices and the types of roles available to younger workers. However, the data does not establish a direct link between the adoption of AI and the changes in youth unemployment. Other factors, such as broader economic conditions and the cost of hiring, could also play significant roles in shaping the current job market for young people."
+   ]
+  },
+  {
+   "slug": "uk-tech-job-vacancies-august-to-october-2026",
+   "topic": "tech-vacancies",
+   "period": 24321,
+   "period_label": "August to October 2026",
+   "published": "2026-12-20T14:49:42Z",
+   "stats": {
+    "period": 24321,
+    "period_label": "August to October 2026",
+    "value": 38.0,
+    "value_text": "38,000",
+    "prev": 36.0,
+    "prev_label": "May to July 2026",
+    "prev_text": "36,000",
+    "prev_dir": "up",
+    "prev_short": "▲ 2,000",
+    "prev_long": "up 2,000 (5.6%)",
+    "year": 35.0,
+    "year_label": "August to October 2025",
+    "year_text": "35,000",
+    "year_dir": "up",
+    "year_short": "▲ 3,000",
+    "year_long": "up 3,000 (8.6%)",
+    "high_text": "78,000",
+    "high_label": "March to May 2022",
+    "low_text": "34,000",
+    "low_label": "April to June 2025",
+    "recent": [
+     [
+      "August to October 2025",
+      "35,000"
+     ],
+     [
+      "November 2025 to January 2026",
+      "40,000"
+     ],
+     [
+      "February to April 2026",
+      "39,000"
+     ],
+     [
+      "May to July 2026",
+      "36,000"
+     ],
+     [
+      "August to October 2026",
+      "38,000"
+     ]
+    ],
+    "series_title": "UK Job Vacancies (thousands) - Information & Communication.",
+    "cdid": "JP9P",
+    "dataset": "LMS",
+    "release_date": "15 December 2026",
+    "next_release": "19 January 2027",
+    "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jp9p/lms"
+   },
+   "headline": "UK tech hiring job vacancies rise to 38,000 in latest data",
+   "description": "Job vacancies in information and communication reached 38,000, up 2,000 from the previous period and 3,000 from a year earlier.",
+   "paragraphs": [
+    "Job vacancies in the information and communication sector have increased to 38,000 for the period August to October 2026. This represents a rise of 2,000 from the previous period of May to July 2026, when vacancies stood at 36,000. The latest figure indicates a growing interest in hiring within this sector, which has seen fluctuations in demand over recent months.",
+    "When compared to the same period a year earlier, the number of job vacancies has increased by 3,000 from 35,000 in August to October 2025. This upward movement over the year suggests that the sector is recovering and expanding, building on the previous year's figures. The sector saw a peak of 40,000 job vacancies in November 2025 to January 2026, followed by a decline to 39,000 in February to April 2026 and then down to 36,000 in May to July 2026 before the most recent increase.",
+    "Looking at the five-year range, the information and communication sector has experienced significant variability in job vacancies. The highest number recorded in this timeframe was 78,000 in March to May 2022, while the lowest was 34,000 in April to June 2025. The current figure of 38,000 is above this recent low but still well below the peak observed in 2022, indicating that while there is growth, it has not yet returned to its highest levels.",
+    "The increase in job vacancies in the information and communication sector may suggest a rising demand for skilled workers, which could be influenced by advances in technology, including artificial intelligence. As businesses increasingly integrate new technologies into their operations, the need for talent in this area may continue to grow, potentially impacting hiring practices across the sector.",
+    "In the context of the total UK job market, which recorded 704,000 vacancies in August to October 2026, the information and communication sector represents a small but important segment. The rise in vacancies could indicate a strengthening demand for tech talent, as companies invest in digital transformation and seek to enhance their capabilities in an increasingly competitive landscape."
+   ]
+  },
+  {
+   "slug": "uk-unemployment-rate-july-to-september-2026",
+   "topic": "unemployment",
+   "period": 24320,
+   "period_label": "July to September 2026",
+   "published": "2026-12-20T14:49:54Z",
+   "stats": {
+    "period": 24320,
+    "period_label": "July to September 2026",
+    "value": 4.7,
+    "value_text": "4.7%",
+    "prev": 4.9,
+    "prev_label": "April to June 2026",
+    "prev_text": "4.9%",
+    "prev_dir": "down",
+    "prev_short": "▼ 0.2 pts",
+    "prev_long": "down 0.2 percentage points",
+    "year": 5.1,
+    "year_label": "July to September 2025",
+    "year_text": "5.1%",
+    "year_dir": "down",
+    "year_short": "▼ 0.4 pts",
+    "year_long": "down 0.4 percentage points",
+    "high_text": "5.2%",
+    "high_label": "October to December 2025",
+    "low_text": "3.6%",
+    "low_label": "May to July 2022",
+    "recent": [
+     [
+      "July to September 2025",
+      "5.1%"
+     ],
+     [
+      "October to December 2025",
+      "5.2%"
+     ],
+     [
+      "January to March 2026",
+      "4.9%"
+     ],
+     [
+      "April to June 2026",
+      "4.9%"
+     ],
+     [
+      "July to September 2026",
+      "4.7%"
+     ]
+    ],
+    "series_title": "Unemployment rate (aged 16 and over, seasonally adjusted): %",
+    "cdid": "MGSX",
+    "dataset": "LMS",
+    "release_date": "15 December 2026",
+    "next_release": "19 January 2027",
+    "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms"
+   },
+   "headline": "UK unemployment rate falls to 4.7% in July to September 2026",
+   "description": "The unemployment rate is now 4.7%, down from 4.9% in the previous quarter and 5.1% a year ago.",
+   "paragraphs": [
+    "The unemployment rate for those aged 16 and over in the UK decreased to 4.7% during July to September 2026. This marks a decline of 0.2 percentage points from the previous period of April to June 2026, when the rate was 4.9%. The most recent figure also reflects a downward trend compared to a year earlier, when the unemployment rate was 5.1% in July to September 2025, indicating a reduction of 0.4 percentage points over the year.",
+    "Examining the recent comparable periods, the unemployment rate has shown a consistent decrease. It was 5.2% in October to December 2025, then fell to 4.9% in both January to March 2026 and April to June 2026, before reaching 4.7% in the latest quarter. This pattern suggests that the job market may be improving, as fewer individuals are unemployed compared to earlier this year and last year.",
+    "In the context of the past five years, the current unemployment rate of 4.7% is lower than the five-year high of 5.2% recorded in October to December 2025. However, it remains above the five-year low of 3.6% seen in May to July 2022. The fluctuations in the unemployment rate over these years illustrate the varying conditions in the job market, with the current rate reflecting a more positive scenario compared to the high point of last year.",
+    "The decrease in the unemployment rate could indicate a strengthening job market for those looking for work. However, the total number of job vacancies in the UK was 704,000 in August to October 2026, which suggests that while unemployment is decreasing, the availability of jobs may still be a concern. Additionally, the Labour Force Survey has experienced low response rates in recent years, meaning that small changes in the unemployment rate should be interpreted with caution. These factors highlight the complexity of the current labour market situation and the need for careful analysis of ongoing trends."
+   ]
+  },
+  {
+   "slug": "uk-job-vacancies-august-to-october-2026",
+   "topic": "vacancies",
+   "period": 24321,
+   "period_label": "August to October 2026",
+   "published": "2026-12-20T14:50:05Z",
+   "stats": {
+    "period": 24321,
+    "period_label": "August to October 2026",
+    "value": 704.0,
+    "value_text": "704,000",
+    "prev": 707.0,
+    "prev_label": "May to July 2026",
+    "prev_text": "707,000",
+    "prev_dir": "down",
+    "prev_short": "▼ 3,000",
+    "prev_long": "down 3,000 (0.4%)",
+    "year": 732.0,
+    "year_label": "August to October 2025",
+    "year_text": "732,000",
+    "year_dir": "down",
+    "year_short": "▼ 28,000",
+    "year_long": "down 28,000 (3.8%)",
+    "high_text": "1,294,000",
+    "high_label": "March to May 2022",
+    "low_text": "695,000",
+    "low_label": "July to September 2026",
+    "recent": [
+     [
+      "August to October 2025",
+      "732,000"
+     ],
+     [
+      "November 2025 to January 2026",
+      "725,000"
+     ],
+     [
+      "February to April 2026",
+      "710,000"
+     ],
+     [
+      "May to July 2026",
+      "707,000"
+     ],
+     [
+      "August to October 2026",
+      "704,000"
+     ]
+    ],
+    "series_title": "UK Vacancies (thousands) - Total",
+    "cdid": "AP2Y",
+    "dataset": "LMS",
+    "release_date": "15 December 2026",
+    "next_release": "19 January 2027",
+    "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ap2y/lms"
+   },
+   "headline": "UK job vacancies total 704,000, down 3,000 from last period",
+   "description": "The latest figure for job vacancies is 704,000, down from 707,000 in the previous period, indicating a slight decline in hiring demand.",
+   "paragraphs": [
+    "The total number of job vacancies in the UK has decreased to 704,000 for the period of August to October 2026. This represents a decline of 3,000 vacancies, or 0.4%, from the previous period of May to July 2026, which recorded 707,000 vacancies. This drop marks a continuation of a downward trend in job vacancies observed over the past several months.",
+    "When compared to a year earlier, the current figure shows a more significant decline of 28,000 vacancies, down from 732,000 in August to October 2025. The trajectory of job vacancies has been consistently decreasing since that time, with the numbers falling from 732,000 to 725,000 in November 2025 to January 2026, and then to 710,000 in February to April 2026, before reaching the latest figure of 704,000.",
+    "Over the last five years, the highest number of job vacancies was recorded at 1,294,000 during the period of March to May 2022. Since then, there has been a noticeable decline, with the most recent count of 704,000 being close to the five-year low of 695,000 seen in July to September 2026. This substantial reduction in job openings compared to the peak in 2022 reflects broader shifts in the labour market.",
+    "The decrease in job vacancies may suggest that it is becoming more challenging for job seekers to find employment, as fewer positions are available. Additionally, this decline could indicate that employers are becoming more cautious in their hiring practices, potentially in response to economic uncertainties or changes in demand for labour. With the unemployment rate at 4.7% in July to September 2026, the job market appears to be tightening, which may further complicate the job search for many individuals."
+   ]
+  },
+  {
+   "slug": "uk-redundancy-rate-july-to-september-2026",
+   "topic": "redundancies",
+   "period": 24320,
+   "period_label": "July to September 2026",
+   "published": "2026-12-20T14:50:17Z",
+   "stats": {
+    "period": 24320,
+    "period_label": "July to September 2026",
+    "value": 4.1,
+    "value_text": "4.1 per 1,000 employees",
+    "prev": 3.9,
+    "prev_label": "April to June 2026",
+    "prev_text": "3.9 per 1,000 employees",
+    "prev_dir": "up",
+    "prev_short": "▲ 0.2",
+    "prev_long": "up 0.2 per 1,000 employees",
+    "year": 5.3,
+    "year_label": "July to September 2025",
+    "year_text": "5.3 per 1,000 employees",
+    "year_dir": "down",
+    "year_short": "▼ 1.2",
+    "year_long": "down 1.2 per 1,000 employees",
+    "high_text": "5.3 per 1,000 employees",
+    "high_label": "July to September 2025",
+    "low_text": "1.8 per 1,000 employees",
+    "low_label": "February to April 2022",
+    "recent": [
+     [
+      "July to September 2025",
+      "5.3 per 1,000 employees"
+     ],
+     [
+      "October to December 2025",
+      "4.5 per 1,000 employees"
+     ],
+     [
+      "January to March 2026",
+      "3.8 per 1,000 employees"
+     ],
+     [
+      "April to June 2026",
+      "3.9 per 1,000 employees"
+     ],
+     [
+      "July to September 2026",
+      "4.1 per 1,000 employees"
+     ]
+    ],
+    "series_title": "LFS: ILO redundancy rate: UK: All: SA",
+    "cdid": "BEIR",
+    "dataset": "LMS",
+    "release_date": "15 December 2026",
+    "next_release": "19 January 2027",
+    "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/redundancies/timeseries/beir/lms"
+   },
+   "headline": "UK redundancy rate rises to 4.1 per 1,000 employees",
+   "description": "The redundancy rate is now 4.1 per 1,000 employees, up from 3.9 in the previous quarter but down from 5.3 a year ago.",
+   "paragraphs": [
+    "The redundancy rate in the UK has risen to 4.1 per 1,000 employees for the period July to September 2026. This represents an increase of 0.2 per 1,000 employees from the previous quarter, April to June 2026, when the rate was 3.9 per 1,000 employees.",
+    "Looking back over the same period last year, the redundancy rate was significantly higher at 5.3 per 1,000 employees in July to September 2025. This shows a decrease of 1.2 per 1,000 employees over the year, suggesting that job security has improved for many workers compared to this time last year.",
+    "In the context of recent trends, the redundancy rate has fluctuated over the past several quarters. After reaching 5.3 per 1,000 employees in July to September 2025, the rate fell to 4.5 per 1,000 employees in October to December 2025, and then further down to 3.8 per 1,000 employees in January to March 2026. The increase in the latest period indicates a potential change in the employment landscape.",
+    "Over the last five years, the redundancy rate has seen a high of 5.3 per 1,000 employees in July to September 2025 and a low of 1.8 per 1,000 employees in February to April 2022. These figures illustrate the volatility of the job market and the impact of broader economic conditions on employment.",
+    "The current redundancy rate of 4.1 per 1,000 employees may suggest that some employers are beginning to make adjustments to their workforce as they navigate changing economic conditions. While the rate is lower than it was a year ago, the recent rise could indicate that job security remains a concern for some workers as employers reassess their staffing needs."
+   ]
+  },
+  {
+   "slug": "uk-wage-growth-august-to-october-2026",
+   "topic": "pay",
+   "period": 24321,
+   "period_label": "August to October 2026",
+   "published": "2026-12-20T14:50:22Z",
+   "stats": {
+    "period": 24321,
+    "period_label": "August to October 2026",
+    "value": 3.3,
+    "value_text": "3.3%",
+    "prev": 3.9,
+    "prev_label": "May to July 2026",
+    "prev_text": "3.9%",
+    "prev_dir": "down",
+    "prev_short": "▼ 0.6 pts",
+    "prev_long": "down 0.6 percentage points",
+    "year": 4.9,
+    "year_label": "August to October 2025",
+    "year_text": "4.9%",
+    "year_dir": "down",
+    "year_short": "▼ 1.6 pts",
+    "year_long": "down 1.6 percentage points",
+    "high_text": "8.5%",
+    "high_label": "May to July 2023",
+    "low_text": "3.3%",
+    "low_label": "August to October 2026",
+    "recent": [
+     [
+      "August to October 2025",
+      "4.9%"
+     ],
+     [
+      "November 2025 to January 2026",
+      "4.1%"
+     ],
+     [
+      "February to April 2026",
+      "4.4%"
+     ],
+     [
+      "May to July 2026",
+      "3.9%"
+     ],
+     [
+      "August to October 2026",
+      "3.3%"
+     ]
+    ],
+    "series_title": "AWE: Whole Economy Year on Year Three Month Average Growth (%): Seasonally Adjusted Total Pay Excluding Arrears",
+    "cdid": "KAC3",
+    "dataset": "LMS",
+    "release_date": "15 December 2026",
+    "next_release": "19 January 2027",
+    "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kac3/lms"
+   },
+   "headline": "UK pay growth falls to 3.3%, down from 3.9%",
+   "description": "Average total pay growth is now 3.3%, down from 4.9% a year earlier, indicating a decline in real earnings against inflation.",
+   "paragraphs": [
+    "The latest data from the Office for National Statistics shows that annual growth in average total pay has fallen to 3.3% for the period of August to October 2026. This marks a decline of 0.6 percentage points from the previous comparable period of May to July 2026, when pay growth was 3.9%. Compared to a year earlier, when pay growth stood at 4.9% for August to October 2025, the current figure represents a decrease of 1.6 percentage points.",
+    "In the recent months leading up to this report, pay growth has shown a downward trajectory. The figures for the previous periods were 4.9% for August to October 2025, 4.1% for November 2025 to January 2026, and 4.4% for February to April 2026. The most recent figure of 3.3% for August to October 2026 is the lowest recorded in the last five years, while the highest was 8.5% in May to July 2023.",
+    "Over the five-year period, pay growth has fluctuated significantly, with the current figure of 3.3% representing a notable low. This decline in pay growth is occurring alongside inflation, which was recorded at 3.6% in November 2026. The pay growth figures cover the period of August to October 2026, while the inflation figure reflects the situation in November 2026.",
+    "The data suggests that average total pay is not keeping up with inflation, as the current pay growth of 3.3% falls short of the inflation rate of 3.6%. This could indicate a potential decrease in real earnings for workers, as the cost of living continues to rise at a faster rate than wages."
+   ]
+  },
+  {
+   "slug": "uk-inflation-rate-november-2026",
+   "topic": "inflation",
+   "period": 24322,
+   "period_label": "November 2026",
+   "published": "2026-12-20T14:50:38Z",
+   "stats": {
+    "period": 24322,
+    "period_label": "November 2026",
+    "value": 3.6,
+    "value_text": "3.6%",
+    "prev": 3.6,
+    "prev_label": "October 2026",
+    "prev_text": "3.6%",
+    "prev_dir": "unchanged",
+    "prev_short": "No change",
+    "prev_long": "unchanged",
+    "year": 3.2,
+    "year_label": "November 2025",
+    "year_text": "3.2%",
+    "year_dir": "up",
+    "year_short": "▲ 0.4 pts",
+    "year_long": "up 0.4 percentage points",
+    "high_text": "11.1%",
+    "high_label": "October 2022",
+    "low_text": "1.7%",
+    "low_label": "September 2024",
+    "recent": [
+     [
+      "July 2026",
+      "2.9%"
+     ],
+     [
+      "August 2026",
+      "3.1%"
+     ],
+     [
+      "September 2026",
+      "3.5%"
+     ],
+     [
+      "October 2026",
+      "3.6%"
+     ],
+     [
+      "November 2026",
+      "3.6%"
+     ]
+    ],
+    "series_title": "CPI ANNUAL RATE 00: ALL ITEMS 2015=100",
+    "cdid": "D7G7",
+    "dataset": "MM23",
+    "release_date": "16 December 2026",
+    "next_release": "20 January 2027",
+    "ons_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23"
+   },
+   "headline": "UK inflation rate steady at 3.6% in November 2026",
+   "description": "The inflation rate remains at 3.6%, up from 3.2% a year earlier, affecting household budgets and the Bank of England's inflation target.",
+   "paragraphs": [
+    "The Consumer Prices Index (CPI) annual inflation rate for November 2026 is 3.6%. This figure is unchanged from the previous month, October 2026, when it also stood at 3.6%.",
+    "When compared to a year earlier, the inflation rate has increased by 0.4 percentage points from 3.2% in November 2025. The inflation rate has shown a pattern of gradual increases over the past few months, starting at 2.9% in July 2026, rising to 3.1% in August, and reaching 3.5% in September. The rate then stabilised at 3.6% in both October and November 2026.",
+    "In the context of the last five years, the current rate of 3.6% is significantly lower than the five-year high of 11.1% recorded in October 2022. It is also above the five-year low of 1.7% seen in September 2024. This fluctuation indicates that inflation has experienced considerable volatility in recent years, with the current rate reflecting a more stable economic environment than the peaks observed in late 2022.",
+    "The steady inflation rate of 3.6% presents challenges for household budgets, as it remains above the Bank of England's inflation target of 2%. With average total pay growth recorded at 3.3% for August to October 2026, households may find their purchasing power constrained, as inflation continues to outpace wage increases. This situation could prompt the Bank of England to reassess its monetary policy in the coming months, as it aims to balance the need for inflation control with the necessity of supporting economic growth.",
+    "As the next inflation figures are due for release on 20 January 2027, it will be crucial to monitor any changes that may impact both household finances and the broader economic landscape. The persistence of inflation above the target could lead to further discussions about interest rates and other monetary measures, as the Bank of England seeks to navigate these economic challenges."
+   ]
+  },
+  {
+   "slug": "uk-gdp-growth-october-2026",
+   "topic": "gdp",
+   "period": 24321,
+   "period_label": "October 2026",
+   "published": "2026-12-20T14:50:48Z",
+   "stats": {
+    "period": 24321,
+    "period_label": "October 2026",
+    "value": 0.0,
+    "value_text": "0.0%",
+    "prev": 0.2,
+    "prev_label": "September 2026",
+    "prev_text": "0.2%",
+    "prev_dir": "down",
+    "prev_short": "▼ 0.2 pts",
+    "prev_long": "down 0.2 percentage points",
+    "year": -0.1,
+    "year_label": "October 2025",
+    "year_text": "-0.1%",
+    "year_dir": "up",
+    "year_short": "▲ 0.1 pts",
+    "year_long": "up 0.1 percentage points",
+    "high_text": "0.9%",
+    "high_label": "October 2022",
+    "low_text": "-0.8%",
+    "low_label": "June 2022",
+    "recent": [
+     [
+      "June 2026",
+      "0.4%"
+     ],
+     [
+      "July 2026",
+      "0.4%"
+     ],
+     [
+      "August 2026",
+      "0.0%"
+     ],
+     [
+      "September 2026",
+      "0.2%"
+     ],
+     [
+      "October 2026",
+      "0.0%"
+     ]
+    ],
+    "series_title": "Gross Value Added - Monthly (period on period growth) :CVM SA",
+    "cdid": "ECYX",
+    "dataset": "MGDP",
+    "release_date": "11 December 2026",
+    "next_release": "15 January 2027",
+    "ons_url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ecyx/mgdp"
+   },
+   "headline": "UK monthly GDP growth holds steady at 0.0% in October 2026",
+   "description": "The latest monthly GDP growth for October 2026 is 0.0%, unchanged from September 2026 and an improvement from October 2025's -0.1%.",
+   "paragraphs": [
+    "The UK's monthly GDP growth for October 2026 has been reported at 0.0%. This figure indicates that the economy did not grow compared to the previous month, showing a stagnation in economic activity.",
+    "In September 2026, the monthly GDP growth was 0.2%. This was a slight increase from August 2026, which recorded a growth of 0.0%. However, the figure for October now marks a decrease from September's growth, suggesting a shift in economic momentum. A year earlier, in October 2025, the economy contracted slightly, with a growth figure of -0.1%. This indicates some improvement in the annual comparison, as the economy is now at a neutral position compared to a year ago.",
+    "Looking at the recent months, GDP growth was higher earlier in the summer, with figures of 0.4% recorded in both June and July 2026. Following that, August saw a return to 0.0%, which was maintained in October. The fluctuation from 0.4% to 0.0% and then to 0.2% in September before returning to 0.0% in October suggests that the economy has been experiencing some volatility in its growth patterns.",
+    "Over the past five years, the highest monthly GDP growth recorded was 0.9% in October 2022, while the lowest was -0.8% in June 2022. The current figure of 0.0% reflects a period of stagnation in the context of these historical figures, showing that the economy is not expanding significantly at this time.",
+    "This month's figure indicates that while the economy is not shrinking, it is also not experiencing growth. Single-month figures can be volatile and are often subject to revision. As such, it may be premature to draw definitive conclusions about the overall health of the economy based solely on this month's data. Further analysis will be necessary to understand the broader economic trends and conditions."
+   ]
+  },
+  {
+   "slug": "uk-long-term-sickness-inactivity-july-to-september-2026",
+   "topic": "long-term-sick",
+   "period": 24320,
+   "period_label": "July to September 2026",
+   "published": "2026-12-20T14:51:00Z",
+   "stats": {
+    "period": 24320,
+    "period_label": "July to September 2026",
+    "value": 2697.0,
+    "value_text": "2,697,000",
+    "prev": 2780.0,
+    "prev_label": "April to June 2026",
+    "prev_text": "2,780,000",
+    "prev_dir": "down",
+    "prev_short": "▼ 83,000",
+    "prev_long": "down 83,000 (3.0%)",
+    "year": 2818.0,
+    "year_label": "July to September 2025",
+    "year_text": "2,818,000",
+    "year_dir": "down",
+    "year_short": "▼ 121,000",
+    "year_long": "down 121,000 (4.3%)",
+    "high_text": "2,850,000",
+    "high_label": "August to October 2023",
+    "low_text": "2,436,000",
+    "low_label": "September to November 2021",
+    "recent": [
+     [
+      "July to September 2025",
+      "2,818,000"
+     ],
+     [
+      "October to December 2025",
+      "2,785,000"
+     ],
+     [
+      "January to March 2026",
+      "2,772,000"
+     ],
+     [
+      "April to June 2026",
+      "2,780,000"
+     ],
+     [
+      "July to September 2026",
+      "2,697,000"
+     ]
+    ],
+    "series_title": "LFS: Econ. inactivity reasons: Long Term Sick: UK: 16-64:000s:SA",
+    "cdid": "LF69",
+    "dataset": "LMS",
+    "release_date": "15 December 2026",
+    "next_release": "19 January 2027",
+    "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf69/lms"
+   },
+   "headline": "UK long-term sickness affecting 2.7 million, down 83,000",
+   "description": "The number of people inactive due to long-term sickness is 2,697,000, down 83,000 from the previous period.",
+   "paragraphs": [
+    "The latest data from the Office for National Statistics shows that 2,697,000 people aged 16 to 64 are inactive due to long-term sickness for the period July to September 2026. This figure indicates a decrease of 83,000 from the previous period of April to June 2026, which recorded 2,780,000 individuals in the same category. The decline represents a 3.0% reduction in the number of people unable to work due to health issues.",
+    "When compared to a year earlier, the number of inactive individuals due to long-term sickness has also decreased. In July to September 2025, the figure stood at 2,818,000, which means there has been a reduction of 121,000 over the year. This 4.3% drop highlights a continuing trend of fewer people being classified as inactive because of long-term health problems. The recent comparable periods show a consistent decline, moving from 2,818,000 in July to September 2025, to 2,785,000 in October to December 2025, and then 2,772,000 in January to March 2026, before reaching 2,780,000 in April to June 2026.",
+    "In the context of a five-year range, the current figure of 2,697,000 is lower than the five-year high of 2,850,000 recorded in August to October 2023. However, it is above the five-year low of 2,436,000 seen in September to November 2021. This indicates that while the number of individuals inactive due to long-term sickness has fluctuated over the past five years, the current level suggests a gradual improvement in the workforce's health status.",
+    "The decline in long-term sickness could have several implications for the workforce and the economy. A smaller number of inactive individuals may ease pressures on the labour market, allowing companies to find suitable candidates to fill vacancies more easily. Additionally, this trend may impact the benefits system, as fewer people may rely on state support due to long-term health issues. The NHS might also experience changes in demand for services related to chronic conditions, as a reduced number of individuals are classified as inactive due to long-term sickness. This shift could help alleviate some of the burdens on healthcare services, although the exact impact remains to be fully understood."
+   ]
+  },
+  {
+   "slug": "uk-health-and-social-care-vacancies-august-to-october-2026",
+   "topic": "health-care-vacancies",
+   "period": 24321,
+   "period_label": "August to October 2026",
+   "published": "2026-12-20T14:51:11Z",
+   "stats": {
+    "period": 24321,
+    "period_label": "August to October 2026",
+    "value": 124.0,
+    "value_text": "124,000",
+    "prev": 124.0,
+    "prev_label": "May to July 2026",
+    "prev_text": "124,000",
+    "prev_dir": "unchanged",
+    "prev_short": "No change",
+    "prev_long": "unchanged",
+    "year": 123.0,
+    "year_label": "August to October 2025",
+    "year_text": "123,000",
+    "year_dir": "up",
+    "year_short": "▲ 1,000",
+    "year_long": "up 1,000 (0.8%)",
+    "high_text": "216,000",
+    "high_label": "June to August 2022",
+    "low_text": "122,000",
+    "low_label": "July to September 2026",
+    "recent": [
+     [
+      "August to October 2025",
+      "123,000"
+     ],
+     [
+      "November 2025 to January 2026",
+      "125,000"
+     ],
+     [
+      "February to April 2026",
+      "125,000"
+     ],
+     [
+      "May to July 2026",
+      "124,000"
+     ],
+     [
+      "August to October 2026",
+      "124,000"
+     ]
+    ],
+    "series_title": "UK Job Vacancies (thousands) - Human Health & Social Work.",
+    "cdid": "JP9W",
+    "dataset": "LMS",
+    "release_date": "15 December 2026",
+    "next_release": "19 January 2027",
+    "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jp9w/lms"
+   },
+   "headline": "UK health and social care job vacancies hold steady at 124,000",
+   "description": "Job vacancies in human health and social work remain at 124,000, unchanged from the previous period but up from 123,000 a year ago.",
+   "paragraphs": [
+    "Job vacancies in human health and social work have remained unchanged at 124,000 for the period of August to October 2026. This figure is consistent with the previous period of May to July 2026, where vacancies also stood at 124,000. The stability in the number may suggest a plateau in recruitment needs within these sectors during this timeframe.",
+    "In comparison to the same period last year, the number of vacancies has increased by 1,000, or 0.8%, from 123,000 in August to October 2025. This slight rise indicates that while the current figure has not changed from the last period, there has been some growth in demand for health and social work roles over the past year. The recent trend shows fluctuations, with vacancies rising to 125,000 in both November 2025 to January 2026 and February to April 2026, before falling back to 124,000 in the last two periods.",
+    "Examining the five-year range, the current figure of 124,000 is significantly lower than the five-year high of 216,000 recorded between June and August 2022. This peak reflects a period of heightened demand for health and social care workers, possibly driven by the pandemic's impact on healthcare services. Conversely, the lowest figure in this five-year span was 122,000 in July to September 2026, indicating that recent months have seen a slight recovery from that low point.",
+    "The steady figure of 124,000 suggests that recruitment pressures in the NHS and social care sectors may still be significant. The lack of change from the previous period could indicate a stabilisation of vacancies, but the year-on-year increase highlights ongoing challenges in filling these critical roles. With a total of 704,000 job vacancies across the UK in August to October 2026, the health and social work sector continues to represent a substantial portion of the overall job market, underscoring the importance of addressing recruitment and retention issues in these vital areas."
+   ]
+  },
+  {
+   "slug": "uk-rent-inflation-november-2026",
+   "topic": "rents",
+   "period": 24322,
+   "period_label": "November 2026",
+   "published": "2026-12-20T14:51:20Z",
+   "stats": {
+    "period": 24322,
+    "period_label": "November 2026",
+    "value": 4.1,
+    "value_text": "4.1%",
+    "prev": 4.3,
+    "prev_label": "October 2026",
+    "prev_text": "4.3%",
+    "prev_dir": "down",
+    "prev_short": "▼ 0.2 pts",
+    "prev_long": "down 0.2 percentage points",
+    "year": 3.8,
+    "year_label": "November 2025",
+    "year_text": "3.8%",
+    "year_dir": "up",
+    "year_short": "▲ 0.3 pts",
+    "year_long": "up 0.3 percentage points",
+    "high_text": "7.8%",
+    "high_label": "January 2025",
+    "low_text": "2.0%",
+    "low_label": "December 2021",
+    "recent": [
+     [
+      "July 2026",
+      "4.1%"
+     ],
+     [
+      "August 2026",
+      "4.2%"
+     ],
+     [
+      "September 2026",
+      "4.2%"
+     ],
+     [
+      "October 2026",
+      "4.3%"
+     ],
+     [
+      "November 2026",
+      "4.1%"
+     ]
+    ],
+    "series_title": "CPIH ANNUAL RATE 04.1 : ACTUAL RENTS FOR HOUSING 2015=100",
+    "cdid": "L56S",
+    "dataset": "MM23",
+    "release_date": "16 December 2026",
+    "next_release": "20 January 2027",
+    "ons_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l56s/mm23"
+   },
+   "headline": "UK rents annual change at 4.1%, down from 4.3%",
+   "description": "Rents in November 2026 increased by 4.1%, a decrease from 4.3% in October, reflecting a slight easing in housing costs for renters.",
+   "paragraphs": [
+    "In November 2026, the annual change in rents for housing was recorded at 4.1%. This represents a decrease of 0.2 percentage points from the previous month, when the rate was 4.3%. The movement suggests a slight easing in the rate of rent increases, which may be welcome news for many renters.",
+    "Looking back, the annual change in rents a year earlier, in November 2025, was 3.8%. This indicates that rents have increased by 0.3 percentage points over the year. In the months leading up to November 2026, the rent figures showed some fluctuation. July 2026 recorded an annual change of 4.1%, which then rose to 4.2% in both August and September. However, in October, the figure increased further to 4.3%, before declining again in November.",
+    "When considering the broader context of the past five years, rents have seen significant variation. The highest annual change was 7.8% in January 2025, while the lowest was 2.0% in December 2021. The current rate of 4.1% is lower than the peak but still reflects a notable increase compared to the lows experienced in late 2021. This context highlights the ongoing pressures in the rental market.",
+    "For renters, the latest figure of 4.1% suggests a slight moderation in the pace of rent increases. While rents are still rising, the decrease from October's 4.3% may indicate a potential stabilisation in housing costs. With the Consumer Prices Index annual inflation rate at 3.6% in November 2026, rent increases are still outpacing general inflation, which could have implications for affordability in the rental market. This trend affects both social and private rents, making it a significant consideration for all renters."
+   ]
+  }
+ ],
+ "latest": {
+  "youth-unemployment": {
+   "period": 24320,
+   "period_label": "July to September 2026",
+   "value": 14.9,
+   "value_text": "14.9%",
+   "prev": 16.4,
+   "prev_label": "April to June 2026",
+   "prev_text": "16.4%",
+   "prev_dir": "down",
+   "prev_short": "▼ 1.5 pts",
+   "prev_long": "down 1.5 percentage points",
+   "year": 15.9,
+   "year_label": "July to September 2025",
+   "year_text": "15.9%",
+   "year_dir": "down",
+   "year_short": "▼ 1.0 pts",
+   "year_long": "down 1.0 percentage points",
+   "high_text": "16.4%",
+   "high_label": "April to June 2026",
+   "low_text": "9.3%",
+   "low_label": "April to June 2022",
+   "recent": [
+    [
+     "July to September 2025",
+     "15.9%"
+    ],
+    [
+     "October to December 2025",
+     "16.1%"
+    ],
+    [
+     "January to March 2026",
+     "16.2%"
+    ],
+    [
+     "April to June 2026",
+     "16.4%"
+    ],
+    [
+     "July to September 2026",
+     "14.9%"
+    ]
+   ],
+   "series_title": "LFS: Unemployment rate: UK: All: Aged 16-24: %: SA",
+   "cdid": "MGWY",
+   "dataset": "LMS",
+   "release_date": "15 December 2026",
+   "next_release": "19 January 2027",
+   "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgwy/lms",
+   "history": [
+    [
+     24261,
+     11.2
+    ],
+    [
+     24262,
+     11.3
+    ],
+    [
+     24263,
+     11.4
+    ],
+    [
+     24264,
+     11.4
+    ],
+    [
+     24265,
+     10.7
+    ],
+    [
+     24266,
+     10.9
+    ],
+    [
+     24267,
+     10.3
+    ],
+    [
+     24268,
+     10.3
+    ],
+    [
+     24269,
+     9.3
+    ],
+    [
+     24270,
+     9.4
+    ],
+    [
+     24271,
+     10.0
+    ],
+    [
+     24272,
+     10.7
+    ],
+    [
+     24273,
+     11.4
+    ],
+    [
+     24274,
+     11.8
+    ],
+    [
+     24275,
+     11.2
+    ],
+    [
+     24276,
+     11.5
+    ],
+    [
+     24277,
+     11.7
+    ],
+    [
+     24278,
+     11.3
+    ],
+    [
+     24279,
+     11.4
+    ],
+    [
+     24280,
+     12.3
+    ],
+    [
+     24281,
+     13.1
+    ],
+    [
+     24282,
+     13.0
+    ],
+    [
+     24283,
+     11.9
+    ],
+    [
+     24284,
+     12.0
+    ],
+    [
+     24285,
+     12.4
+    ],
+    [
+     24286,
+     11.9
+    ],
+    [
+     24287,
+     12.3
+    ],
+    [
+     24288,
+     12.8
+    ],
+    [
+     24289,
+     13.2
+    ],
+    [
+     24290,
+     13.6
+    ],
+    [
+     24291,
+     13.9
+    ],
+    [
+     24292,
+     13.5
+    ],
+    [
+     24293,
+     14.5
+    ],
+    [
+     24294,
+     13.8
+    ],
+    [
+     24295,
+     14.6
+    ],
+    [
+     24296,
+     13.6
+    ],
+    [
+     24297,
+     14.4
+    ],
+    [
+     24298,
+     14.7
+    ],
+    [
+     24299,
+     14.6
+    ],
+    [
+     24300,
+     14.6
+    ],
+    [
+     24301,
+     14.2
+    ],
+    [
+     24302,
+     14.4
+    ],
+    [
+     24303,
+     14.2
+    ],
+    [
+     24304,
+     14.3
+    ],
+    [
+     24305,
+     14.3
+    ],
+    [
+     24306,
+     14.6
+    ],
+    [
+     24307,
+     15.3
+    ],
+    [
+     24308,
+     15.9
+    ],
+    [
+     24309,
+     15.9
+    ],
+    [
+     24310,
+     16.1
+    ],
+    [
+     24311,
+     16.1
+    ],
+    [
+     24312,
+     15.9
+    ],
+    [
+     24313,
+     16.2
+    ],
+    [
+     24314,
+     16.2
+    ],
+    [
+     24315,
+     16.4
+    ],
+    [
+     24316,
+     16.2
+    ],
+    [
+     24317,
+     16.4
+    ],
+    [
+     24318,
+     15.6
+    ],
+    [
+     24319,
+     15.1
+    ],
+    [
+     24320,
+     14.9
+    ]
+   ]
+  },
+  "tech-vacancies": {
+   "period": 24321,
+   "period_label": "August to October 2026",
+   "value": 38.0,
+   "value_text": "38,000",
+   "prev": 36.0,
+   "prev_label": "May to July 2026",
+   "prev_text": "36,000",
+   "prev_dir": "up",
+   "prev_short": "▲ 2,000",
+   "prev_long": "up 2,000 (5.6%)",
+   "year": 35.0,
+   "year_label": "August to October 2025",
+   "year_text": "35,000",
+   "year_dir": "up",
+   "year_short": "▲ 3,000",
+   "year_long": "up 3,000 (8.6%)",
+   "high_text": "78,000",
+   "high_label": "March to May 2022",
+   "low_text": "34,000",
+   "low_label": "April to June 2025",
+   "recent": [
+    [
+     "August to October 2025",
+     "35,000"
+    ],
+    [
+     "November 2025 to January 2026",
+     "40,000"
+    ],
+    [
+     "February to April 2026",
+     "39,000"
+    ],
+    [
+     "May to July 2026",
+     "36,000"
+    ],
+    [
+     "August to October 2026",
+     "38,000"
+    ]
+   ],
+   "series_title": "UK Job Vacancies (thousands) - Information & Communication.",
+   "cdid": "JP9P",
+   "dataset": "LMS",
+   "release_date": "15 December 2026",
+   "next_release": "19 January 2027",
+   "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jp9p/lms",
+   "history": [
+    [
+     24262,
+     70.0
+    ],
+    [
+     24263,
+     74.0
+    ],
+    [
+     24264,
+     76.0
+    ],
+    [
+     24265,
+     75.0
+    ],
+    [
+     24266,
+     77.0
+    ],
+    [
+     24267,
+     76.0
+    ],
+    [
+     24268,
+     78.0
+    ],
+    [
+     24269,
+     70.0
+    ],
+    [
+     24270,
+     68.0
+    ],
+    [
+     24271,
+     65.0
+    ],
+    [
+     24272,
+     63.0
+    ],
+    [
+     24273,
+     61.0
+    ],
+    [
+     24274,
+     57.0
+    ],
+    [
+     24275,
+     52.0
+    ],
+    [
+     24276,
+     52.0
+    ],
+    [
+     24277,
+     54.0
+    ],
+    [
+     24278,
+     51.0
+    ],
+    [
+     24279,
+     50.0
+    ],
+    [
+     24280,
+     47.0
+    ],
+    [
+     24281,
+     47.0
+    ],
+    [
+     24282,
+     47.0
+    ],
+    [
+     24283,
+     45.0
+    ],
+    [
+     24284,
+     44.0
+    ],
+    [
+     24285,
+     43.0
+    ],
+    [
+     24286,
+     42.0
+    ],
+    [
+     24287,
+     44.0
+    ],
+    [
+     24288,
+     41.0
+    ],
+    [
+     24289,
+     42.0
+    ],
+    [
+     24290,
+     37.0
+    ],
+    [
+     24291,
+     40.0
+    ],
+    [
+     24292,
+     41.0
+    ],
+    [
+     24293,
+     41.0
+    ],
+    [
+     24294,
+     41.0
+    ],
+    [
+     24295,
+     38.0
+    ],
+    [
+     24296,
+     39.0
+    ],
+    [
+     24297,
+     38.0
+    ],
+    [
+     24298,
+     38.0
+    ],
+    [
+     24299,
+     36.0
+    ],
+    [
+     24300,
+     35.0
+    ],
+    [
+     24301,
+     35.0
+    ],
+    [
+     24302,
+     36.0
+    ],
+    [
+     24303,
+     35.0
+    ],
+    [
+     24304,
+     35.0
+    ],
+    [
+     24305,
+     34.0
+    ],
+    [
+     24306,
+     36.0
+    ],
+    [
+     24307,
+     37.0
+    ],
+    [
+     24308,
+     35.0
+    ],
+    [
+     24309,
+     35.0
+    ],
+    [
+     24310,
+     37.0
+    ],
+    [
+     24311,
+     38.0
+    ],
+    [
+     24312,
+     40.0
+    ],
+    [
+     24313,
+     37.0
+    ],
+    [
+     24314,
+     39.0
+    ],
+    [
+     24315,
+     39.0
+    ],
+    [
+     24316,
+     40.0
+    ],
+    [
+     24317,
+     37.0
+    ],
+    [
+     24318,
+     36.0
+    ],
+    [
+     24319,
+     36.0
+    ],
+    [
+     24320,
+     36.0
+    ],
+    [
+     24321,
+     38.0
+    ]
+   ]
+  },
+  "unemployment": {
+   "period": 24320,
+   "period_label": "July to September 2026",
+   "value": 4.7,
+   "value_text": "4.7%",
+   "prev": 4.9,
+   "prev_label": "April to June 2026",
+   "prev_text": "4.9%",
+   "prev_dir": "down",
+   "prev_short": "▼ 0.2 pts",
+   "prev_long": "down 0.2 percentage points",
+   "year": 5.1,
+   "year_label": "July to September 2025",
+   "year_text": "5.1%",
+   "year_dir": "down",
+   "year_short": "▼ 0.4 pts",
+   "year_long": "down 0.4 percentage points",
+   "high_text": "5.2%",
+   "high_label": "October to December 2025",
+   "low_text": "3.6%",
+   "low_label": "May to July 2022",
+   "recent": [
+    [
+     "July to September 2025",
+     "5.1%"
+    ],
+    [
+     "October to December 2025",
+     "5.2%"
+    ],
+    [
+     "January to March 2026",
+     "4.9%"
+    ],
+    [
+     "April to June 2026",
+     "4.9%"
+    ],
+    [
+     "July to September 2026",
+     "4.7%"
+    ]
+   ],
+   "series_title": "Unemployment rate (aged 16 and over, seasonally adjusted): %",
+   "cdid": "MGSX",
+   "dataset": "LMS",
+   "release_date": "15 December 2026",
+   "next_release": "19 January 2027",
+   "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/unemployment/timeseries/mgsx/lms",
+   "history": [
+    [
+     24261,
+     4.2
+    ],
+    [
+     24262,
+     4.2
+    ],
+    [
+     24263,
+     4.1
+    ],
+    [
+     24264,
+     3.9
+    ],
+    [
+     24265,
+     3.8
+    ],
+    [
+     24266,
+     3.8
+    ],
+    [
+     24267,
+     3.7
+    ],
+    [
+     24268,
+     3.8
+    ],
+    [
+     24269,
+     3.6
+    ],
+    [
+     24270,
+     3.6
+    ],
+    [
+     24271,
+     3.7
+    ],
+    [
+     24272,
+     3.8
+    ],
+    [
+     24273,
+     3.9
+    ],
+    [
+     24274,
+     3.9
+    ],
+    [
+     24275,
+     3.9
+    ],
+    [
+     24276,
+     4.0
+    ],
+    [
+     24277,
+     4.0
+    ],
+    [
+     24278,
+     3.9
+    ],
+    [
+     24279,
+     4.0
+    ],
+    [
+     24280,
+     4.2
+    ],
+    [
+     24281,
+     4.4
+    ],
+    [
+     24282,
+     4.3
+    ],
+    [
+     24283,
+     4.1
+    ],
+    [
+     24284,
+     4.0
+    ],
+    [
+     24285,
+     4.0
+    ],
+    [
+     24286,
+     3.9
+    ],
+    [
+     24287,
+     4.1
+    ],
+    [
+     24288,
+     4.2
+    ],
+    [
+     24289,
+     4.3
+    ],
+    [
+     24290,
+     4.4
+    ],
+    [
+     24291,
+     4.4
+    ],
+    [
+     24292,
+     4.2
+    ],
+    [
+     24293,
+     4.2
+    ],
+    [
+     24294,
+     4.1
+    ],
+    [
+     24295,
+     4.3
+    ],
+    [
+     24296,
+     4.2
+    ],
+    [
+     24297,
+     4.4
+    ],
+    [
+     24298,
+     4.4
+    ],
+    [
+     24299,
+     4.4
+    ],
+    [
+     24300,
+     4.5
+    ],
+    [
+     24301,
+     4.6
+    ],
+    [
+     24302,
+     4.6
+    ],
+    [
+     24303,
+     4.7
+    ],
+    [
+     24304,
+     4.7
+    ],
+    [
+     24305,
+     4.7
+    ],
+    [
+     24306,
+     4.8
+    ],
+    [
+     24307,
+     5.0
+    ],
+    [
+     24308,
+     5.1
+    ],
+    [
+     24309,
+     5.1
+    ],
+    [
+     24310,
+     5.2
+    ],
+    [
+     24311,
+     5.2
+    ],
+    [
+     24312,
+     4.9
+    ],
+    [
+     24313,
+     5.0
+    ],
+    [
+     24314,
+     4.9
+    ],
+    [
+     24315,
+     4.9
+    ],
+    [
+     24316,
+     4.9
+    ],
+    [
+     24317,
+     4.9
+    ],
+    [
+     24318,
+     4.7
+    ],
+    [
+     24319,
+     4.6
+    ],
+    [
+     24320,
+     4.7
+    ]
+   ]
+  },
+  "vacancies": {
+   "period": 24321,
+   "period_label": "August to October 2026",
+   "value": 704.0,
+   "value_text": "704,000",
+   "prev": 707.0,
+   "prev_label": "May to July 2026",
+   "prev_text": "707,000",
+   "prev_dir": "down",
+   "prev_short": "▼ 3,000",
+   "prev_long": "down 3,000 (0.4%)",
+   "year": 732.0,
+   "year_label": "August to October 2025",
+   "year_text": "732,000",
+   "year_dir": "down",
+   "year_short": "▼ 28,000",
+   "year_long": "down 28,000 (3.8%)",
+   "high_text": "1,294,000",
+   "high_label": "March to May 2022",
+   "low_text": "695,000",
+   "low_label": "July to September 2026",
+   "recent": [
+    [
+     "August to October 2025",
+     "732,000"
+    ],
+    [
+     "November 2025 to January 2026",
+     "725,000"
+    ],
+    [
+     "February to April 2026",
+     "710,000"
+    ],
+    [
+     "May to July 2026",
+     "707,000"
+    ],
+    [
+     "August to October 2026",
+     "704,000"
+    ]
+   ],
+   "series_title": "UK Vacancies (thousands) - Total",
+   "cdid": "AP2Y",
+   "dataset": "LMS",
+   "release_date": "15 December 2026",
+   "next_release": "19 January 2027",
+   "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/ap2y/lms",
+   "history": [
+    [
+     24262,
+     1244.0
+    ],
+    [
+     24263,
+     1245.0
+    ],
+    [
+     24264,
+     1254.0
+    ],
+    [
+     24265,
+     1259.0
+    ],
+    [
+     24266,
+     1277.0
+    ],
+    [
+     24267,
+     1293.0
+    ],
+    [
+     24268,
+     1294.0
+    ],
+    [
+     24269,
+     1272.0
+    ],
+    [
+     24270,
+     1257.0
+    ],
+    [
+     24271,
+     1235.0
+    ],
+    [
+     24272,
+     1216.0
+    ],
+    [
+     24273,
+     1170.0
+    ],
+    [
+     24274,
+     1138.0
+    ],
+    [
+     24275,
+     1108.0
+    ],
+    [
+     24276,
+     1101.0
+    ],
+    [
+     24277,
+     1089.0
+    ],
+    [
+     24278,
+     1065.0
+    ],
+    [
+     24279,
+     1040.0
+    ],
+    [
+     24280,
+     1029.0
+    ],
+    [
+     24281,
+     1018.0
+    ],
+    [
+     24282,
+     999.0
+    ],
+    [
+     24283,
+     984.0
+    ],
+    [
+     24284,
+     958.0
+    ],
+    [
+     24285,
+     951.0
+    ],
+    [
+     24286,
+     923.0
+    ],
+    [
+     24287,
+     910.0
+    ],
+    [
+     24288,
+     895.0
+    ],
+    [
+     24289,
+     893.0
+    ],
+    [
+     24290,
+     885.0
+    ],
+    [
+     24291,
+     885.0
+    ],
+    [
+     24292,
+     872.0
+    ],
+    [
+     24293,
+     867.0
+    ],
+    [
+     24294,
+     853.0
+    ],
+    [
+     24295,
+     840.0
+    ],
+    [
+     24296,
+     828.0
+    ],
+    [
+     24297,
+     810.0
+    ],
+    [
+     24298,
+     805.0
+    ],
+    [
+     24299,
+     798.0
+    ],
+    [
+     24300,
+     793.0
+    ],
+    [
+     24301,
+     775.0
+    ],
+    [
+     24302,
+     759.0
+    ],
+    [
+     24303,
+     738.0
+    ],
+    [
+     24304,
+     730.0
+    ],
+    [
+     24305,
+     727.0
+    ],
+    [
+     24306,
+     738.0
+    ],
+    [
+     24307,
+     728.0
+    ],
+    [
+     24308,
+     726.0
+    ],
+    [
+     24309,
+     732.0
+    ],
+    [
+     24310,
+     739.0
+    ],
+    [
+     24311,
+     734.0
+    ],
+    [
+     24312,
+     725.0
+    ],
+    [
+     24313,
+     718.0
+    ],
+    [
+     24314,
+     713.0
+    ],
+    [
+     24315,
+     710.0
+    ],
+    [
+     24316,
+     711.0
+    ],
+    [
+     24317,
+     711.0
+    ],
+    [
+     24318,
+     707.0
+    ],
+    [
+     24319,
+     700.0
+    ],
+    [
+     24320,
+     695.0
+    ],
+    [
+     24321,
+     704.0
+    ]
+   ]
+  },
+  "redundancies": {
+   "period": 24320,
+   "period_label": "July to September 2026",
+   "value": 4.1,
+   "value_text": "4.1 per 1,000 employees",
+   "prev": 3.9,
+   "prev_label": "April to June 2026",
+   "prev_text": "3.9 per 1,000 employees",
+   "prev_dir": "up",
+   "prev_short": "▲ 0.2",
+   "prev_long": "up 0.2 per 1,000 employees",
+   "year": 5.3,
+   "year_label": "July to September 2025",
+   "year_text": "5.3 per 1,000 employees",
+   "year_dir": "down",
+   "year_short": "▼ 1.2",
+   "year_long": "down 1.2 per 1,000 employees",
+   "high_text": "5.3 per 1,000 employees",
+   "high_label": "July to September 2025",
+   "low_text": "1.8 per 1,000 employees",
+   "low_label": "February to April 2022",
+   "recent": [
+    [
+     "July to September 2025",
+     "5.3 per 1,000 employees"
+    ],
+    [
+     "October to December 2025",
+     "4.5 per 1,000 employees"
+    ],
+    [
+     "January to March 2026",
+     "3.8 per 1,000 employees"
+    ],
+    [
+     "April to June 2026",
+     "3.9 per 1,000 employees"
+    ],
+    [
+     "July to September 2026",
+     "4.1 per 1,000 employees"
+    ]
+   ],
+   "series_title": "LFS: ILO redundancy rate: UK: All: SA",
+   "cdid": "BEIR",
+   "dataset": "LMS",
+   "release_date": "15 December 2026",
+   "next_release": "19 January 2027",
+   "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/redundancies/timeseries/beir/lms",
+   "history": [
+    [
+     24261,
+     2.8
+    ],
+    [
+     24262,
+     2.6
+    ],
+    [
+     24263,
+     2.4
+    ],
+    [
+     24264,
+     2.7
+    ],
+    [
+     24265,
+     2.5
+    ],
+    [
+     24266,
+     2.0
+    ],
+    [
+     24267,
+     1.8
+    ],
+    [
+     24268,
+     1.9
+    ],
+    [
+     24269,
+     2.3
+    ],
+    [
+     24270,
+     2.5
+    ],
+    [
+     24271,
+     2.7
+    ],
+    [
+     24272,
+     3.1
+    ],
+    [
+     24273,
+     3.4
+    ],
+    [
+     24274,
+     3.4
+    ],
+    [
+     24275,
+     3.2
+    ],
+    [
+     24276,
+     3.0
+    ],
+    [
+     24277,
+     2.8
+    ],
+    [
+     24278,
+     3.1
+    ],
+    [
+     24279,
+     3.4
+    ],
+    [
+     24280,
+     3.8
+    ],
+    [
+     24281,
+     3.6
+    ],
+    [
+     24282,
+     3.1
+    ],
+    [
+     24283,
+     2.6
+    ],
+    [
+     24284,
+     2.0
+    ],
+    [
+     24285,
+     3.2
+    ],
+    [
+     24286,
+     3.9
+    ],
+    [
+     24287,
+     4.6
+    ],
+    [
+     24288,
+     3.8
+    ],
+    [
+     24289,
+     3.1
+    ],
+    [
+     24290,
+     3.4
+    ],
+    [
+     24291,
+     3.4
+    ],
+    [
+     24292,
+     3.8
+    ],
+    [
+     24293,
+     3.0
+    ],
+    [
+     24294,
+     2.9
+    ],
+    [
+     24295,
+     3.2
+    ],
+    [
+     24296,
+     3.4
+    ],
+    [
+     24297,
+     3.8
+    ],
+    [
+     24298,
+     3.9
+    ],
+    [
+     24299,
+     4.2
+    ],
+    [
+     24300,
+     4.0
+    ],
+    [
+     24301,
+     3.8
+    ],
+    [
+     24302,
+     3.5
+    ],
+    [
+     24303,
+     3.9
+    ],
+    [
+     24304,
+     3.6
+    ],
+    [
+     24305,
+     3.5
+    ],
+    [
+     24306,
+     3.8
+    ],
+    [
+     24307,
+     4.5
+    ],
+    [
+     24308,
+     5.3
+    ],
+    [
+     24309,
+     4.9
+    ],
+    [
+     24310,
+     4.9
+    ],
+    [
+     24311,
+     4.5
+    ],
+    [
+     24312,
+     4.6
+    ],
+    [
+     24313,
+     4.2
+    ],
+    [
+     24314,
+     3.8
+    ],
+    [
+     24315,
+     3.6
+    ],
+    [
+     24316,
+     3.6
+    ],
+    [
+     24317,
+     3.9
+    ],
+    [
+     24318,
+     3.8
+    ],
+    [
+     24319,
+     4.0
+    ],
+    [
+     24320,
+     4.1
+    ]
+   ]
+  },
+  "pay": {
+   "period": 24321,
+   "period_label": "August to October 2026",
+   "value": 3.3,
+   "value_text": "3.3%",
+   "prev": 3.9,
+   "prev_label": "May to July 2026",
+   "prev_text": "3.9%",
+   "prev_dir": "down",
+   "prev_short": "▼ 0.6 pts",
+   "prev_long": "down 0.6 percentage points",
+   "year": 4.9,
+   "year_label": "August to October 2025",
+   "year_text": "4.9%",
+   "year_dir": "down",
+   "year_short": "▼ 1.6 pts",
+   "year_long": "down 1.6 percentage points",
+   "high_text": "8.5%",
+   "high_label": "May to July 2023",
+   "low_text": "3.3%",
+   "low_label": "August to October 2026",
+   "recent": [
+    [
+     "August to October 2025",
+     "4.9%"
+    ],
+    [
+     "November 2025 to January 2026",
+     "4.1%"
+    ],
+    [
+     "February to April 2026",
+     "4.4%"
+    ],
+    [
+     "May to July 2026",
+     "3.9%"
+    ],
+    [
+     "August to October 2026",
+     "3.3%"
+    ]
+   ],
+   "series_title": "AWE: Whole Economy Year on Year Three Month Average Growth (%): Seasonally Adjusted Total Pay Excluding Arrears",
+   "cdid": "KAC3",
+   "dataset": "LMS",
+   "release_date": "15 December 2026",
+   "next_release": "19 January 2027",
+   "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/timeseries/kac3/lms",
+   "history": [
+    [
+     24262,
+     4.4
+    ],
+    [
+     24263,
+     4.9
+    ],
+    [
+     24264,
+     5.2
+    ],
+    [
+     24265,
+     5.9
+    ],
+    [
+     24266,
+     7.2
+    ],
+    [
+     24267,
+     7.1
+    ],
+    [
+     24268,
+     6.5
+    ],
+    [
+     24269,
+     5.3
+    ],
+    [
+     24270,
+     5.5
+    ],
+    [
+     24271,
+     6.1
+    ],
+    [
+     24272,
+     6.0
+    ],
+    [
+     24273,
+     6.2
+    ],
+    [
+     24274,
+     6.6
+    ],
+    [
+     24275,
+     6.2
+    ],
+    [
+     24276,
+     6.1
+    ],
+    [
+     24277,
+     5.9
+    ],
+    [
+     24278,
+     6.2
+    ],
+    [
+     24279,
+     6.7
+    ],
+    [
+     24280,
+     7.2
+    ],
+    [
+     24281,
+     8.3
+    ],
+    [
+     24282,
+     8.5
+    ],
+    [
+     24283,
+     8.2
+    ],
+    [
+     24284,
+     7.9
+    ],
+    [
+     24285,
+     7.1
+    ],
+    [
+     24286,
+     6.6
+    ],
+    [
+     24287,
+     5.8
+    ],
+    [
+     24288,
+     5.8
+    ],
+    [
+     24289,
+     5.7
+    ],
+    [
+     24290,
+     5.8
+    ],
+    [
+     24291,
+     5.7
+    ],
+    [
+     24292,
+     5.7
+    ],
+    [
+     24293,
+     4.8
+    ],
+    [
+     24294,
+     4.4
+    ],
+    [
+     24295,
+     4.1
+    ],
+    [
+     24296,
+     4.6
+    ],
+    [
+     24297,
+     5.3
+    ],
+    [
+     24298,
+     5.5
+    ],
+    [
+     24299,
+     6.0
+    ],
+    [
+     24300,
+     5.7
+    ],
+    [
+     24301,
+     5.7
+    ],
+    [
+     24302,
+     5.5
+    ],
+    [
+     24303,
+     5.3
+    ],
+    [
+     24304,
+     5.0
+    ],
+    [
+     24305,
+     4.7
+    ],
+    [
+     24306,
+     4.8
+    ],
+    [
+     24307,
+     5.0
+    ],
+    [
+     24308,
+     4.9
+    ],
+    [
+     24309,
+     4.9
+    ],
+    [
+     24310,
+     4.6
+    ],
+    [
+     24311,
+     4.2
+    ],
+    [
+     24312,
+     4.1
+    ],
+    [
+     24313,
+     3.9
+    ],
+    [
+     24314,
+     4.4
+    ],
+    [
+     24315,
+     4.4
+    ],
+    [
+     24316,
+     4.4
+    ],
+    [
+     24317,
+     4.2
+    ],
+    [
+     24318,
+     3.9
+    ],
+    [
+     24319,
+     3.8
+    ],
+    [
+     24320,
+     3.7
+    ],
+    [
+     24321,
+     3.3
+    ]
+   ]
+  },
+  "inflation": {
+   "period": 24322,
+   "period_label": "November 2026",
+   "value": 3.6,
+   "value_text": "3.6%",
+   "prev": 3.6,
+   "prev_label": "October 2026",
+   "prev_text": "3.6%",
+   "prev_dir": "unchanged",
+   "prev_short": "No change",
+   "prev_long": "unchanged",
+   "year": 3.2,
+   "year_label": "November 2025",
+   "year_text": "3.2%",
+   "year_dir": "up",
+   "year_short": "▲ 0.4 pts",
+   "year_long": "up 0.4 percentage points",
+   "high_text": "11.1%",
+   "high_label": "October 2022",
+   "low_text": "1.7%",
+   "low_label": "September 2024",
+   "recent": [
+    [
+     "July 2026",
+     "2.9%"
+    ],
+    [
+     "August 2026",
+     "3.1%"
+    ],
+    [
+     "September 2026",
+     "3.5%"
+    ],
+    [
+     "October 2026",
+     "3.6%"
+    ],
+    [
+     "November 2026",
+     "3.6%"
+    ]
+   ],
+   "series_title": "CPI ANNUAL RATE 00: ALL ITEMS 2015=100",
+   "cdid": "D7G7",
+   "dataset": "MM23",
+   "release_date": "16 December 2026",
+   "next_release": "20 January 2027",
+   "ons_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7g7/mm23",
+   "history": [
+    [
+     24263,
+     5.4
+    ],
+    [
+     24264,
+     5.5
+    ],
+    [
+     24265,
+     6.2
+    ],
+    [
+     24266,
+     7.0
+    ],
+    [
+     24267,
+     9.0
+    ],
+    [
+     24268,
+     9.1
+    ],
+    [
+     24269,
+     9.4
+    ],
+    [
+     24270,
+     10.1
+    ],
+    [
+     24271,
+     9.9
+    ],
+    [
+     24272,
+     10.1
+    ],
+    [
+     24273,
+     11.1
+    ],
+    [
+     24274,
+     10.7
+    ],
+    [
+     24275,
+     10.5
+    ],
+    [
+     24276,
+     10.1
+    ],
+    [
+     24277,
+     10.4
+    ],
+    [
+     24278,
+     10.1
+    ],
+    [
+     24279,
+     8.7
+    ],
+    [
+     24280,
+     8.7
+    ],
+    [
+     24281,
+     7.9
+    ],
+    [
+     24282,
+     6.8
+    ],
+    [
+     24283,
+     6.7
+    ],
+    [
+     24284,
+     6.7
+    ],
+    [
+     24285,
+     4.6
+    ],
+    [
+     24286,
+     3.9
+    ],
+    [
+     24287,
+     4.0
+    ],
+    [
+     24288,
+     4.0
+    ],
+    [
+     24289,
+     3.4
+    ],
+    [
+     24290,
+     3.2
+    ],
+    [
+     24291,
+     2.3
+    ],
+    [
+     24292,
+     2.0
+    ],
+    [
+     24293,
+     2.0
+    ],
+    [
+     24294,
+     2.2
+    ],
+    [
+     24295,
+     2.2
+    ],
+    [
+     24296,
+     1.7
+    ],
+    [
+     24297,
+     2.3
+    ],
+    [
+     24298,
+     2.6
+    ],
+    [
+     24299,
+     2.5
+    ],
+    [
+     24300,
+     3.0
+    ],
+    [
+     24301,
+     2.8
+    ],
+    [
+     24302,
+     2.6
+    ],
+    [
+     24303,
+     3.5
+    ],
+    [
+     24304,
+     3.4
+    ],
+    [
+     24305,
+     3.6
+    ],
+    [
+     24306,
+     3.8
+    ],
+    [
+     24307,
+     3.8
+    ],
+    [
+     24308,
+     3.8
+    ],
+    [
+     24309,
+     3.6
+    ],
+    [
+     24310,
+     3.2
+    ],
+    [
+     24311,
+     3.4
+    ],
+    [
+     24312,
+     3.0
+    ],
+    [
+     24313,
+     3.0
+    ],
+    [
+     24314,
+     3.3
+    ],
+    [
+     24315,
+     2.8
+    ],
+    [
+     24316,
+     2.8
+    ],
+    [
+     24317,
+     2.6
+    ],
+    [
+     24318,
+     2.9
+    ],
+    [
+     24319,
+     3.1
+    ],
+    [
+     24320,
+     3.5
+    ],
+    [
+     24321,
+     3.6
+    ],
+    [
+     24322,
+     3.6
+    ]
+   ]
+  },
+  "gdp": {
+   "period": 24321,
+   "period_label": "October 2026",
+   "value": 0.0,
+   "value_text": "0.0%",
+   "prev": 0.2,
+   "prev_label": "September 2026",
+   "prev_text": "0.2%",
+   "prev_dir": "down",
+   "prev_short": "▼ 0.2 pts",
+   "prev_long": "down 0.2 percentage points",
+   "year": -0.1,
+   "year_label": "October 2025",
+   "year_text": "-0.1%",
+   "year_dir": "up",
+   "year_short": "▲ 0.1 pts",
+   "year_long": "up 0.1 percentage points",
+   "high_text": "0.9%",
+   "high_label": "October 2022",
+   "low_text": "-0.8%",
+   "low_label": "June 2022",
+   "recent": [
+    [
+     "June 2026",
+     "0.4%"
+    ],
+    [
+     "July 2026",
+     "0.4%"
+    ],
+    [
+     "August 2026",
+     "0.0%"
+    ],
+    [
+     "September 2026",
+     "0.2%"
+    ],
+    [
+     "October 2026",
+     "0.0%"
+    ]
+   ],
+   "series_title": "Gross Value Added - Monthly (period on period growth) :CVM SA",
+   "cdid": "ECYX",
+   "dataset": "MGDP",
+   "release_date": "11 December 2026",
+   "next_release": "15 January 2027",
+   "ons_url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ecyx/mgdp",
+   "history": [
+    [
+     24262,
+     0.7
+    ],
+    [
+     24263,
+     -0.1
+    ],
+    [
+     24264,
+     0.3
+    ],
+    [
+     24265,
+     0.5
+    ],
+    [
+     24266,
+     0.0
+    ],
+    [
+     24267,
+     0.2
+    ],
+    [
+     24268,
+     0.5
+    ],
+    [
+     24269,
+     -0.8
+    ],
+    [
+     24270,
+     0.6
+    ],
+    [
+     24271,
+     -0.1
+    ],
+    [
+     24272,
+     -0.5
+    ],
+    [
+     24273,
+     0.9
+    ],
+    [
+     24274,
+     0.0
+    ],
+    [
+     24275,
+     -0.4
+    ],
+    [
+     24276,
+     0.4
+    ],
+    [
+     24277,
+     0.2
+    ],
+    [
+     24278,
+     -0.2
+    ],
+    [
+     24279,
+     0.1
+    ],
+    [
+     24280,
+     -0.2
+    ],
+    [
+     24281,
+     0.6
+    ],
+    [
+     24282,
+     -0.3
+    ],
+    [
+     24283,
+     -0.2
+    ],
+    [
+     24284,
+     0.1
+    ],
+    [
+     24285,
+     -0.5
+    ],
+    [
+     24286,
+     0.5
+    ],
+    [
+     24287,
+     0.1
+    ],
+    [
+     24288,
+     -0.1
+    ],
+    [
+     24289,
+     0.7
+    ],
+    [
+     24290,
+     0.5
+    ],
+    [
+     24291,
+     -0.2
+    ],
+    [
+     24292,
+     0.4
+    ],
+    [
+     24293,
+     -0.2
+    ],
+    [
+     24294,
+     0.0
+    ],
+    [
+     24295,
+     0.3
+    ],
+    [
+     24296,
+     0.1
+    ],
+    [
+     24297,
+     0.0
+    ],
+    [
+     24298,
+     0.0
+    ],
+    [
+     24299,
+     0.4
+    ],
+    [
+     24300,
+     0.0
+    ],
+    [
+     24301,
+     0.4
+    ],
+    [
+     24302,
+     0.2
+    ],
+    [
+     24303,
+     -0.2
+    ],
+    [
+     24304,
+     -0.2
+    ],
+    [
+     24305,
+     0.4
+    ],
+    [
+     24306,
+     0.1
+    ],
+    [
+     24307,
+     -0.2
+    ],
+    [
+     24308,
+     0.1
+    ],
+    [
+     24309,
+     -0.1
+    ],
+    [
+     24310,
+     0.1
+    ],
+    [
+     24311,
+     0.2
+    ],
+    [
+     24312,
+     0.0
+    ],
+    [
+     24313,
+     0.5
+    ],
+    [
+     24314,
+     0.5
+    ],
+    [
+     24315,
+     -0.1
+    ],
+    [
+     24316,
+     0.0
+    ],
+    [
+     24317,
+     0.4
+    ],
+    [
+     24318,
+     0.4
+    ],
+    [
+     24319,
+     0.0
+    ],
+    [
+     24320,
+     0.2
+    ],
+    [
+     24321,
+     0.0
+    ]
+   ]
+  },
+  "long-term-sick": {
+   "period": 24320,
+   "period_label": "July to September 2026",
+   "value": 2697.0,
+   "value_text": "2,697,000",
+   "prev": 2780.0,
+   "prev_label": "April to June 2026",
+   "prev_text": "2,780,000",
+   "prev_dir": "down",
+   "prev_short": "▼ 83,000",
+   "prev_long": "down 83,000 (3.0%)",
+   "year": 2818.0,
+   "year_label": "July to September 2025",
+   "year_text": "2,818,000",
+   "year_dir": "down",
+   "year_short": "▼ 121,000",
+   "year_long": "down 121,000 (4.3%)",
+   "high_text": "2,850,000",
+   "high_label": "August to October 2023",
+   "low_text": "2,436,000",
+   "low_label": "September to November 2021",
+   "recent": [
+    [
+     "July to September 2025",
+     "2,818,000"
+    ],
+    [
+     "October to December 2025",
+     "2,785,000"
+    ],
+    [
+     "January to March 2026",
+     "2,772,000"
+    ],
+    [
+     "April to June 2026",
+     "2,780,000"
+    ],
+    [
+     "July to September 2026",
+     "2,697,000"
+    ]
+   ],
+   "series_title": "LFS: Econ. inactivity reasons: Long Term Sick: UK: 16-64:000s:SA",
+   "cdid": "LF69",
+   "dataset": "LMS",
+   "release_date": "15 December 2026",
+   "next_release": "19 January 2027",
+   "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peoplenotinwork/economicinactivity/timeseries/lf69/lms",
+   "history": [
+    [
+     24261,
+     2446.0
+    ],
+    [
+     24262,
+     2436.0
+    ],
+    [
+     24263,
+     2446.0
+    ],
+    [
+     24264,
+     2460.0
+    ],
+    [
+     24265,
+     2440.0
+    ],
+    [
+     24266,
+     2466.0
+    ],
+    [
+     24267,
+     2443.0
+    ],
+    [
+     24268,
+     2506.0
+    ],
+    [
+     24269,
+     2581.0
+    ],
+    [
+     24270,
+     2639.0
+    ],
+    [
+     24271,
+     2636.0
+    ],
+    [
+     24272,
+     2586.0
+    ],
+    [
+     24273,
+     2561.0
+    ],
+    [
+     24274,
+     2586.0
+    ],
+    [
+     24275,
+     2670.0
+    ],
+    [
+     24276,
+     2706.0
+    ],
+    [
+     24277,
+     2699.0
+    ],
+    [
+     24278,
+     2689.0
+    ],
+    [
+     24279,
+     2665.0
+    ],
+    [
+     24280,
+     2706.0
+    ],
+    [
+     24281,
+     2735.0
+    ],
+    [
+     24282,
+     2737.0
+    ],
+    [
+     24283,
+     2742.0
+    ],
+    [
+     24284,
+     2824.0
+    ],
+    [
+     24285,
+     2850.0
+    ],
+    [
+     24286,
+     2849.0
+    ],
+    [
+     24287,
+     2821.0
+    ],
+    [
+     24288,
+     2842.0
+    ],
+    [
+     24289,
+     2824.0
+    ],
+    [
+     24290,
+     2830.0
+    ],
+    [
+     24291,
+     2829.0
+    ],
+    [
+     24292,
+     2824.0
+    ],
+    [
+     24293,
+     2835.0
+    ],
+    [
+     24294,
+     2796.0
+    ],
+    [
+     24295,
+     2793.0
+    ],
+    [
+     24296,
+     2798.0
+    ],
+    [
+     24297,
+     2805.0
+    ],
+    [
+     24298,
+     2776.0
+    ],
+    [
+     24299,
+     2812.0
+    ],
+    [
+     24300,
+     2784.0
+    ],
+    [
+     24301,
+     2775.0
+    ],
+    [
+     24302,
+     2782.0
+    ],
+    [
+     24303,
+     2776.0
+    ],
+    [
+     24304,
+     2780.0
+    ],
+    [
+     24305,
+     2792.0
+    ],
+    [
+     24306,
+     2824.0
+    ],
+    [
+     24307,
+     2826.0
+    ],
+    [
+     24308,
+     2818.0
+    ],
+    [
+     24309,
+     2800.0
+    ],
+    [
+     24310,
+     2786.0
+    ],
+    [
+     24311,
+     2785.0
+    ],
+    [
+     24312,
+     2792.0
+    ],
+    [
+     24313,
+     2772.0
+    ],
+    [
+     24314,
+     2772.0
+    ],
+    [
+     24315,
+     2747.0
+    ],
+    [
+     24316,
+     2774.0
+    ],
+    [
+     24317,
+     2780.0
+    ],
+    [
+     24318,
+     2738.0
+    ],
+    [
+     24319,
+     2681.0
+    ],
+    [
+     24320,
+     2697.0
+    ]
+   ]
+  },
+  "health-care-vacancies": {
+   "period": 24321,
+   "period_label": "August to October 2026",
+   "value": 124.0,
+   "value_text": "124,000",
+   "prev": 124.0,
+   "prev_label": "May to July 2026",
+   "prev_text": "124,000",
+   "prev_dir": "unchanged",
+   "prev_short": "No change",
+   "prev_long": "unchanged",
+   "year": 123.0,
+   "year_label": "August to October 2025",
+   "year_text": "123,000",
+   "year_dir": "up",
+   "year_short": "▲ 1,000",
+   "year_long": "up 1,000 (0.8%)",
+   "high_text": "216,000",
+   "high_label": "June to August 2022",
+   "low_text": "122,000",
+   "low_label": "July to September 2026",
+   "recent": [
+    [
+     "August to October 2025",
+     "123,000"
+    ],
+    [
+     "November 2025 to January 2026",
+     "125,000"
+    ],
+    [
+     "February to April 2026",
+     "125,000"
+    ],
+    [
+     "May to July 2026",
+     "124,000"
+    ],
+    [
+     "August to October 2026",
+     "124,000"
+    ]
+   ],
+   "series_title": "UK Job Vacancies (thousands) - Human Health & Social Work.",
+   "cdid": "JP9W",
+   "dataset": "LMS",
+   "release_date": "15 December 2026",
+   "next_release": "19 January 2027",
+   "ons_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/employmentandemployeetypes/timeseries/jp9w/lms",
+   "history": [
+    [
+     24262,
+     202.0
+    ],
+    [
+     24263,
+     204.0
+    ],
+    [
+     24264,
+     210.0
+    ],
+    [
+     24265,
+     213.0
+    ],
+    [
+     24266,
+     212.0
+    ],
+    [
+     24267,
+     212.0
+    ],
+    [
+     24268,
+     210.0
+    ],
+    [
+     24269,
+     216.0
+    ],
+    [
+     24270,
+     214.0
+    ],
+    [
+     24271,
+     216.0
+    ],
+    [
+     24272,
+     208.0
+    ],
+    [
+     24273,
+     207.0
+    ],
+    [
+     24274,
+     205.0
+    ],
+    [
+     24275,
+     205.0
+    ],
+    [
+     24276,
+     201.0
+    ],
+    [
+     24277,
+     198.0
+    ],
+    [
+     24278,
+     193.0
+    ],
+    [
+     24279,
+     189.0
+    ],
+    [
+     24280,
+     185.0
+    ],
+    [
+     24281,
+     181.0
+    ],
+    [
+     24282,
+     182.0
+    ],
+    [
+     24283,
+     179.0
+    ],
+    [
+     24284,
+     178.0
+    ],
+    [
+     24285,
+     174.0
+    ],
+    [
+     24286,
+     171.0
+    ],
+    [
+     24287,
+     167.0
+    ],
+    [
+     24288,
+     162.0
+    ],
+    [
+     24289,
+     163.0
+    ],
+    [
+     24290,
+     162.0
+    ],
+    [
+     24291,
+     160.0
+    ],
+    [
+     24292,
+     158.0
+    ],
+    [
+     24293,
+     154.0
+    ],
+    [
+     24294,
+     150.0
+    ],
+    [
+     24295,
+     147.0
+    ],
+    [
+     24296,
+     144.0
+    ],
+    [
+     24297,
+     144.0
+    ],
+    [
+     24298,
+     141.0
+    ],
+    [
+     24299,
+     143.0
+    ],
+    [
+     24300,
+     138.0
+    ],
+    [
+     24301,
+     135.0
+    ],
+    [
+     24302,
+     134.0
+    ],
+    [
+     24303,
+     133.0
+    ],
+    [
+     24304,
+     135.0
+    ],
+    [
+     24305,
+     132.0
+    ],
+    [
+     24306,
+     130.0
+    ],
+    [
+     24307,
+     127.0
+    ],
+    [
+     24308,
+     127.0
+    ],
+    [
+     24309,
+     123.0
+    ],
+    [
+     24310,
+     124.0
+    ],
+    [
+     24311,
+     125.0
+    ],
+    [
+     24312,
+     125.0
+    ],
+    [
+     24313,
+     125.0
+    ],
+    [
+     24314,
+     126.0
+    ],
+    [
+     24315,
+     125.0
+    ],
+    [
+     24316,
+     123.0
+    ],
+    [
+     24317,
+     122.0
+    ],
+    [
+     24318,
+     124.0
+    ],
+    [
+     24319,
+     123.0
+    ],
+    [
+     24320,
+     122.0
+    ],
+    [
+     24321,
+     124.0
+    ]
+   ]
+  },
+  "rents": {
+   "period": 24322,
+   "period_label": "November 2026",
+   "value": 4.1,
+   "value_text": "4.1%",
+   "prev": 4.3,
+   "prev_label": "October 2026",
+   "prev_text": "4.3%",
+   "prev_dir": "down",
+   "prev_short": "▼ 0.2 pts",
+   "prev_long": "down 0.2 percentage points",
+   "year": 3.8,
+   "year_label": "November 2025",
+   "year_text": "3.8%",
+   "year_dir": "up",
+   "year_short": "▲ 0.3 pts",
+   "year_long": "up 0.3 percentage points",
+   "high_text": "7.8%",
+   "high_label": "January 2025",
+   "low_text": "2.0%",
+   "low_label": "December 2021",
+   "recent": [
+    [
+     "July 2026",
+     "4.1%"
+    ],
+    [
+     "August 2026",
+     "4.2%"
+    ],
+    [
+     "September 2026",
+     "4.2%"
+    ],
+    [
+     "October 2026",
+     "4.3%"
+    ],
+    [
+     "November 2026",
+     "4.1%"
+    ]
+   ],
+   "series_title": "CPIH ANNUAL RATE 04.1 : ACTUAL RENTS FOR HOUSING 2015=100",
+   "cdid": "L56S",
+   "dataset": "MM23",
+   "release_date": "16 December 2026",
+   "next_release": "20 January 2027",
+   "ons_url": "https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/l56s/mm23",
+   "history": [
+    [
+     24263,
+     2.0
+    ],
+    [
+     24264,
+     2.3
+    ],
+    [
+     24265,
+     2.3
+    ],
+    [
+     24266,
+     2.4
+    ],
+    [
+     24267,
+     2.9
+    ],
+    [
+     24268,
+     3.0
+    ],
+    [
+     24269,
+     3.2
+    ],
+    [
+     24270,
+     3.8
+    ],
+    [
+     24271,
+     4.0
+    ],
+    [
+     24272,
+     4.2
+    ],
+    [
+     24273,
+     4.3
+    ],
+    [
+     24274,
+     4.5
+    ],
+    [
+     24275,
+     4.6
+    ],
+    [
+     24276,
+     4.6
+    ],
+    [
+     24277,
+     4.7
+    ],
+    [
+     24278,
+     4.8
+    ],
+    [
+     24279,
+     5.5
+    ],
+    [
+     24280,
+     5.6
+    ],
+    [
+     24281,
+     5.5
+    ],
+    [
+     24282,
+     6.5
+    ],
+    [
+     24283,
+     6.4
+    ],
+    [
+     24284,
+     6.4
+    ],
+    [
+     24285,
+     6.3
+    ],
+    [
+     24286,
+     6.4
+    ],
+    [
+     24287,
+     6.3
+    ],
+    [
+     24288,
+     6.5
+    ],
+    [
+     24289,
+     6.9
+    ],
+    [
+     24290,
+     7.2
+    ],
+    [
+     24291,
+     6.9
+    ],
+    [
+     24292,
+     7.0
+    ],
+    [
+     24293,
+     7.2
+    ],
+    [
+     24294,
+     7.1
+    ],
+    [
+     24295,
+     7.2
+    ],
+    [
+     24296,
+     7.2
+    ],
+    [
+     24297,
+     7.4
+    ],
+    [
+     24298,
+     7.6
+    ],
+    [
+     24299,
+     7.6
+    ],
+    [
+     24300,
+     7.8
+    ],
+    [
+     24301,
+     7.4
+    ],
+    [
+     24302,
+     7.2
+    ],
+    [
+     24303,
+     6.3
+    ],
+    [
+     24304,
+     6.1
+    ],
+    [
+     24305,
+     5.8
+    ],
+    [
+     24306,
+     4.5
+    ],
+    [
+     24307,
+     4.4
+    ],
+    [
+     24308,
+     4.3
+    ],
+    [
+     24309,
+     4.1
+    ],
+    [
+     24310,
+     3.8
+    ],
+    [
+     24311,
+     3.6
+    ],
+    [
+     24312,
+     3.1
+    ],
+    [
+     24313,
+     3.2
+    ],
+    [
+     24314,
+     3.1
+    ],
+    [
+     24315,
+     3.5
+    ],
+    [
+     24316,
+     3.4
+    ],
+    [
+     24317,
+     3.4
+    ],
+    [
+     24318,
+     4.1
+    ],
+    [
+     24319,
+     4.2
+    ],
+    [
+     24320,
+     4.2
+    ],
+    [
+     24321,
+     4.3
+    ],
+    [
+     24322,
+     4.1
+    ]
+   ]
+  }
+ }
+}
