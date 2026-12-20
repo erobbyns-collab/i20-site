@@ -660,6 +660,72 @@
     "For broader context, the five-year high for this measure was 7.8% in January 2025, while the five-year low was 2.0% in December 2021. The latest figure is above the five-year low but well below the recent peak. The current rent inflation rate is also higher than the annual CPI inflation rate of 3.6% for November 2026.",
     "For renters, this means that both social and private tenants are still seeing rents rise faster than general inflation, though the pace has slowed since October. The recent fall could reflect changes in the rental market, such as increased supply or shifts in demand, but the data does not show specific reasons. Renters may find some relief in the slowdown, but rent increases remain above the overall inflation rate."
    ]
+  },
+  {
+   "slug": "uk-gdp-growth-october-2026",
+   "topic": "gdp",
+   "period": 24321,
+   "period_label": "October 2026",
+   "published": "2026-12-20T14:57:13Z",
+   "stats": {
+    "period": 24321,
+    "period_label": "October 2026",
+    "value": 0.0,
+    "value_text": "0.0%",
+    "prev": 0.2,
+    "prev_label": "September 2026",
+    "prev_text": "0.2%",
+    "prev_dir": "down",
+    "prev_short": "▼ 0.2 pts",
+    "prev_long": "down 0.2 percentage points",
+    "year": -0.1,
+    "year_label": "October 2025",
+    "year_text": "-0.1%",
+    "year_dir": "up",
+    "year_short": "▲ 0.1 pts",
+    "year_long": "up 0.1 percentage points",
+    "high_text": "0.9%",
+    "high_label": "October 2022",
+    "low_text": "-0.8%",
+    "low_label": "June 2022",
+    "recent": [
+     [
+      "June 2026",
+      "0.4%"
+     ],
+     [
+      "July 2026",
+      "0.4%"
+     ],
+     [
+      "August 2026",
+      "0.0%"
+     ],
+     [
+      "September 2026",
+      "0.2%"
+     ],
+     [
+      "October 2026",
+      "0.0%"
+     ]
+    ],
+    "series_title": "Gross Value Added - Monthly (period on period growth) :CVM SA",
+    "cdid": "ECYX",
+    "dataset": "MGDP",
+    "release_date": "11 December 2026",
+    "next_release": "15 January 2027",
+    "ons_url": "https://www.ons.gov.uk/economy/grossdomesticproductgdp/timeseries/ecyx/mgdp"
+   },
+   "headline": "UK monthly GDP growth 0.0% in October 2026, down from September",
+   "description": "UK GDP growth was 0.0% in October 2026, falling from 0.2% in September and higher than the -0.1% seen in October 2025.",
+   "paragraphs": [
+    "The UK economy did not grow in October 2026, with the Office for National Statistics reporting monthly GDP growth of 0.0%. This is a fall from September 2026, when the economy grew by 0.2%. The latest figure means the economy neither expanded nor contracted in October.",
+    "Recent months show that growth has not followed a single direction. In June 2026, GDP growth was 0.4%, and it remained at 0.4% in July. In August 2026, growth slowed to 0.0%. The figure then rose to 0.2% in September before falling back to 0.0% in October. This pattern shows that the economy has moved between periods of modest growth and no growth, rather than showing a steady trend.",
+    "Comparing with the same month a year earlier, October 2026's figure is higher. In October 2025, the economy shrank by 0.1%. This means that, while the economy did not grow in the latest month, it is performing slightly better than it was at the same point last year, when output was falling.",
+    "Looking at the five-year range, the highest monthly growth was 0.9% in October 2022, while the lowest was -0.8% in June 2022. The latest figure of 0.0% sits closer to the middle of this range, suggesting neither a strong expansion nor a sharp contraction. The last five months have not approached either the five-year high or low, indicating a period of relative stability compared to some earlier years.",
+    "Single-month GDP figures can be volatile and are often revised, so it is difficult to draw strong conclusions from October's result alone. The recent pattern of growth followed by stagnation could reflect temporary factors or underlying uncertainty. While the economy is not shrinking as it was a year ago, there is also no clear sign of sustained momentum. It is possible that businesses and households are holding back on spending or investment, but the data do not show a clear direction. Analysts will be watching the next few releases to see whether the economy returns to growth or remains at a standstill."
+   ]
   }
  ],
  "latest": {
