@@ -1,644 +1,69 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFDVTZ9X7M"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KFDVTZ9X7M');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="i20 — 20 insights reshaping the modern UK. Twenty weekly data-driven briefings across the economy, technology, healthcare, education, housing and politics — powered by official UK statistics.">
-  <title>i20 — 20 insights reshaping the modern UK</title>
-  
+  <title>i20 — UK jobs, pay and prices, explained from official data</title>
+  <meta name="description" content="Plain-English analysis of UK jobs, pay, prices and health from official ONS statistics, published the morning each new figure is released.">
+  <link rel="canonical" href="https://i20.co.uk/">
+  <link rel="alternate" hreflang="en-GB" href="https://i20.co.uk/">
+  <link rel="alternate" type="application/rss+xml" title="i20" href="https://i20.co.uk/feed.xml">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://i20.co.uk/">
-  <meta property="og:title" content="i20 — 20 insights reshaping the modern UK">
-  <meta property="og:description" content="Twenty data-driven weekly briefings across the economy, technology, healthcare, education, housing and politics — powered by official UK statistics.">
+  <meta property="og:title" content="i20 — UK jobs, pay and prices, explained from official data">
+  <meta property="og:description" content="Plain-English analysis of UK jobs, pay, prices and health from official ONS statistics, published the morning each new figure is released.">
   <meta property="og:image" content="https://i20.co.uk/og-image.png">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="i20 — 20 insights reshaping the modern UK">
-  <meta name="twitter:description" content="Twenty data-driven weekly briefings across the economy, technology, healthcare, education, housing and politics.">
-  <meta name="twitter:image" content="https://i20.co.uk/og-image.png">
-
-  <link rel="alternate" hreflang="en-GB" href="https://i20.co.uk/">
-  <link rel="alternate" hreflang="en" href="https://i20.co.uk/">
-  <link rel="alternate" type="application/rss+xml" title="i20 — Weekly UK Insights" href="https://i20.co.uk/feed.xml">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-page: #f0f1f3; --bg-card: #ffffff; --bg-card-hover: #f8f8fa;
-      --bg-modal: #ffffff; --text-primary: #1a1a2e; --text-secondary: #52526a;
-      --text-muted: #8a8a9e; --border-light: #e2e3e8; --border-rule: #d0d1d8;
-      --sector-economy: #1e3a5f; --sector-technology: #0d9488;
-      --sector-healthcare: #e8634a; --sector-education: #d97706;
-      --sector-housing: #2d8a56;
-      --sector-politics: #6C3483;
-      --shadow-card: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
-      --shadow-card-hover: 0 8px 24px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.06);
-      --shadow-modal: 0 24px 64px rgba(0,0,0,.18);
-      --font-display: "Fraunces", Georgia, serif;
-      --font-body: "Newsreader", Georgia, serif;
-      --font-ui: "Inter", -apple-system, "Segoe UI", sans-serif;
-      --ease: cubic-bezier(.22,.9,.3,1);
-    }
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth}
-    body{background:var(--bg-page);color:var(--text-primary);font-family:var(--font-ui);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
-    ::selection{background:var(--sector-economy);color:#fff}
-
-    .masthead{max-width:1240px;margin:0 auto;padding:3rem 1.5rem 2rem}
-    .masthead-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem 1.5rem;padding-bottom:1.5rem;border-bottom:2px solid var(--text-primary)}
-    .brand{line-height:1}
-    .brand img{height:clamp(5rem,10vw,8rem);width:auto;display:block;border-radius:16px}
-    .strapline{font-family:var(--font-display);font-weight:500;font-size:clamp(1.5rem,3.5vw,2.2rem);color:var(--text-secondary);line-height:1.35;max-width:38ch}
-    .masthead-meta{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding-top:1rem;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted)}
-    .masthead-meta strong{color:var(--text-secondary);font-weight:600}
-
-    
-    .masthead-top{position:relative}
-    .masthead-top::before{content:'';position:absolute;left:-10px;top:50%;transform:translateY(-50%);width:90px;height:140px;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 65 105'%3E%3Cpath d='M34 2 L29 5 L25 9 L21 13 L18 17 L22 19 L17 24 L20 28 L15 32 L18 36 L22 38 L17 43 L13 48 L9 54 L12 58 L8 63 L13 67 L20 65 L22 70 L16 76 L20 82 L14 86 L20 92 L28 97 L34 100 L40 96 L46 90 L50 84 L52 78 L48 72 L52 66 L50 60 L54 54 L52 48 L48 44 L50 38 L48 32 L44 26 L48 20 L44 14 L40 10 L36 5 Z' fill='%231a1a2e' opacity='1'/%3E%3Cpath d='M6 26 L2 30 L4 36 L10 38 L14 34 L12 28 Z' fill='%231a1a2e' opacity='1'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none;z-index:0}
-    .brand{position:relative;z-index:1}
-    .strapline{position:relative;z-index:1}
-
-    
-    .strapline-wrap{position:relative;display:inline-block;padding:.75rem 1.5rem;margin-top:.5rem;border-radius:6px;overflow:hidden}
-    .strapline-wrap::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 360'%3E%3Crect width='600' height='360' fill='%23a0aab8'/%3E%3Cpath d='M0 0 L600 360 M600 0 L0 360' stroke='%23c8cdd4' stroke-width='60'/%3E%3Cpath d='M0 0 L600 360 M600 0 L0 360' stroke='%23c4a0a0' stroke-width='30'/%3E%3Cpath d='M300 0 V360 M0 180 H600' stroke='%23c8cdd4' stroke-width='80'/%3E%3Cpath d='M300 0 V360 M0 180 H600' stroke='%23c4a0a0' stroke-width='48'/%3E%3C/svg%3E") no-repeat center/cover;opacity:.12;pointer-events:none}
-
-    .sector-legend{display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.75rem}
-    .sector-pill{display:inline-flex;align-items:center;gap:.35rem;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-secondary)}
-    .sector-pill .dot{width:8px;height:8px;border-radius:50%}
-    .dot--economy{background:var(--sector-economy)}.dot--technology{background:var(--sector-technology)}
-    .dot--healthcare{background:var(--sector-healthcare)}.dot--education{background:var(--sector-education)}
-    .dot--housing{background:var(--sector-housing)}.dot--politics{background:var(--sector-politics)}
-
-    
-    .lead-editorial{max-width:1240px;margin:0 auto;padding:0 1.5rem 2rem}
-    .lead-inner{background:var(--bg-card);border-radius:12px;padding:1.75rem 2rem;box-shadow:var(--shadow-card);border-left:5px solid var(--sector-economy);position:relative}
-    .lead-label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sector-economy);margin-bottom:.6rem}
-    .lead-text{font-family:var(--font-body);font-size:1.1rem;line-height:1.7;color:var(--text-primary);margin:0}
-
-    .dashboard{max-width:1240px;margin:0 auto;padding:0 1.5rem 4rem;columns:4;column-gap:1rem}
-    @media(max-width:1060px){
-    .lead-editorial{max-width:1240px;margin:0 auto;padding:0 1.5rem 2rem}
-    .lead-inner{background:var(--bg-card);border-radius:12px;padding:1.75rem 2rem;box-shadow:var(--shadow-card);border-left:5px solid var(--sector-economy);position:relative}
-    .lead-label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sector-economy);margin-bottom:.6rem}
-    .lead-text{font-family:var(--font-body);font-size:1.1rem;line-height:1.7;color:var(--text-primary);margin:0}
-
-    .dashboard{columns:3}}
-    @media(max-width:740px){
-    .lead-editorial{max-width:1240px;margin:0 auto;padding:0 1.5rem 2rem}
-    .lead-inner{background:var(--bg-card);border-radius:12px;padding:1.75rem 2rem;box-shadow:var(--shadow-card);border-left:5px solid var(--sector-economy);position:relative}
-    .lead-label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sector-economy);margin-bottom:.6rem}
-    .lead-text{font-family:var(--font-body);font-size:1.1rem;line-height:1.7;color:var(--text-primary);margin:0}
-
-    .dashboard{columns:2}}
-    @media(max-width:480px){
-    .lead-editorial{max-width:1240px;margin:0 auto;padding:0 1.5rem 2rem}
-    .lead-inner{background:var(--bg-card);border-radius:12px;padding:1.75rem 2rem;box-shadow:var(--shadow-card);border-left:5px solid var(--sector-economy);position:relative}
-    .lead-label{display:block;font-size:.65rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sector-economy);margin-bottom:.6rem}
-    .lead-text{font-family:var(--font-body);font-size:1.1rem;line-height:1.7;color:var(--text-primary);margin:0}
-
-    .dashboard{columns:1}}
-
-    .card{break-inside:avoid;margin-bottom:1rem;background:var(--bg-card);border-radius:10px;box-shadow:var(--shadow-card);overflow:hidden;cursor:pointer;transition:box-shadow .3s var(--ease),transform .3s var(--ease);position:relative}
-    .card:hover,.card:focus-visible{box-shadow:var(--shadow-card-hover);transform:translateY(-3px)}
-    .card:focus-visible{outline:2px solid var(--sector-economy);outline-offset:2px}
-    .card-stripe{height:4px;width:100%}
-    [data-sector="economy"] .card-stripe{background:var(--sector-economy)}
-    [data-sector="technology"] .card-stripe{background:var(--sector-technology)}
-    [data-sector="healthcare"] .card-stripe{background:var(--sector-healthcare)}
-    [data-sector="education"] .card-stripe{background:var(--sector-education)}
-    [data-sector="housing"] .card-stripe{background:var(--sector-housing)}
-    .card-inner{padding:1.25rem 1.25rem 1.4rem}
-    .card-meta{display:flex;align-items:center;gap:.6rem;margin-bottom:.65rem}
-    .card-sector{font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-    [data-sector="economy"] .card-sector{color:var(--sector-economy)}
-    [data-sector="technology"] .card-sector{color:var(--sector-technology)}
-    [data-sector="healthcare"] .card-sector{color:var(--sector-healthcare)}
-    [data-sector="education"] .card-sector{color:var(--sector-education)}
-    [data-sector="housing"] .card-sector{color:var(--sector-housing)}
-    .card-title{font-family:var(--font-display);font-weight:700;font-size:1.1rem;line-height:1.25;letter-spacing:-.01em;color:var(--text-primary);margin-bottom:.5rem}
-    .card-desc{font-family:var(--font-body);font-size:.88rem;line-height:1.55;color:var(--text-secondary);display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
-    .card-cta{display:block;margin-top:.75rem;font-size:.72rem;font-weight:600;letter-spacing:.06em;opacity:0;transform:translateX(-6px);transition:opacity .25s var(--ease),transform .25s var(--ease)}
-    [data-sector="economy"] .card-cta{color:var(--sector-economy)}
-    [data-sector="technology"] .card-cta{color:var(--sector-technology)}
-    [data-sector="healthcare"] .card-cta{color:var(--sector-healthcare)}
-    [data-sector="education"] .card-cta{color:var(--sector-education)}
-    [data-sector="housing"] .card-cta{color:var(--sector-housing)}
-    [data-sector="politics"] .card-stripe{background:var(--sector-politics)}
-    [data-sector="politics"] .card-sector{color:var(--sector-politics)}
-    [data-sector="politics"] .card-cta{color:var(--sector-politics)}
-    .card:hover .card-cta,.card:focus-visible .card-cta{opacity:1;transform:none}
-
-    
-    .card::after{content:'';position:absolute;bottom:-5px;right:-5px;width:60%;height:70%;opacity:.07;background-repeat:no-repeat;background-position:bottom right;background-size:contain;pointer-events:none;transition:opacity .3s var(--ease)}
-    .card:hover::after{opacity:.12}
-    .card[data-sector="economy"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='62' width='16' height='33' rx='2' fill='%231e3a5f'/%3E%3Crect x='30' y='44' width='16' height='51' rx='2' fill='%231e3a5f'/%3E%3Crect x='52' y='28' width='16' height='67' rx='2' fill='%231e3a5f'/%3E%3Crect x='74' y='10' width='16' height='85' rx='2' fill='%231e3a5f'/%3E%3C/svg%3E")}
-    .card[data-sector="technology"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='25' y='25' width='50' height='50' rx='6' fill='%230d9488'/%3E%3Crect x='36' y='6' width='4' height='19' rx='1' fill='%230d9488'/%3E%3Crect x='48' y='6' width='4' height='19' rx='1' fill='%230d9488'/%3E%3Crect x='60' y='6' width='4' height='19' rx='1' fill='%230d9488'/%3E%3Crect x='36' y='75' width='4' height='19' rx='1' fill='%230d9488'/%3E%3Crect x='48' y='75' width='4' height='19' rx='1' fill='%230d9488'/%3E%3Crect x='60' y='75' width='4' height='19' rx='1' fill='%230d9488'/%3E%3Crect x='6' y='36' width='19' height='4' rx='1' fill='%230d9488'/%3E%3Crect x='6' y='48' width='19' height='4' rx='1' fill='%230d9488'/%3E%3Crect x='6' y='60' width='19' height='4' rx='1' fill='%230d9488'/%3E%3Crect x='75' y='36' width='19' height='4' rx='1' fill='%230d9488'/%3E%3Crect x='75' y='48' width='19' height='4' rx='1' fill='%230d9488'/%3E%3Crect x='75' y='60' width='19' height='4' rx='1' fill='%230d9488'/%3E%3C/svg%3E")}
-    .card[data-sector="healthcare"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M38 5 H62 V38 H95 V62 H62 V95 H38 V62 H5 V38 H38 Z' fill='%23e8634a'/%3E%3C/svg%3E")}
-    .card[data-sector="education"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,10 98,38 50,58 2,38' fill='%23d97706'/%3E%3Cpath d='M24 43 V67 C24 78 50 90 50 90 C50 90 76 78 76 67 V43' fill='%23d97706'/%3E%3Crect x='88' y='38' width='4' height='40' rx='1' fill='%23d97706'/%3E%3Ccircle cx='90' cy='82' r='5' fill='%23d97706'/%3E%3C/svg%3E")}
-    .card[data-sector="politics"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='45' width='60' height='50' rx='3' fill='%236C3483'/%3E%3Crect x='30' y='35' width='40' height='15' rx='2' fill='%236C3483'/%3E%3Crect x='45' y='10' width='10' height='30' rx='1' fill='%236C3483'/%3E%3Crect x='42' y='6' width='16' height='6' rx='1' fill='%236C3483'/%3E%3C/svg%3E")}
-    .card[data-sector="housing"]::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6 L2 48 H16 V94 H84 V48 H98 Z' fill='%232d8a56'/%3E%3Crect x='40' y='58' width='20' height='36' rx='2' fill='white' opacity='.15'/%3E%3Crect x='24' y='52' width='13' height='13' rx='1' fill='white' opacity='.15'/%3E%3Crect x='63' y='52' width='13' height='13' rx='1' fill='white' opacity='.15'/%3E%3C/svg%3E")}
-
-    .modal{position:fixed;inset:0;z-index:100;display:none;background:rgba(26,26,46,.35);backdrop-filter:blur(8px);overflow-y:auto;padding:2rem 1rem}
-    .modal.is-open{display:flex;justify-content:center;align-items:flex-start}
-    .modal-page{width:100%;max-width:780px;background:var(--bg-modal);border-radius:16px;box-shadow:var(--shadow-modal);overflow:hidden;animation:rise .4s var(--ease);margin:2rem 0}
-    @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:none}}
-    .modal-header{padding:2rem 2.5rem 1.5rem;border-bottom:1px solid var(--border-light);position:relative}
-    .modal-header-stripe{position:absolute;top:0;left:0;right:0;height:5px}
-    .modal-close{position:absolute;top:1.25rem;right:1.25rem;width:2.4rem;height:2.4rem;border:1px solid var(--border-light);border-radius:50%;background:var(--bg-card);color:var(--text-secondary);font-size:1.1rem;cursor:pointer;transition:border-color .2s,color .2s;display:flex;align-items:center;justify-content:center}
-    .modal-close:hover{border-color:var(--text-secondary);color:var(--text-primary)}
-    .modal-eyebrow{font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.75rem}
-    #modal-title{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.15;letter-spacing:-.02em;color:var(--text-primary)}
-    .modal-chart{padding:1.5rem 2.5rem;background:var(--bg-page);border-bottom:1px solid var(--border-light)}
-    .modal-chart img{width:100%;height:auto;border-radius:8px}
-    .modal-body{padding:2rem 2.5rem 2.5rem}
-    #modal-body{font-family:var(--font-body);font-size:1.12rem;line-height:1.8;color:var(--text-primary)}
-    #modal-body p{margin-bottom:1rem}
-    #modal-body p:last-child{margin-bottom:0}
-    #modal-body p:first-of-type::first-letter{font-family:var(--font-display);font-weight:700;font-size:3.2em;line-height:.8;float:left;padding:.06em .1em 0 0}
-    
-    .modal-full-link{padding:0 2.5rem 1.5rem}
-    .modal-full-link a{font-family:var(--font-ui);font-size:.85rem;font-weight:600;letter-spacing:.04em;color:var(--sector-economy);text-decoration:none;transition:opacity .2s}
-    .modal-full-link a:hover{opacity:.7;text-decoration:underline}
-    @media(max-width:600px){.modal-full-link{padding-left:1.25rem;padding-right:1.25rem}}
-
-    .modal-source{padding:1.25rem 2.5rem;border-top:1px solid var(--border-light);font-size:.72rem;color:var(--text-muted);letter-spacing:.04em}
-    @media(max-width:600px){.modal-header,.modal-body,.modal-chart,
-    .modal-full-link{padding:0 2.5rem 1.5rem}
-    .modal-full-link a{font-family:var(--font-ui);font-size:.85rem;font-weight:600;letter-spacing:.04em;color:var(--sector-economy);text-decoration:none;transition:opacity .2s}
-    .modal-full-link a:hover{opacity:.7;text-decoration:underline}
-    @media(max-width:600px){.modal-full-link{padding-left:1.25rem;padding-right:1.25rem}}
-
-    .modal-source{padding-left:1.25rem;padding-right:1.25rem}.modal-page{margin:.5rem 0;border-radius:12px}}
-    body.modal-open{overflow:hidden}
-    .about-section{max-width:1240px;margin:0 auto;padding:3rem 1.5rem 0}
-    .about-inner{border-top:1px solid var(--border-rule);padding-top:2.5rem;max-width:640px}
-    .about-heading{font-family:var(--font-display);font-weight:700;font-size:1.4rem;letter-spacing:-.02em;margin-bottom:.75rem}
-    .about-text{font-family:var(--font-body);font-size:.95rem;line-height:1.7;color:var(--text-secondary)}
-    .site-footer{max-width:1240px;margin:0 auto;padding:2.5rem 1.5rem 3rem;font-size:.8rem;color:var(--text-muted)}
-    .footer-inner{border-top:1px solid var(--border-rule);padding-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-    .footer-label{font-family:var(--font-ui);font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:.5rem}
-    .footer-text{font-size:.8rem;line-height:1.6;color:var(--text-muted)}
-    .footer-text a{color:var(--text-secondary);text-decoration:none;transition:color .2s}
-    .footer-text a:hover{color:var(--text-primary)}
-    .footer-bottom{grid-column:1/-1;border-top:1px solid var(--border-light);padding-top:1rem;display:flex;align-items:center;gap:.5rem;font-size:.75rem}
-    .footer-bottom a{color:var(--text-secondary);text-decoration:none}
-    @media(max-width:600px){.footer-inner{grid-template-columns:1fr;gap:1.25rem}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-  </style>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "i20",
-    "url": "https://i20.co.uk",
-    "description": "Twenty data-driven weekly briefings on the forces reshaping modern Britain.",
-    "publisher": {
-      "@type": "Organization",
-      "name": "i20",
-      "url": "https://i20.co.uk",
-      "email": "info@i20.co.uk"
-    }
-  }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFDVTZ9X7M"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KFDVTZ9X7M');</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "i20", "url": "https://i20.co.uk", "description": "Plain-English analysis of UK jobs, pay, prices and health from official ONS statistics, published the morning each new figure is released.", "publisher": {"@type": "Organization", "name": "i20", "url": "https://i20.co.uk", "logo": {"@type": "ImageObject", "url": "https://i20.co.uk/google-news-logo.png", "width": 1000, "height": 1000}}, "inLanguage": "en-GB"}</script>
 </head>
 <body>
   <header class="masthead">
     <div class="masthead-top">
       <h1 class="brand"><img src="/google-news-logo.png" alt="i20" width="120" height="120"></h1>
-      <div class="strapline-wrap"><p class="strapline">20 insights reshaping the modern UK.</p></div>
+      <div class="strapline-wrap"><p class="strapline">Britain&rsquo;s jobs, pay and prices, explained the morning the figures land.</p></div>
     </div>
     <div class="masthead-meta">
-      <span>Data refreshed <strong id="last-updated">14 December 2026, 23:38 UTC</strong></span>
+      <span>Updated <strong>20 December 2026</strong></span>
+      <span>Next ONS release <strong>15 January 2027</strong></span>
     </div>
-    <div class="sector-legend">
-      <span class="sector-pill"><span class="dot dot--economy"></span>Economy</span>
-      <span class="sector-pill"><span class="dot dot--technology"></span>Technology</span>
-      <span class="sector-pill"><span class="dot dot--healthcare"></span>Healthcare</span>
-      <span class="sector-pill"><span class="dot dot--education"></span>Education</span>
-      <span class="sector-pill"><span class="dot dot--housing"></span>Housing</span>
-      <span class="sector-pill"><span class="dot dot--politics"></span>Politics</span>
-    </div>
+    <div class="sector-legend"><span class="sector-pill" data-sector="technology"><span class="dot"></span>Technology</span><span class="sector-pill" data-sector="jobs"><span class="dot"></span>Jobs</span><span class="sector-pill" data-sector="economy"><span class="dot"></span>Economy</span><span class="sector-pill" data-sector="healthcare"><span class="dot"></span>Healthcare</span><span class="sector-pill" data-sector="housing"><span class="dot"></span>Housing</span></div>
   </header>
-
-  <section class="lead-editorial">
-    <div class="lead-inner">
-      <span class="lead-label">This week&rsquo;s lead</span>
-      <p class="lead-text" id="lead-editorial-content">This week, we need to talk about the UK’s job market, which remains surprisingly robust despite the ongoing economic uncertainties. With a staggering 690,000 job vacancies reported, it’s clear that businesses are eager to hire, even as the unemployment rate sits at 4.6%. It’s a promising sign that there are opportunities out there, but it also raises questions about the skills mismatch and why so many roles are going unfilled. As we navigate these complex layers of the economy, let’s keep a close eye on how this plays out in the weeks to come.</p>
-    </div>
-  </section>
   <main>
-    <section class="dashboard" aria-label="Twenty weekly insights into UK society">
-        <article class="card card--featured" data-insight="01" data-sector="economy"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 01: UK High-Street Bank Closures Surge Amid 0.7% GDP Growth">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Economy</span></div>
-            <h3 class="card-title">UK High-Street Bank Closures Surge Amid 0.7% GDP Growth</h3>
-            <p class="card-desc" id="card-01-desc" style="-webkit-line-clamp:6">In the wake of the UK's recent GDP growth of 0.7% in the third quarter of 2026, the high-street banking landscape paints a contrasting picture of decline and accessibility challenges. Latest figure: 0.7 (2026 Q3).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--standard" data-insight="02" data-sector="politics"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 02: Economic Inactivity at 20.8%: A Warning for UK Democracy">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Politics</span></div>
-            <h3 class="card-title">Economic Inactivity at 20.8%: A Warning for UK Democracy</h3>
-            <p class="card-desc" id="card-02-desc" style="-webkit-line-clamp:3">DESCRIPTION: Witness the alarming 20.8% economic inactivity rate, revealing a deepening democratic disengagement in the UK. Latest figure: 20.8 (2026 AUG).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--medium" data-insight="03" data-sector="economy"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 03: London and South East Lead UK with 0.7% GDP Growth in Q3">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Economy</span></div>
-            <h3 class="card-title">London and South East Lead UK with 0.7% GDP Growth in Q3</h3>
-            <p class="card-desc" id="card-03-desc" style="-webkit-line-clamp:4">The latest data showing a 0.7% quarter-on-quarter growth in UK GDP for the third quarter of 2026 underscores the ongoing economic dominance of London and the South East. Latest figure: 0.7 (2026 Q3).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--standard" data-insight="04" data-sector="economy"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 04: UK Employment Rate Hits 75.4% Amid Gig Economy Pension Crisis">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Economy</span></div>
-            <h3 class="card-title">UK Employment Rate Hits 75.4% Amid Gig Economy Pension Crisis</h3>
-            <p class="card-desc" id="card-04-desc" style="-webkit-line-clamp:3">As the UK employment rate climbs to an impressive 75.4% for those aged 16 to 64, the statistics paint a picture of a recovering economy. Latest figure: 75.4 (2026 AUG).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--featured" data-insight="05" data-sector="technology"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 05: Rural Broadband Connectivity: A 0.7% Growth in Digital Access Needed">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Technology</span></div>
-            <h3 class="card-title">Rural Broadband Connectivity: A 0.7% Growth in Digital Access Needed</h3>
-            <p class="card-desc" id="card-05-desc" style="-webkit-line-clamp:6">DESCRIPTION: Bridging the rural digital divide could enhance UK's economic growth and social inclusion, as shown by the latest GDP figures. Latest figure: 0.7 (2026 Q3).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--medium" data-insight="06" data-sector="technology"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 06: Digital-Only Services Risk Widening Gap for 20.8% of UK Workforce">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Technology</span></div>
-            <h3 class="card-title">Digital-Only Services Risk Widening Gap for 20.8% of UK Workforce</h3>
-            <p class="card-desc" id="card-06-desc" style="-webkit-line-clamp:4">As the UK government pushes towards a digital-only model for many public services, the implications are stark for the 20.8% of the population aged 16-64 currently classified as economically inactive. Latest figure: 20.8 (2026 AUG).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--featured" data-insight="07" data-sector="technology"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 07: UK Job Vacancies Plummet to 690, Sparking Concerns Over AI Impact">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Technology</span></div>
-            <h3 class="card-title">UK Job Vacancies Plummet to 690, Sparking Concerns Over AI Impact</h3>
-            <p class="card-desc" id="card-07-desc" style="-webkit-line-clamp:6">The recent revelation that total job vacancies in the UK have dropped to 690,000 for September 2026 raises urgent questions about the evolving nature of employment in the technology sector. Latest figure: 690.0 (2026 SEP).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--standard" data-insight="08" data-sector="technology"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 08: UK GDP Growth Hits 0.7% Amidst Data Centre Expansion Surge">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Technology</span></div>
-            <h3 class="card-title">UK GDP Growth Hits 0.7% Amidst Data Centre Expansion Surge</h3>
-            <p class="card-desc" id="card-08-desc" style="-webkit-line-clamp:3">The UK economy has shown resilience with a quarter-on-quarter GDP growth of 0.7% in Q3 2026, a figure that emerges amidst a rapidly evolving digital landscape marked by substantial investments in data centres. Latest figure: 0.7 (2026 Q3).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--featured" data-insight="09" data-sector="healthcare"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 09: Dental Care Crisis Deepens as Inflation Hits 3.7% in October">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Healthcare</span></div>
-            <h3 class="card-title">Dental Care Crisis Deepens as Inflation Hits 3.7% in October</h3>
-            <p class="card-desc" id="card-09-desc" style="-webkit-line-clamp:6">DESCRIPTION: Discover how a 3.7% inflation rate exacerbates NHS dental deserts and access to care across the UK. Latest figure: 3.7 (2026 OCT).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--medium" data-insight="10" data-sector="healthcare"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 10: 20.8% Economic Inactivity Sparks 8am GP Appointment Crisis">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Healthcare</span></div>
-            <h3 class="card-title">20.8% Economic Inactivity Sparks 8am GP Appointment Crisis</h3>
-            <p class="card-desc" id="card-10-desc" style="-webkit-line-clamp:4">The recent statistic revealing a 20.8% economic inactivity rate among those aged 16-64 is a stark reminder of the challenges facing modern Britain. Latest figure: 20.8 (2026 AUG).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--standard" data-insight="11" data-sector="healthcare"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 11: UK Faces Record 690,000 Job Vacancies Amid Social Care Crisis">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Healthcare</span></div>
-            <h3 class="card-title">UK Faces Record 690,000 Job Vacancies Amid Social Care Crisis</h3>
-            <p class="card-desc" id="card-11-desc" style="-webkit-line-clamp:3">As the UK grapples with a staggering 690,000 job vacancies, the social care sector stands on the brink of collapse, with profound implications for both the workforce and the individuals relying on these essential services. Latest figure: 690.0 (2026 SEP).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--featured" data-insight="12" data-sector="healthcare"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 12: Economic Inactivity Hits 20.8% Amid Rising Long-term Sickness">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Healthcare</span></div>
-            <h3 class="card-title">Economic Inactivity Hits 20.8% Amid Rising Long-term Sickness</h3>
-            <p class="card-desc" id="card-12-desc" style="-webkit-line-clamp:6">The latest figures revealing an economic inactivity rate of 20.8% among 16 to 64-year-olds serve as a stark reminder of the ongoing struggle within the UK's workforce. Latest figure: 20.8 (2026 AUG).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--medium" data-insight="13" data-sector="education"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 13: Rising 4.6% Unemployment Rate Raises Questions on AI and Education Divide">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Education</span></div>
-            <h3 class="card-title">Rising 4.6% Unemployment Rate Raises Questions on AI and Education Divide</h3>
-            <p class="card-desc" id="card-13-desc" style="-webkit-line-clamp:4">The recent announcement of a 4.6% unemployment rate among those aged 16 and over in the UK has sparked renewed discussions about the role of education in shaping employability. Latest figure: 4.6 (2026 AUG).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--featured" data-insight="14" data-sector="education"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 14: Persistent School Absences Drive UK Economic Inactivity to 20.8%">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Education</span></div>
-            <h3 class="card-title">Persistent School Absences Drive UK Economic Inactivity to 20.8%</h3>
-            <p class="card-desc" id="card-14-desc" style="-webkit-line-clamp:6">The recent statistic revealing a 20.8% economic inactivity rate among 16 to 64-year-olds in the UK highlights an alarming trend that correlates closely with persistent school absence. Latest figure: 20.8 (2026 AUG).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--standard" data-insight="15" data-sector="education"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 15: Nearly 700,000 Job Vacancies Signal Education Sector's Teacher Exodus">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Education</span></div>
-            <h3 class="card-title">Nearly 700,000 Job Vacancies Signal Education Sector's Teacher Exodus</h3>
-            <p class="card-desc" id="card-15-desc" style="-webkit-line-clamp:3">The UK education sector is facing a critical juncture, as the recent statistic of 690,000 job vacancies underscores a troubling trend in teacher retention. Latest figure: 690.0 (2026 SEP).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--medium" data-insight="16" data-sector="education"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 16: SEND Funding Crisis Deepens Amid 3.7% Inflation Pressure">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Education</span></div>
-            <h3 class="card-title">SEND Funding Crisis Deepens Amid 3.7% Inflation Pressure</h3>
-            <p class="card-desc" id="card-16-desc" style="-webkit-line-clamp:4">The recent announcement of a 3.7% annual inflation rate for October 2026 has sent ripples through various sectors, but none are feeling the strain quite like special educational needs and disabilities (SEND) services. Latest figure: 3.7 (2026 OCT).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--featured" data-insight="17" data-sector="housing"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 17: Over 50s Face 3.7% Inflation While Stuck in Rental Crisis">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Housing</span></div>
-            <h3 class="card-title">Over 50s Face 3.7% Inflation While Stuck in Rental Crisis</h3>
-            <p class="card-desc" id="card-17-desc" style="-webkit-line-clamp:6">The latest inflation figure of 3.7% as reported by the Office for National Statistics paints a stark picture for older private renters in the UK, particularly those over the age of 50. Latest figure: 3.7 (2026 OCT).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--standard" data-insight="18" data-sector="politics"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 18: Public Trust in Westminster Plummets Amid 3.7% Inflation Rate">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Politics</span></div>
-            <h3 class="card-title">Public Trust in Westminster Plummets Amid 3.7% Inflation Rate</h3>
-            <p class="card-desc" id="card-18-desc" style="-webkit-line-clamp:3">The recent announcement of a 3.7% inflation rate for October 2026 casts a long shadow over public trust in Westminster and Parliament. Latest figure: 3.7 (2026 OCT).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--medium" data-insight="19" data-sector="housing"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 19: Rising Unemployment Fuels Surge in Children in Temporary Accommodation">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Housing</span></div>
-            <h3 class="card-title">Rising Unemployment Fuels Surge in Children in Temporary Accommodation</h3>
-            <p class="card-desc" id="card-19-desc" style="-webkit-line-clamp:4">The latest data revealing a 4.6% unemployment rate in the UK, particularly among those aged 16 and above, has profound implications for the most vulnerable in our society—namely, children living in temporary accommodation. Latest figure: 4.6 (2026 AUG).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
-        <article class="card card--standard" data-insight="20" data-sector="housing"
-                 tabindex="0" role="button" aria-haspopup="dialog"
-                 aria-label="Read insight 20: Empty Homes Persist as UK GDP Grows by 0.7% in Q3 2026">
-          <div class="card-stripe" aria-hidden="true"></div>
-          <div class="card-inner">
-            <div class="card-meta"><span class="card-sector">Housing</span></div>
-            <h3 class="card-title">Empty Homes Persist as UK GDP Grows by 0.7% in Q3 2026</h3>
-            <p class="card-desc" id="card-20-desc" style="-webkit-line-clamp:3">The recent statistic revealing a quarter-on-quarter growth of 0.7% in the UK GDP for Q3 2026 juxtaposes starkly with the troubling reality of an increasing number of empty homes across the nation. Latest figure: 0.7 (2026 Q3).</p>
-            <span class="card-cta" aria-hidden="true">Read the insight &#8594;</span>
-          </div>
-        </article>
+    <section class="section" aria-labelledby="latest-h">
+      <h2 class="section-label" id="latest-h">Latest analysis</h2>
+      <div class="latest"><a class="latest-item" data-sector="technology" href="/insights/uk-youth-unemployment-rate-july-to-september-2026.html"><span class="bar"></span><span class="txt"><span class="meta">AI and the entry-level job</span><span class="ttl" style="display:block">UK youth unemployment rate falls to 14.9% in July–September 2026</span></span><span class="date">20 December 2026</span></a><a class="latest-item" data-sector="technology" href="/insights/uk-tech-job-vacancies-august-to-october-2026.html"><span class="bar"></span><span class="txt"><span class="meta">Tech hiring</span><span class="ttl" style="display:block">UK tech job vacancies rise to 38,000 in August to October 2026</span></span><span class="date">20 December 2026</span></a><a class="latest-item" data-sector="jobs" href="/insights/uk-unemployment-rate-july-to-september-2026.html"><span class="bar"></span><span class="txt"><span class="meta">Unemployment</span><span class="ttl" style="display:block">UK unemployment rate falls to 4.7% in July to September 2026</span></span><span class="date">20 December 2026</span></a><a class="latest-item" data-sector="jobs" href="/insights/uk-job-vacancies-august-to-october-2026.html"><span class="bar"></span><span class="txt"><span class="meta">Job vacancies</span><span class="ttl" style="display:block">UK job vacancies at 704,000, down slightly from previous period</span></span><span class="date">20 December 2026</span></a><a class="latest-item" data-sector="jobs" href="/insights/uk-redundancy-rate-july-to-september-2026.html"><span class="bar"></span><span class="txt"><span class="meta">Redundancies</span><span class="ttl" style="display:block">UK redundancy rate rises to 4.1 per 1,000 employees in latest quarter</span></span><span class="date">20 December 2026</span></a><a class="latest-item" data-sector="economy" href="/insights/uk-wage-growth-august-to-october-2026.html"><span class="bar"></span><span class="txt"><span class="meta">Pay growth</span><span class="ttl" style="display:block">UK pay growth at 3.3% in August to October 2026, down from 3.9%</span></span><span class="date">20 December 2026</span></a><a class="latest-item" data-sector="economy" href="/insights/uk-inflation-rate-november-2026.html"><span class="bar"></span><span class="txt"><span class="meta">Inflation</span><span class="ttl" style="display:block">UK inflation rate holds at 3.6% in November 2026, above target</span></span><span class="date">20 December 2026</span></a><a class="latest-item" data-sector="healthcare" href="/insights/uk-long-term-sickness-inactivity-july-to-september-2026.html"><span class="bar"></span><span class="txt"><span class="meta">Too ill to work</span><span class="ttl" style="display:block">UK long-term sickness inactivity falls to 2.7 million in late 2026</span></span><span class="date">20 December 2026</span></a></div>
     </section>
-    <div id="insight-store" hidden>
-      <article class="insight-source" id="insight-01" data-slug="high-street-bank-deserts" data-sector="Economy"
-               data-sector-class="economy" data-chart="charts/gdp_growth.png" hidden>
-        <h2 class="insight-title" id="insight-01-title">UK High-Street Bank Closures Surge Amid 0.7% GDP Growth</h2>
-        <div class="insight-body" id="insight-01-content"><p>In the wake of the UK's recent GDP growth of 0.7% in the third quarter of 2026, the high-street banking landscape paints a contrasting picture of decline and accessibility challenges. As financial institutions continue to shutter branches across the country, an alarming trend emerges: many communities are becoming banking deserts, leaving residents without essential banking services. This juxtaposition raises questions about the sustainability of economic growth when the infrastructure supporting it is eroding.</p><p>Recent data illustrates that over 800 bank branches have closed in the past year alone, exacerbating an ongoing issue that has been felt most acutely in rural and less affluent urban areas. The closures are often justified by banks as a response to changing consumer behaviour, with more individuals opting for online banking solutions. However, this shift overlooks the fact that not all demographics have equal access to digital technology or the skills to use it effectively. Vulnerable populations, including the elderly and low-income households, find themselves at a distinct disadvantage, forced to travel considerable distances for basic banking needs.</p><p>The implications of this trend extend beyond mere inconvenience. A lack of accessible banking services can hinder economic participation, particularly in regions already grappling with financial instability. Small businesses, which rely heavily on local banking relationships for loans and financial advice, face increasing barriers. With fewer branches in their vicinity, these enterprises may struggle to secure the funding necessary for growth, potentially stunting local economies and exacerbating social inequality. As banks prioritise profitability over community engagement, the very fabric of local economies risks fraying at the seams.</p><p>Looking ahead, the challenge lies not only in addressing the immediate consequences of these closures but also in reimagining the role of banking in a modern economy. As the government and financial institutions grapple with the implications of their actions, innovative solutions must be explored. Initiatives such as mobile banking units, partnerships with local businesses for shared services, and stronger regulatory frameworks may provide pathways to ensure that even as GDP grows, no community is left behind in the financial landscape. It is crucial that we strike a balance between technological advancement and the fundamental need for accessible banking for all, ensuring that economic growth translates into tangible benefits for every citizen.</p></div>
-      </article>
-      <article class="insight-source" id="insight-02" data-slug="the-turnout-crisis" data-sector="Politics"
-               data-sector-class="politics" data-chart="charts/cpih_inflation.png" hidden>
-        <h2 class="insight-title" id="insight-02-title">Economic Inactivity at 20.8%: A Warning for UK Democracy</h2>
-        <div class="insight-body" id="insight-02-content"><p>DESCRIPTION: Witness the alarming 20.8% economic inactivity rate, revealing a deepening democratic disengagement in the UK.</p><p>ARTICLE: The recent statistic of 20.8% economic inactivity among the 16-64 age group is more than just a number; it is a stark reflection of the growing disengagement from democratic processes in the UK. This figure, reported by the Office for National Statistics, indicates that nearly one in five working-age individuals are neither in work nor actively seeking employment. This disengagement is not limited to the job market; it permeates the political landscape, where voter turnout continues to dwindle, signalling a crisis of trust in government institutions and the electoral system.</p><p>The implications of such economic inactivity extend beyond individual livelihoods and touch upon the very fabric of our democracy. Historically, higher economic participation has been linked to greater civic engagement, with employed individuals more likely to vote and participate in local governance. In contrast, the current landscape suggests a disconnection, where those who feel economically disenfranchised may also perceive political engagement as futile. The data highlights a concerning trend: as economic opportunities diminish, so too does the population's inclination to partake in the democratic process, leading to a vicious cycle of disenfranchisement.</p><p>Moreover, this economic inactivity is not uniformly distributed across the population. Young people, in particular, are bearing the brunt of this trend, with many facing barriers to entering the job market, such as rising living costs and a lack of accessible training opportunities. This cohort's detachment from the workforce can exacerbate feelings of alienation from societal structures, including voting. The potential consequences are profound; a generation that lacks experience in civic participation is less likely to advocate for their interests, perpetuating a cycle where political representation becomes increasingly skewed towards those who are economically active.</p><p>Considering the future, the combination of high economic inactivity and declining voter turnout paints a concerning picture for the UK's democratic landscape. If these trends continue, we risk a society where political decisions are made without the input of significant segments of the population. Addressing this issue will require targeted interventions, such as policies that promote job creation and training programmes tailored for the disengaged youth. Only by reconnecting individuals with economic opportunities can we hope to rejuvenate their interest in democracy, ensuring that the voices of all citizens are heard and represented in the political arena.</p></div>
-      </article>
-      <article class="insight-source" id="insight-03" data-slug="regional-productivity-divide" data-sector="Economy"
-               data-sector-class="economy" data-chart="charts/gdp_growth.png" hidden>
-        <h2 class="insight-title" id="insight-03-title">London and South East Lead UK with 0.7% GDP Growth in Q3</h2>
-        <div class="insight-body" id="insight-03-content"><p>The latest data showing a 0.7% quarter-on-quarter growth in UK GDP for the third quarter of 2026 underscores the ongoing economic dominance of London and the South East. This figure, while promising on the surface, is a stark reminder of the widening productivity gap between these regions and the rest of the UK. As the capital continues to flourish, other areas, particularly in the North and the Midlands, struggle to keep pace, leading to an uneven economic landscape that has profound implications for societal cohesion and regional development.</p><p>This productivity disparity can be attributed to several factors, including investment levels, access to skilled labour, and infrastructure quality. London and the South East benefit from a concentrated pool of talent, substantial financial resources, and a high density of businesses that foster innovation and growth. In contrast, many other regions face challenges such as an ageing workforce, lower levels of educational attainment, and inadequate transport links. These factors create a feedback loop, where the lack of investment in less prosperous areas results in stagnation, further exacerbating the economic divide.</p><p>The implications of this persistent regional gap are significant for national policy and social equity. As economic opportunities remain concentrated in London, younger generations in other regions may feel compelled to migrate south in search of better employment prospects. This brain drain not only threatens the sustainability of local economies but also undermines community cohesion and diversity in the broader national context. Without proactive measures to address these disparities, the UK risks a bifurcation of its economic landscape, where growth becomes synonymous with geographical privilege.</p><p>Addressing the productivity gap requires a multifaceted approach, including targeted investment in infrastructure, education, and local business development in underperforming areas. Government initiatives aimed at decentralising economic activity, such as the Northern Powerhouse strategy, must be bolstered by cross-sector collaboration to ensure that the benefits of growth are more evenly distributed. Only then can the UK aspire to a future where prosperity is not a privilege of the few, but a shared reality for all its regions, fostering a more balanced and equitable society.</p></div>
-      </article>
-      <article class="insight-source" id="insight-04" data-slug="gig-economy-pension-void" data-sector="Economy"
-               data-sector-class="economy" data-chart="charts/employment_rate.png" hidden>
-        <h2 class="insight-title" id="insight-04-title">UK Employment Rate Hits 75.4% Amid Gig Economy Pension Crisis</h2>
-        <div class="insight-body" id="insight-04-content"><p>As the UK employment rate climbs to an impressive 75.4% for those aged 16 to 64, the statistics paint a picture of a recovering economy. However, this positive development obscures a looming crisis within the gig economy, where a significant portion of workers remain without adequate pension provisions. The surge in employment figures may suggest a robust job market, but it also raises critical questions about the sustainability of workers' financial futures, particularly for those in precarious gig roles that often lack the safety nets of traditional employment.</p><p>Gig economy workers, often celebrated for their flexibility and entrepreneurial spirit, face unique challenges when it comes to retirement savings. Unlike their counterparts in stable, full-time positions, these individuals frequently lack access to employer-sponsored pension schemes. The situation is exacerbated by the nature of gig work itself, which often involves short-term contracts and inconsistent income. According to recent studies, an alarming percentage of gig workers are neglecting to save for retirement, relying instead on the hope that government initiatives will provide adequate support. The reality, however, is that many will find themselves ill-prepared for a financially secure retirement, raising concerns about the long-term implications for both individuals and the state.</p><p>Moreover, this pension gap presents broader societal consequences. As more individuals engage in gig work, the potential burden on the public purse grows, with an increasing number of retirees reliant on state pensions. With the UK government already facing challenges in funding public services, the reliance on state support for an ageing populace could lead to unsustainable fiscal pressures. This scenario necessitates urgent policy interventions to ensure that gig economy workers are not left behind in the race for a secure financial future. Addressing the pension crisis is not merely a matter of individual responsibility; it is a societal obligation that requires a collaborative approach from employers, government, and workers alike.</p><p>The path forward demands innovative solutions that bridge the gap between gig work and retirement security. Policymakers should consider implementing portable pension schemes that allow gig workers to contribute to their pensions regardless of their employment status. Additionally, raising awareness about the importance of saving for retirement among gig workers can empower them to take control of their financial futures. As the employment rate rises and the gig economy continues to expand, ensuring that every worker has access to a reliable pension scheme is crucial for fostering a resilient workforce and a stable economy. The time for action is now; without it, the promise of a thriving employment landscape could quickly turn into a cautionary tale of financial insecurity in later life.</p></div>
-      </article>
-      <article class="insight-source" id="insight-05" data-slug="rural-broadband-last-mile" data-sector="Technology"
-               data-sector-class="technology" data-chart="charts/gdp_growth.png" hidden>
-        <h2 class="insight-title" id="insight-05-title">Rural Broadband Connectivity: A 0.7% Growth in Digital Access Needed</h2>
-        <div class="insight-body" id="insight-05-content"><p>DESCRIPTION: Bridging the rural digital divide could enhance UK's economic growth and social inclusion, as shown by the latest GDP figures.</p><p>ARTICLE: As the UK's economy reflects a modest growth of 0.7% in Q3 2026, the spotlight shifts to the persistent issue of rural broadband connectivity. This figure, while promising for the national GDP, underscores a growing digital divide that threatens to stifle economic development in rural areas. Many communities outside urban centres still struggle with inadequate internet access, limiting their ability to participate in an increasingly digital economy. Access to reliable broadband is not merely a convenience; it is a necessity for education, healthcare, and business growth in the 21st century.</p><p>Presently, approximately 20% of rural households lack access to high-speed internet, compared to less than 1% in urban settings. This stark disparity highlights the urgent need for targeted investments in digital infrastructure. With remote working, online learning, and e-commerce becoming mainstream, the absence of robust broadband connections in rural areas creates a significant barrier to economic participation. The Office for National Statistics has reported that regions with advanced digital connectivity tend to experience higher rates of economic growth, which raises concerns that rural areas risk falling further behind.</p><p>The implications of this digital gap extend beyond mere connectivity. Communities without reliable internet access often face reduced employment opportunities, limited educational resources, and diminished access to essential services like telehealth. The inability to engage in online marketplaces can lead to stagnation in local economies, as small businesses struggle to reach broader customer bases. The 0.7% GDP growth may mask the realities faced by these communities, where lack of digital resources hinders not just individual potential but collective progress.</p><p>Addressing this digital divide requires a concerted effort from both government and private sectors. Initiatives such as the UK Government's Project Gigabit aim to improve broadband access in underserved areas, but these efforts must be accelerated to keep pace with the demands of a digital-first economy. As we look towards the future, investing in rural broadband infrastructure not only promises to enhance connectivity but also serves as a catalyst for sustainable economic growth, empowering communities and bridging the gap that currently exists within the UK's socio-economic landscape.</p></div>
-      </article>
-      <article class="insight-source" id="insight-06" data-slug="digital-only-by-default" data-sector="Technology"
-               data-sector-class="technology" data-chart="charts/economic_inactivity.png" hidden>
-        <h2 class="insight-title" id="insight-06-title">Digital-Only Services Risk Widening Gap for 20.8% of UK Workforce</h2>
-        <div class="insight-body" id="insight-06-content"><p>As the UK government pushes towards a digital-only model for many public services, the implications are stark for the 20.8% of the population aged 16-64 currently classified as economically inactive. This significant statistic, reflecting a growing trend in economic disengagement, raises urgent questions about access and equity in an increasingly digital landscape. For individuals without the skills, technology, or resources to navigate online platforms, essential services become not only difficult to access but potentially unattainable. This shift leaves the most vulnerable members of society at a disadvantage, igniting concerns about social exclusion and inequality.</p><p>The economic inactivity rate encompasses various groups, including the long-term sick, students, and those caring for family members. Many of these individuals already face barriers to entering or re-entering the workforce, and the transition to digital-only services exacerbates these challenges. For instance, older adults may struggle with technology due to a lack of familiarity or confidence, while those with disabilities might encounter additional hurdles related to accessibility. As government services migrate online, the risk is that support systems will fail to accommodate these diverse needs, further entrenching the inequalities that already exist within the workforce.</p><p>Moreover, the move towards a digital-first approach reflects a broader trend towards automation and technological dependence, which can alienate those not fully integrated into the digital economy. This shift is not just about convenience; it fundamentally alters how citizens engage with the state and access crucial support. Individuals who rely on in-person services for assistance, such as job seekers or those needing health care, may find themselves isolated. Furthermore, the economic implications of excluding nearly a quarter of the working-age population from the digital sphere could be profound—if these individuals cannot access the services that help them gain employment, the entire economy suffers from a reduced talent pool and diminished productivity.</p><p>Ultimately, the challenge lies in balancing the efficiency and convenience of digital services with the imperative to ensure inclusivity. Policymakers must recognise that while technology can enhance service delivery, it should not come at the cost of marginalising those who are already vulnerable. A hybrid model that accommodates both digital and traditional service access could provide a viable solution, ensuring that no one is left behind as the UK embraces a digital future. By prioritising accessibility and actively seeking to involve all segments of society in the digital transition, the government can work towards a more equitable economic landscape where everyone has the opportunity to participate fully.</p></div>
-      </article>
-      <article class="insight-source" id="insight-07" data-slug="ai-and-the-entry-level-job" data-sector="Technology"
-               data-sector-class="technology" data-chart="charts/vacancies.png" hidden>
-        <h2 class="insight-title" id="insight-07-title">UK Job Vacancies Plummet to 690, Sparking Concerns Over AI Impact</h2>
-        <div class="insight-body" id="insight-07-content"><p>The recent revelation that total job vacancies in the UK have dropped to 690,000 for September 2026 raises urgent questions about the evolving nature of employment in the technology sector. As artificial intelligence (AI) continues to advance, its role in automating tasks traditionally performed by entry-level workers and graduates is becoming increasingly prominent. This decline in vacancies not only reflects a tightening job market but also signals a fundamental shift in the types of skills employers are seeking, with more emphasis on advanced technical capabilities and less on entry-level roles that have historically served as gateways into various professions.</p><p>The impact of AI on job availability is particularly concerning for young people entering the workforce, as they are often the first to be affected by automation. Traditional entry-level roles such as administrative assistants, data entry clerks, and even customer service representatives are diminishing in number as businesses opt for AI solutions that promise efficiency and cost reduction. The competition for the remaining positions grows ever fiercer, leaving many graduates grappling with the reality of fewer opportunities. This is not merely a temporary blip; it reflects a longer-term trend where the skills mismatch is likely to widen, further alienating new entrants from the job market.</p><p>Employers are now prioritising candidates who possess a blend of technical expertise and critical thinking skills, which many graduates may struggle to acquire during their studies. With university curricula often lagging behind technological advancements, there is a pressing need for educational institutions to realign their programmes to better equip students with the digital competencies required in a rapidly evolving job market. Moreover, the focus on AI and automation raises ethical considerations regarding the future of work. Policymakers and educators must collaborate to ensure that the workforce can transition smoothly into this new landscape, with particular attention paid to reskilling and upskilling initiatives.</p><p>As we navigate this evolving employment terrain, the implications of the 690,000 job vacancies cannot be overstated. The shift towards a more automated workforce necessitates a concerted effort from all stakeholders involved. Businesses must balance the allure of AI with the importance of human input, while educational institutions must prepare students for a reality where adaptability and lifelong learning become paramount. If these challenges are not addressed, the risk of exacerbating socio-economic divides will only grow, potentially leading to increased youth unemployment and disillusionment with the job market. The time to act is now, as the future of work unfolds at an unprecedented pace.</p></div>
-      </article>
-      <article class="insight-source" id="insight-08" data-slug="britains-data-centre-boom" data-sector="Technology"
-               data-sector-class="technology" data-chart="charts/gdp_growth.png" hidden>
-        <h2 class="insight-title" id="insight-08-title">UK GDP Growth Hits 0.7% Amidst Data Centre Expansion Surge</h2>
-        <div class="insight-body" id="insight-08-content"><p>The UK economy has shown resilience with a quarter-on-quarter GDP growth of 0.7% in Q3 2026, a figure that emerges amidst a rapidly evolving digital landscape marked by substantial investments in data centres. This growth is not merely a reflection of overall economic stability but highlights a pivotal shift towards an increasingly digital economy, where data centres play a crucial role. As businesses and consumers alike continue to demand high-speed connectivity and robust digital services, the expansion of data centres becomes essential in meeting these needs, thereby driving economic growth.</p><p>The surge in data centre development correlates strongly with rising trends in cloud computing, e-commerce, and digital services, which have been amplified by the pandemic's acceleration of remote work and online interactions. This transformation is not just limited to major urban centres; it is spreading across the UK, with regional investments in digital infrastructure helping to bridge the digital divide. Areas previously overlooked are now becoming hotspots for tech investment, creating local jobs and fostering innovation. The 0.7% growth can thus be seen as a direct outcome of these developments, indicating a shift in economic drivers towards technology and digital services.</p><p>However, the implications of this growth extend beyond mere numbers. The expansion of data centres raises critical questions about sustainability, energy consumption, and infrastructure resilience. As the demand for data storage and processing capabilities grows, so does the need for sustainable practices to mitigate environmental impacts. The government and private sectors face the challenge of balancing rapid technological advancement with responsible environmental stewardship. This trend towards greener technology solutions is not just a regulatory requirement but a growing expectation from consumers and businesses alike, which could shape the future landscape of the UK's digital economy.</p><p>As we look ahead, the ongoing investment in data centre infrastructure will likely continue to influence the UK’s economic trajectory. The 0.7% growth offers a glimpse of a promising future, but it also signals the necessity for strategic planning in areas such as energy, urban development, and workforce training. The integration of advanced technologies like artificial intelligence and machine learning into these facilities could further enhance productivity and efficiency, positioning the UK as a leader in the global digital economy. Ultimately, the interplay between data centres and economic growth reveals a complex relationship that will define the UK's technological and economic landscape for years to come.</p></div>
-      </article>
-      <article class="insight-source" id="insight-09" data-slug="nhs-dentistry-deserts" data-sector="Healthcare"
-               data-sector-class="healthcare" data-chart="charts/cpih_inflation.png" hidden>
-        <h2 class="insight-title" id="insight-09-title">Dental Care Crisis Deepens as Inflation Hits 3.7% in October</h2>
-        <div class="insight-body" id="insight-09-content"><p>DESCRIPTION: Discover how a 3.7% inflation rate exacerbates NHS dental deserts and access to care across the UK.</p><p>ARTICLE: The latest data revealing a 3.7% annual inflation rate for October 2026 casts a long shadow over the already precarious state of NHS dental care in the UK. As the cost of living continues to rise, many communities, particularly those in rural and economically disadvantaged areas, face an acute shortage of dental services, often referred to as 'dental deserts.' This crisis is not merely an abstract statistic; it translates into real-life consequences for millions who struggle to find affordable care, thus exacerbating health inequalities across the nation.</p><p>Rising inflation impacts both patients and practitioners, with dental practices grappling with increased costs for materials, equipment, and staff wages. Many dentists have reported that they are unable to absorb these rising expenses, leading to higher fees for private treatments and a reluctance to accept NHS contracts that offer inadequate funding. The result is a domino effect where patients are pushed towards private care, which is often prohibitively expensive, or they are left without access to necessary dental services altogether. The disparity in dental care access is stark, with urban areas witnessing a relatively better provision compared to rural locales, where patients may need to travel long distances for basic treatments.</p><p>The implications of these dental deserts extend beyond individual health. Poor oral health is linked to a variety of systemic conditions, including cardiovascular disease and diabetes, ultimately straining the already burdened NHS. Furthermore, the lack of preventive dental care results in an increase in emergency treatments, which are significantly more costly and resource-intensive. This cyclical nature of poor access leading to poorer health outcomes highlights a critical gap in public health policy that requires urgent attention. As inflation continues to eat away at disposable incomes, the risk of neglecting dental health becomes ever more pronounced, leading to a public health crisis that could have been mitigated.</p><p>Addressing the challenges posed by rising inflation and the consequent lack of access to dental care calls for immediate, innovative solutions. These may include increased funding for NHS dental services, incentivising dental professionals to work in underserved areas, and exploring alternative care models that utilise technology to reach patients more effectively. As the UK navigates the complexities of a changing economic landscape, it is imperative that policymakers prioritise equitable access to dental care, ensuring that no community is left behind. The intersection of economic factors and healthcare must be examined holistically to foster a healthier population, where dental health is seen as an integral part of overall well-being.</p></div>
-      </article>
-      <article class="insight-source" id="insight-10" data-slug="the-eight-am-gp-scramble" data-sector="Healthcare"
-               data-sector-class="healthcare" data-chart="charts/economic_inactivity.png" hidden>
-        <h2 class="insight-title" id="insight-10-title">20.8% Economic Inactivity Sparks 8am GP Appointment Crisis</h2>
-        <div class="insight-body" id="insight-10-content"><p>The recent statistic revealing a 20.8% economic inactivity rate among those aged 16-64 is a stark reminder of the challenges facing modern Britain. This figure, released by the Office for National Statistics, underscores not only the struggles individuals face in securing stable employment but also the broader ramifications for public services, particularly healthcare. One of the most pressing consequences is the increasing difficulty in accessing timely GP appointments, especially during the notorious 8am scramble when many patients desperately seek medical attention before heading to work or starting their day.</p><p>As economic inactivity rises, the demand for accessible healthcare intensifies. The early morning rush for GP appointments has become a familiar scene, with patients vying for limited slots. This phenomenon is particularly acute in areas with a high level of economic inactivity, where individuals may be more reliant on public health services due to lack of financial resources or job-related benefits. The resultant pressure on primary care not only strains the system but also leads to longer waiting times, limited appointment availability, and increased frustration among patients who often feel their health concerns are sidelined by systemic inefficiencies.</p><p>Moreover, the consequences of this scramble extend beyond individual health outcomes. The inability to secure timely GP appointments can lead to worsened health conditions, increased emergency room visits, and ultimately, a greater financial burden on the National Health Service (NHS). As patients are forced to wait longer for care, chronic conditions may escalate, leading to more complex and costly treatments. This creates a vicious cycle where the healthcare system becomes overwhelmed, further exacerbating the challenges faced by those who are economically inactive. The need for immediate and effective healthcare solutions has never been more pressing, highlighting the intersection between economic stability and health accessibility.</p><p>Addressing these challenges requires a multifaceted approach, with policymakers recognising the vital links between economic inactivity and healthcare access. Initiatives aimed at promoting employment opportunities, alongside reforms to streamline access to GP services, may alleviate some of the pressure felt by both patients and healthcare providers. Furthermore, increasing the availability of alternative healthcare options, such as telemedicine and walk-in clinics, could offer immediate relief for those unable to secure traditional appointments. As the UK grapples with these interconnected issues, it is crucial that healthcare access remains a priority, ensuring that all individuals, regardless of their economic situation, can obtain the care they need without unnecessary barriers.</p></div>
-      </article>
-      <article class="insight-source" id="insight-11" data-slug="social-care-workforce-gap" data-sector="Healthcare"
-               data-sector-class="healthcare" data-chart="charts/vacancies.png" hidden>
-        <h2 class="insight-title" id="insight-11-title">UK Faces Record 690,000 Job Vacancies Amid Social Care Crisis</h2>
-        <div class="insight-body" id="insight-11-content"><p>As the UK grapples with a staggering 690,000 job vacancies, the social care sector stands on the brink of collapse, with profound implications for both the workforce and the individuals relying on these essential services. This statistic, released by the Office for National Statistics, signals not just a recruitment crisis, but a fundamental challenge to the delivery of care in a system already under tremendous strain. In a landscape where the demand for care services continues to rise due to an ageing population, the inability to fill these roles raises urgent questions about the sustainability of social care in Britain.</p><p>The recruitment difficulties are multifaceted, stemming from low wages, challenging working conditions, and a lack of recognition within the broader healthcare ecosystem. Many potential candidates are deterred by the perception of social care as a less prestigious career path compared to other sectors within healthcare. The ongoing impact of the COVID-19 pandemic has only exacerbated these issues; many workers have left the sector, citing burnout and inadequate support as key factors in their decision to seek employment elsewhere. This situation illustrates a deep-rooted issue: the undervaluation of the care workforce, which is pivotal in supporting the country’s most vulnerable citizens.</p><p>Furthermore, the chasm between the number of available positions and the workforce willing to fill them is likely to have dire consequences for service quality. With fewer staff members to attend to growing caseloads, existing workers face increased pressure, potentially compromising the standard of care provided. This not only risks the health and well-being of those in need but also contributes to higher levels of stress and job dissatisfaction among care workers. As the sector struggles to maintain its current workforce, the risk of a vicious cycle emerges, wherein poor working conditions lead to high turnover rates, which in turn makes the sector even less attractive to prospective employees.</p><p>Looking to the future, addressing these vacancies will require a comprehensive strategy that encompasses improved pay, enhanced training opportunities, and a concerted effort to elevate the status of social care work. Policymakers must acknowledge the essential role that social care plays in the fabric of society, investing not only in recruitment campaigns but also in creating a supportive environment that values the contributions of care workers. As the UK stands at this critical juncture, the choices made now will determine whether the social care sector can rebound from its current crisis or whether it will continue to falter, leaving millions without the support they need.</p></div>
-      </article>
-      <article class="insight-source" id="insight-12" data-slug="too-ill-to-work" data-sector="Healthcare"
-               data-sector-class="healthcare" data-chart="charts/economic_inactivity.png" hidden>
-        <h2 class="insight-title" id="insight-12-title">Economic Inactivity Hits 20.8% Amid Rising Long-term Sickness</h2>
-        <div class="insight-body" id="insight-12-content"><p>The latest figures revealing an economic inactivity rate of 20.8% among 16 to 64-year-olds serve as a stark reminder of the ongoing struggle within the UK's workforce. This statistic, released by the Office for National Statistics, reflects not just a number, but a growing crisis rooted in long-term sickness that is keeping individuals sidelined. With many unable to participate in the labour market due to chronic health issues, the implications stretch beyond personal hardship, affecting the economy's overall productivity and sustainability.</p><p>Long-term sickness has become a significant barrier for a considerable segment of the population, with conditions ranging from mental health disorders to chronic physical ailments. As the healthcare landscape continues to evolve, the failure to address these longstanding issues contributes to a stagnation in economic growth. The rise in economic inactivity can be partly attributed to the pandemic’s lingering effects, which have exacerbated existing health problems and created new ones. Individuals who might once have been active contributors to the economy find themselves grappling with debilitating conditions that hinder their ability to work, thus perpetuating a cycle of inactivity and dependency.</p><p>This reality raises critical questions about the support systems in place for those suffering from long-term health issues. The need for comprehensive healthcare services and workplace accommodations is more pressing than ever. While initiatives like the Health and Work Programme are designed to assist individuals in overcoming these barriers, the effectiveness of such measures often falls short. Many individuals face difficulties accessing adequate healthcare, and without the necessary support, their conditions can worsen, leading to extended periods of inactivity. The disconnect between health services and employment support needs urgent attention to ensure that those affected can return to work and contribute productively to society.</p><p>Looking ahead, the implications of this high economic inactivity rate could reshape the UK’s workforce landscape. If left unaddressed, the trend risks creating a larger divide between those who can work and those who cannot, potentially leading to increased reliance on social welfare systems and a shrinking tax base. A proactive approach, integrating health and employment strategies, is essential to address the root causes of long-term sickness and to reintegrate individuals into the workforce. As the nation grapples with an ageing population and rising health issues, the time for collective action is now, ensuring that every individual has the opportunity to participate fully in society and the economy.</p></div>
-      </article>
-      <article class="insight-source" id="insight-13" data-slug="ai-state-school-divide" data-sector="Education"
-               data-sector-class="education" data-chart="charts/unemployment.png" hidden>
-        <h2 class="insight-title" id="insight-13-title">Rising 4.6% Unemployment Rate Raises Questions on AI and Education Divide</h2>
-        <div class="insight-body" id="insight-13-content"><p>The recent announcement of a 4.6% unemployment rate among those aged 16 and over in the UK has sparked renewed discussions about the role of education in shaping employability. As our job market increasingly demands adaptable skills, the impact of artificial intelligence in educational settings has become a focal point. The divide between state and private schools is especially pronounced in this context, as resources and access to cutting-edge technology can significantly influence student outcomes. How schools integrate AI into their curricula could determine not just academic success, but also future employment opportunities for students.</p><p>In the private school sector, where funding often allows for advanced technology integration and specialised training for educators, students are more likely to benefit from tailored AI-driven learning experiences. These schools can afford the latest AI tools that enhance personalised learning, automate administrative tasks, and provide real-time feedback to students and teachers. In contrast, state schools often struggle with underfunding and resource allocation, leaving many students at a disadvantage. This disparity raises critical questions about equity in education, particularly as the job market adapts to new technological demands.</p><p>Moreover, the current unemployment rate underscores the urgency for educational institutions to prepare students for an evolving workforce. With AI projected to transform various industries, students must develop not only technical skills but also critical thinking and adaptability. The challenge for state schools is to bridge the gap in resources and training to ensure that all students, regardless of their background, can thrive in an AI-driven economy. The potential of AI in education can only be fully realised if it is made accessible to every learner.</p><p>As we consider the future, the interplay between AI, education, and the state-private school divide will remain a pressing issue. Policymakers and educators must collaborate to create equitable solutions that foster innovation while addressing the needs of all students. By prioritising inclusivity in educational technology, we can work towards a system where every young person, regardless of their economic background, is equipped to navigate the complexities of the modern job market and contribute to a thriving economy.</p></div>
-      </article>
-      <article class="insight-source" id="insight-14" data-slug="persistent-absence-generation" data-sector="Education"
-               data-sector-class="education" data-chart="charts/economic_inactivity.png" hidden>
-        <h2 class="insight-title" id="insight-14-title">Persistent School Absences Drive UK Economic Inactivity to 20.8%</h2>
-        <div class="insight-body" id="insight-14-content"><p>The recent statistic revealing a 20.8% economic inactivity rate among 16 to 64-year-olds in the UK highlights an alarming trend that correlates closely with persistent school absence. As educational success increasingly dictates economic opportunities, the implications of students missing school reach far beyond the classroom. This figure underscores the urgent need to address the systemic issues leading to truancy, as those who miss school frequently find themselves ill-equipped to navigate the job market later in life.</p><p>A deeper examination reveals that the roots of this issue are complex and multifaceted. Factors such as mental health challenges, family instability, and socio-economic disadvantages contribute to a culture of absenteeism that disproportionately affects certain demographics. Students who regularly miss school often fall behind academically, leading to lower qualifications and reduced employability. Consequently, the cycle of economic inactivity becomes self-perpetuating, as those who are disengaged from education are more likely to become disengaged from employment, further entrenching their socio-economic disadvantage.</p><p>Education professionals and policymakers are increasingly recognising the long-term costs associated with neglecting school absence. Without intervention, the economic implications extend beyond individual lives to affect communities and the national economy. As businesses struggle to find skilled workers, the gap left by those unable to participate in the workforce grows wider, threatening the UK’s overall productivity. Investing in initiatives that promote school attendance—such as mentorship programs, mental health support, and family engagement—could yield significant dividends, not only for the individuals involved but for society as a whole.</p><p>Looking to the future, the challenge remains to break this cycle of absenteeism and inactivity. Innovative approaches are essential; educators must collaborate with health services and social agencies to create a comprehensive support network for at-risk students. Furthermore, fostering a culture that values education as a pathway to economic participation can help reshape perceptions and priorities. If the UK is to reduce its economic inactivity rate and cultivate a more engaged workforce, addressing the issue of school absence must remain at the forefront of educational and economic policy discussions.</p></div>
-      </article>
-      <article class="insight-source" id="insight-15" data-slug="teacher-retention-cliff" data-sector="Education"
-               data-sector-class="education" data-chart="charts/vacancies.png" hidden>
-        <h2 class="insight-title" id="insight-15-title">Nearly 700,000 Job Vacancies Signal Education Sector's Teacher Exodus</h2>
-        <div class="insight-body" id="insight-15-content"><p>The UK education sector is facing a critical juncture, as the recent statistic of 690,000 job vacancies underscores a troubling trend in teacher retention. This figure, released by the Office for National Statistics, highlights not only the sheer scale of unfilled positions but also the deepening crisis in which experienced educators are leaving the profession. The ramifications of this exodus extend beyond staffing shortages; they threaten the quality of education that future generations will receive, creating a ripple effect that could undermine the foundations of the UK’s educational system.</p><p>The reasons behind this alarming statistic are multifaceted. Teachers cite an overwhelming workload, insufficient pay, and a lack of support as primary factors driving their departure. The profession, which once attracted passionate individuals eager to inspire the next generation, now contends with a perception of being undervalued and overburdened. Historical comparisons reveal that the current situation is unprecedented; prior decades saw a more stable workforce, but recent years have seen an alarming rise in teacher burnout and job dissatisfaction. The absence of experienced teachers from classrooms not only affects student outcomes but also places additional stress on remaining staff, further exacerbating the cycle of attrition.</p><p>As schools struggle to fill vacancies, the impact on student learning is becoming increasingly evident. Class sizes are swelling, and the diversity of teaching methods is diminishing due to a lack of experienced educators mentoring newer staff. This imbalance can lead to a decline in educational standards, as students may not receive the personalised attention or varied instructional strategies necessary for optimal learning. Furthermore, with fewer seasoned teachers, schools may find it challenging to implement innovative curricula or adapt to changing educational needs, limiting the ability to prepare students for a rapidly evolving world.</p><p>The outlook for the UK’s education sector hinges on how effectively stakeholders respond to this crisis. While initiatives to improve teacher recruitment and retention are being discussed, tangible solutions remain elusive. Policymakers must prioritise addressing the root causes of teacher dissatisfaction, including better support mechanisms, competitive compensation, and manageable workloads. Only by investing in the future of educators can the UK hope to fill these vacancies and restore the stability and quality of its education system. As the country grapples with this unprecedented number of job vacancies, it must recognise that the future of its children depends on the retention and support of skilled teachers.</p></div>
-      </article>
-      <article class="insight-source" id="insight-16" data-slug="send-funding-squeeze" data-sector="Education"
-               data-sector-class="education" data-chart="charts/cpih_inflation.png" hidden>
-        <h2 class="insight-title" id="insight-16-title">SEND Funding Crisis Deepens Amid 3.7% Inflation Pressure</h2>
-        <div class="insight-body" id="insight-16-content"><p>The recent announcement of a 3.7% annual inflation rate for October 2026 has sent ripples through various sectors, but none are feeling the strain quite like special educational needs and disabilities (SEND) services. With local authorities already grappling with budget constraints and rising costs, this inflation figure underscores the urgent need for a reassessment of SEND funding. The interplay between inflation and essential services reveals a troubling reality where vulnerable children may bear the brunt of economic pressures, ultimately impacting their educational outcomes and well-being.</p><p>Local authorities have reported a persistent shortfall in SEND funding, with many stating that their budgets are inadequate to meet the growing demands of an increasingly diverse student population. As costs rise due to inflation, the financial strain on these councils has intensified. For instance, transport costs for SEND students, often needing specialised services, have surged, while the funding to support these essential expenditures remains stagnant. Consequently, local authorities are forced to make difficult decisions, prioritising funding for more immediate concerns and leaving SEND provisions to suffer. This situation not only jeopardises the educational experiences of these students but also places an additional burden on families who already face challenges in navigating the system.</p><p>Moreover, the SEND funding crisis creates a wider societal issue. Education is a cornerstone of social mobility, and when SEND services are underfunded, it perpetuates cycles of disadvantage. Children with special educational needs are at risk of falling behind their peers, exacerbating inequalities that exist within the educational landscape. The lack of adequate support not only restricts their academic potential but can also have lasting effects on mental health and future employment opportunities. As inflation continues to rise, the urgency for a comprehensive review and increase in SEND funding becomes ever more pressing, as the stakes are not just numbers on a balance sheet but the futures of countless children.</p><p>As we look to the future, the ramifications of the current SEND funding crisis amidst rising inflation cannot be overlooked. There is a growing call for policymakers to address these funding gaps, with many advocating for a more equitable distribution of resources that takes into account the unique challenges faced by local authorities. Without immediate intervention, the gap between those who have access to quality education and those who do not will only widen, with the most vulnerable children experiencing the harshest realities. The time for action is now, as the intersection of economic pressures and educational needs requires urgent attention to ensure that every child, regardless of their circumstances, has the opportunity to thrive.</p></div>
-      </article>
-      <article class="insight-source" id="insight-17" data-slug="generation-rent-at-fifty" data-sector="Housing"
-               data-sector-class="housing" data-chart="charts/cpih_inflation.png" hidden>
-        <h2 class="insight-title" id="insight-17-title">Over 50s Face 3.7% Inflation While Stuck in Rental Crisis</h2>
-        <div class="insight-body" id="insight-17-content"><p>The latest inflation figure of 3.7% as reported by the Office for National Statistics paints a stark picture for older private renters in the UK, particularly those over the age of 50. This demographic has increasingly found itself trapped in a cycle of renting, with sky-high rental prices exacerbated by rising living costs. As inflation eats into disposable incomes, many older renters are experiencing a double blow: escalating rent and diminished financial flexibility. The implications of this trend are far-reaching, affecting not only individual households but also broader societal structures such as community cohesion and economic stability.</p><p>Historically, home ownership has been viewed as a cornerstone of financial security in the UK. Yet, for many individuals now in their fifties and sixties, this pathway has become increasingly elusive. Rising property prices, coupled with stagnant wage growth, have left a significant portion of this generation unable to afford a home. As they remain ensconced in the private rental market, the pressures of inflation compound their difficulties; landlords are not immune to rising costs and often pass these increases directly onto tenants. Consequently, the burden of inflation is disproportionately felt by older renters who are less likely to have the flexibility to relocate or negotiate rent reductions.</p><p>The societal implications of this trend are profound. An entire generation is finding itself in a precarious position, which can lead to increased mental health issues and financial stress. The pressure to make ends meet, especially as retirement approaches, can create a sense of instability that permeates everyday life. Many older renters report feelings of anxiety regarding their housing situation and future financial security, leading to a reduction in overall quality of life. Furthermore, the reliance on the private rental market can hinder community ties, as individuals frequently move due to affordability issues, resulting in transient living situations that disrupt social networks.</p><p>Looking ahead, the current economic climate suggests that the struggles of older renters will not dissipate without significant policy intervention. Solutions may include targeted support for older renters, such as rent controls or increased access to affordable housing options specifically designed for this demographic. As the government grapples with the challenges of an ageing population, addressing the housing needs of older individuals must become a priority. The intersection of housing, economic policy, and social welfare will be crucial in shaping a more stable future for those navigating the complexities of life past 50 in a rental economy. Ultimately, the ability of this generation to find secure and affordable housing will significantly influence their quality of life and the social fabric of the UK as a whole.</p></div>
-      </article>
-      <article class="insight-source" id="insight-18" data-slug="trust-in-westminster" data-sector="Politics"
-               data-sector-class="politics" data-chart="charts/cpih_inflation.png" hidden>
-        <h2 class="insight-title" id="insight-18-title">Public Trust in Westminster Plummets Amid 3.7% Inflation Rate</h2>
-        <div class="insight-body" id="insight-18-content"><p>The recent announcement of a 3.7% inflation rate for October 2026 casts a long shadow over public trust in Westminster and Parliament. As the cost of living continues to rise, many citizens are finding it increasingly difficult to make ends meet, leading to heightened scrutiny of government actions and policies. The inflation figure is not merely a statistic; it encapsulates a growing frustration among the populace towards perceived inaction and inefficacy within the political sphere. This erosion of trust is particularly concerning at a time when cohesive governance is critical for addressing pressing issues such as healthcare, housing, and economic stability.</p><p>Historically, inflation has served as a barometer for public sentiment towards political institutions. When inflation rises, so too does public dissatisfaction with government accountability. In the past, spikes in inflation have often coincided with significant political upheaval, as citizens demand more from their leaders in response to economic hardship. The current situation is no exception; as families struggle with the soaring costs of essentials, they are increasingly questioning whether their elected officials are in touch with the realities of everyday life. This disconnect not only fuels disillusionment but also breeds an environment where populist sentiments can flourish.</p><p>Moreover, the implications of this loss of trust extend beyond the immediate economic concerns. Political parties may find it increasingly difficult to rally support for their initiatives, as constituents become sceptical of promises made in the face of rising living costs. The challenge lies not only in addressing the inflation itself but also in restoring faith in the democratic process. A populace that feels ignored or misrepresented is less likely to engage in civic duties such as voting or community involvement, leading to a vicious cycle of disengagement and further decline in public trust.</p><p>As political leaders grapple with these challenges, the path to rebuilding trust will require transparency and a genuine commitment to addressing the issues that matter most to the electorate. Engaging with constituents directly, understanding their concerns, and demonstrating tangible results will be crucial in reversing the current trend. The 3.7% inflation rate serves as a stark reminder that governing is not merely about policy-making but also about fostering a relationship built on trust and accountability. The future of Westminster and its relationship with the public hinges on its ability to respond effectively to this pressing economic reality.</p></div>
-      </article>
-      <article class="insight-source" id="insight-19" data-slug="childhoods-in-temporary-accommodation" data-sector="Housing"
-               data-sector-class="housing" data-chart="charts/unemployment.png" hidden>
-        <h2 class="insight-title" id="insight-19-title">Rising Unemployment Fuels Surge in Children in Temporary Accommodation</h2>
-        <div class="insight-body" id="insight-19-content"><p>The latest data revealing a 4.6% unemployment rate in the UK, particularly among those aged 16 and above, has profound implications for the most vulnerable in our society—namely, children living in temporary accommodation. As job security wanes, families find themselves in precarious situations, with many forced to seek temporary housing solutions. This statistic is not merely a number; it represents the stark reality for countless children who are now facing instability at a crucial point in their development. The ripple effects of unemployment extend beyond the individual, impacting the next generation and perpetuating cycles of poverty.</p><p>The rise in temporary accommodation usage has been significant, driven largely by economic factors such as rising rents and stagnant wages. Families struggling to make ends meet often find themselves trapped in a cycle where the lack of stable employment leads to housing insecurity. Official figures indicate that over 130,000 children currently live in temporary accommodation in the UK, a staggering increase in recent years. This precarious living situation can have dire consequences on children's education, mental health, and overall well-being, creating a perfect storm of disadvantage that can span generations if not addressed.</p><p>Moreover, the consequences of living in temporary accommodation extend beyond mere instability. Children in these situations often experience frequent school changes, which disrupt their education and social development. The impact on their mental health can be severe, with studies indicating higher rates of anxiety and depression among children experiencing housing instability. As the unemployment rate hovers at 4.6%, families may find themselves unable to provide the emotional and financial support their children need. This can lead to a sense of hopelessness, further entrenching these children in a cycle of disadvantage that is hard to escape.</p><p>Addressing the challenges posed by rising unemployment and housing insecurity requires a multifaceted approach. Policymakers must consider not only immediate support for families but also long-term strategies that include job creation, improved access to affordable housing, and comprehensive support services for children and families in crisis. As we examine the implications of the current unemployment figure, it becomes clear that a concerted effort is essential to break the cycle of poverty and housing insecurity, ensuring that all children have the opportunity to thrive in stable environments. The future of our society rests on the resilience of its youngest members, and it is our collective responsibility to safeguard their prospects.</p></div>
-      </article>
-      <article class="insight-source" id="insight-20" data-slug="empty-homes-paradox" data-sector="Housing"
-               data-sector-class="housing" data-chart="charts/gdp_growth.png" hidden>
-        <h2 class="insight-title" id="insight-20-title">Empty Homes Persist as UK GDP Grows by 0.7% in Q3 2026</h2>
-        <div class="insight-body" id="insight-20-content"><p>The recent statistic revealing a quarter-on-quarter growth of 0.7% in the UK GDP for Q3 2026 juxtaposes starkly with the troubling reality of an increasing number of empty homes across the nation. While economic growth typically signals a robust housing market, the persistence of vacant properties suggests deeper systemic issues at play. As housing demand continues to rise, the existence of these empty homes raises questions about the accessibility and availability of adequate housing for the population.</p><p>Despite a growing economy, the housing crisis has become more pronounced, with an alarming number of properties lying unoccupied. Recent figures indicate that there are over 600,000 empty homes in England alone, a number that has remained stubbornly high. This situation is exacerbated in urban areas, where the demand for housing outstrips supply, leading to increased competition and inflated prices for those seeking accommodation. The disconnect between economic growth and housing availability indicates that the benefits of a growing GDP are not reaching all segments of society, particularly those in need of affordable housing.</p><p>The implications of this disparity are significant. The ongoing presence of empty homes can contribute to localised decline, reducing community cohesion and creating environments that are less desirable for potential residents. Additionally, the reality of vacant properties often reflects broader socio-economic issues, such as speculative investment, where properties are purchased not for habitation but as assets to appreciate in value. This practice can stifle genuine development, as homes are left to deteriorate while people struggle to find suitable living arrangements.</p><p>Addressing the empty homes crisis requires a multi-faceted approach that considers both economic growth and social responsibility. Policymakers must prioritise strategies that incentivise the reclamation and revitalisation of these properties, perhaps through tax reforms or grants aimed at encouraging occupancy. Furthermore, collaboration with local councils and community organisations can help identify barriers to housing accessibility and implement solutions that ensure sustainable development. As the UK continues to grow economically, it is imperative that this growth translates into meaningful improvements in housing availability for all citizens, transforming the current crisis into an opportunity for inclusive progress.</p></div>
-      </article>
-    </div>
+    <section aria-labelledby="topics-h">
+      <h2 class="section-label section" id="topics-h" style="padding-bottom:1rem">What we track</h2>
+      <div class="dashboard"><a class="card" data-sector="technology" href="/insights/ai-and-the-entry-level-job.html"><div class="card-stripe"></div><div class="card-inner"><div class="card-sector">Technology</div><h3 class="card-title">AI and the entry-level job</h3><div class="card-figure">14.9%</div><div class="card-measure">Youth unemployment rate (ages 16 to 24) · July to September 2026</div><div class="card-change">▼ 1.5 pts on April to June 2026</div><span class="card-cta">See the data and analysis &rarr;</span></div></a><a class="card" data-sector="technology" href="/insights/tech-job-vacancies.html"><div class="card-stripe"></div><div class="card-inner"><div class="card-sector">Technology</div><h3 class="card-title">Tech hiring</h3><div class="card-figure">38,000</div><div class="card-measure">Job vacancies in information and communication · August to October 2026</div><div class="card-change">▲ 2,000 on May to July 2026</div><span class="card-cta">See the data and analysis &rarr;</span></div></a><a class="card" data-sector="jobs" href="/insights/uk-unemployment-rate.html"><div class="card-stripe"></div><div class="card-inner"><div class="card-sector">Jobs</div><h3 class="card-title">Unemployment</h3><div class="card-figure">4.7%</div><div class="card-measure">Unemployment rate (ages 16 and over) · July to September 2026</div><div class="card-change">▼ 0.2 pts on April to June 2026</div><span class="card-cta">See the data and analysis &rarr;</span></div></a><a class="card" data-sector="jobs" href="/insights/uk-job-vacancies.html"><div class="card-stripe"></div><div class="card-inner"><div class="card-sector">Jobs</div><h3 class="card-title">Job vacancies</h3><div class="card-figure">704,000</div><div class="card-measure">Total UK job vacancies · August to October 2026</div><div class="card-change">▼ 3,000 on May to July 2026</div><span class="card-cta">See the data and analysis &rarr;</span></div></a><a class="card" data-sector="jobs" href="/insights/uk-redundancies.html"><div class="card-stripe"></div><div class="card-inner"><div class="card-sector">Jobs</div><h3 class="card-title">Redundancies</h3><div class="card-figure">4.1</div><div class="card-measure">Redundancy rate (per 1,000 employees) · July to September 2026</div><div class="card-change">▲ 0.2 on April to June 2026</div><span class="card-cta">See the data and analysis &rarr;</span></div></a><a class="card" data-sector="economy" href="/insights/uk-wage-growth.html"><div class="card-stripe"></div><div class="card-inner"><div class="card-sector">Economy</div><h3 class="card-title">Pay growth</h3><div class="card-figure">3.3%</div><div class="card-measure">Annual growth in average total pay · August to October 2026</div><div class="card-change">▼ 0.6 pts on May to July 2026</div><span class="card-cta">See the data and analysis &rarr;</span></div></a><a class="card" data-sector="economy" href="/insights/uk-inflation-rate.html"><div class="card-stripe"></div><div class="card-inner"><div class="card-sector">Economy</div><h3 class="card-title">Inflation</h3><div class="card-figure">3.6%</div><div class="card-measure">CPI annual inflation rate · November 2026</div><div class="card-change">No change on October 2026</div><span class="card-cta">See the data and analysis &rarr;</span></div></a><a class="card" data-sector="economy" href="/insights/uk-gdp-monthly.html"><div class="card-stripe"></div><div class="card-inner"><div class="card-sector">Economy</div><h3 class="card-title">The economy</h3><div class="card-figure">0.0%</div><div class="card-measure">Monthly GDP growth (month on month) · October 2026</div><div class="card-change">Previous month: 0.2%</div><span class="card-cta">See the data and analysis &rarr;</span></div></a><a class="card" data-sector="healthcare" href="/insights/too-ill-to-work.html"><div class="card-stripe"></div><div class="card-inner"><div class="card-sector">Healthcare</div><h3 class="card-title">Too ill to work</h3><div class="card-figure">2,697,000</div><div class="card-measure">People aged 16 to 64 inactive because of long-term sickness · July to September 2026</div><div class="card-change">▼ 83,000 on April to June 2026</div><span class="card-cta">See the data and analysis &rarr;</span></div></a><a class="card" data-sector="healthcare" href="/insights/social-care-workforce-gap.html"><div class="card-stripe"></div><div class="card-inner"><div class="card-sector">Healthcare</div><h3 class="card-title">Health and care staffing</h3><div class="card-figure">124,000</div><div class="card-measure">Job vacancies in human health and social work · August to October 2026</div><div class="card-change">No change on May to July 2026</div><span class="card-cta">See the data and analysis &rarr;</span></div></a><a class="card" data-sector="housing" href="/insights/uk-rent-inflation.html"><div class="card-stripe"></div><div class="card-inner"><div class="card-sector">Housing</div><h3 class="card-title">Rents</h3><div class="card-figure">4.1%</div><div class="card-measure">Annual change in rents (CPIH actual rents for housing) · November 2026</div><div class="card-change">▼ 0.2 pts on October 2026</div><span class="card-cta">See the data and analysis &rarr;</span></div></a></div>
+    </section>
   </main>
-  <div class="modal" id="insight-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-    <div class="modal-page">
-      <div class="modal-header">
-        <div class="modal-header-stripe" id="modal-stripe"></div>
-        <button class="modal-close" id="modal-close" aria-label="Close article">&times;</button>
-        <div class="modal-eyebrow" id="modal-eyebrow">Sector</div>
-        <h2 id="modal-title">Article title</h2>
-      </div>
-      <div class="modal-chart" id="modal-chart-wrap">
-        <img id="modal-chart-img" src="" alt="Trend chart" onerror="this.parentElement.style.display='none'">
-      </div>
-      <div class="modal-body">
-        <div id="modal-body"><p>Article body.</p></div>
-      </div>
-      <div class="modal-full-link"><a id="modal-page-link" href="#">Read the full standalone article &rarr;</a></div>
-      <div class="modal-source">i20 &middot; Analysis generated weekly from open UK government statistics via the Office for National Statistics.</div>
-    </div>
-  </div>
   <section class="about-section" id="about">
     <div class="about-inner">
       <h2 class="about-heading">About i20</h2>
-      <p class="about-text">i20 is a fully automated weekly publication that distils official UK government statistics into twenty concise, data-driven briefings. Every Monday, our pipeline pulls the latest figures from the Office for National Statistics, generates analysis across six sectors — Economy, Technology, Healthcare, Education, Housing and Politics — and publishes them here. No editors, no spin, just the data speaking for itself.</p>
+      <p class="about-text">i20 turns official statistics from the Office for National Statistics into plain-English analysis. We track 11 measures of how the UK is doing, from youth unemployment and tech hiring to pay, prices, rents and health.</p>
+      <p class="about-text">When ONS publishes a new figure, i20 publishes a new article the same morning, with the numbers, a five-year chart and what they mean. Articles are drafted with AI from the official figures, and every number quoted is checked automatically against the ONS data before anything is published.</p>
     </div>
   </section>
   <footer class="site-footer">
     <div class="footer-inner">
-      <div class="footer-col">
-        <h3 class="footer-label">i20</h3>
-        <p class="footer-text">Twenty weekly data-driven briefings reshaping the modern UK. Published every Monday from official ONS statistics.</p>
-      </div>
-      <div class="footer-col">
-        <h3 class="footer-label">Contact</h3>
-        <p class="footer-text"><a href="mailto:info@i20.co.uk">info@i20.co.uk</a></p>
-      </div>
-      <div class="footer-col">
-        <h3 class="footer-label">Data</h3>
-        <p class="footer-text">Sourced from the <a href="https://www.ons.gov.uk" target="_blank" rel="noopener">Office for National Statistics</a></p>
-      </div>
-      <div class="footer-bottom">
-        <span>&copy; <span id="year"></span> i20.co.uk</span>
-        <span>&middot;</span>
-        <a href="/terms.html">Terms</a>
-        <span>&middot;</span>
-        <a href="/privacy.html">Privacy</a>
-        <span>&middot;</span>
-        <a href="/cookies.html">Cookies</a>
-        <span>&middot;</span>
-        <a href="/sitemap.xml">Sitemap</a>
-        <span>&middot;</span>
-        <a href="/feed.xml">RSS</a>
-      </div>
+      <span>&copy; 2026 i20.co.uk</span><span>&middot;</span>
+      <a href="mailto:info@i20.co.uk">info@i20.co.uk</a><span>&middot;</span>
+      <span>Data from the <a href="https://www.ons.gov.uk" rel="noopener">Office for National Statistics</a></span><span>&middot;</span>
+      <a href="/terms.html">Terms</a><span>&middot;</span>
+      <a href="/privacy.html">Privacy</a><span>&middot;</span>
+      <a href="/cookies.html">Cookies</a><span>&middot;</span>
+      <a href="/sitemap.xml">Sitemap</a><span>&middot;</span>
+      <a href="/feed.xml">RSS</a>
     </div>
   </footer>
-  <script>
-    (function () {
-      "use strict";
-      var SECTOR_COLORS = {economy:"#1e3a5f",technology:"#0d9488",healthcare:"#e8634a",education:"#d97706",housing:"#2d8a56",politics:"#6C3483"};
-      var modal=document.getElementById("insight-modal"),modalStripe=document.getElementById("modal-stripe"),modalEyebrow=document.getElementById("modal-eyebrow"),modalTitle=document.getElementById("modal-title"),modalBody=document.getElementById("modal-body"),modalChartWrap=document.getElementById("modal-chart-wrap"),modalChartImg=document.getElementById("modal-chart-img"),closeBtn=document.getElementById("modal-close"),lastFocus=null;
-
-      function openInsight(num){
-        var source=document.getElementById("insight-"+num);
-        if(!source)return;
-        var sc=source.dataset.sectorClass||"economy",sn=source.dataset.sector||"Sector",color=SECTOR_COLORS[sc]||"#1e3a5f";
-        modalStripe.style.background=color;
-        modalEyebrow.textContent=sn;modalEyebrow.style.color=color;
-        modalTitle.textContent=document.getElementById("insight-"+num+"-title").textContent;
-        modalBody.innerHTML=document.getElementById("insight-"+num+"-content").innerHTML;
-        var fp=modalBody.querySelector("p:first-of-type");if(fp)fp.style.setProperty("--drop-color",color);
-        var cs=source.dataset.chart||"";
-        if(cs){modalChartWrap.style.display="";modalChartImg.src=cs;modalChartImg.onerror=function(){modalChartWrap.style.display="none"};}else{modalChartWrap.style.display="none";}
-        lastFocus=document.activeElement;modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.classList.add("modal-open");modal.scrollTop=0;var pageLink=document.getElementById("modal-page-link");if(pageLink){var slug=source.dataset.slug||"";pageLink.href=slug?"insights/"+slug+".html":"#";}
-        closeBtn.focus();
-      }
-      function closeInsight(){modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");document.body.classList.remove("modal-open");if(lastFocus)lastFocus.focus();}
-      document.querySelector(".dashboard").addEventListener("click",function(e){var c=e.target.closest(".card");if(c)openInsight(c.dataset.insight);});
-      document.querySelector(".dashboard").addEventListener("keydown",function(e){if(e.key!=="Enter"&&e.key!==" ")return;var c=e.target.closest(".card");if(c){e.preventDefault();openInsight(c.dataset.insight);}});
-      closeBtn.addEventListener("click",closeInsight);
-      modal.addEventListener("click",function(e){if(e.target===modal)closeInsight();});
-      document.addEventListener("keydown",function(e){if(e.key==="Escape"&&modal.classList.contains("is-open"))closeInsight();});
-      document.getElementById("year").textContent=new Date().getFullYear();
-    })();
-  </script>
 </body>
 </html>
