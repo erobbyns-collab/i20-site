@@ -61,7 +61,7 @@ INSIGHTS_DIR = os.path.join(ROOT, "insights")
 CHARTS_DIR = os.path.join(ROOT, "charts")
 SITE = "https://i20.co.uk"
 
-OPENAI_MODEL = "gpt-4o-mini"
+OPENAI_MODEL = os.environ.get("I20_MODEL", "gpt-4o-mini")
 OPENAI_TIMEOUT_SECONDS = 90
 HTTP_TIMEOUT_SECONDS = 25
 MAX_RETRIES = 3
@@ -436,6 +436,7 @@ def build_stats(topic, meta, rows):
     except ValueError:
         pass
 
+    recent = [(key - n * span, values[key - n * span]) for n in range(4, -1, -1) if key - n * span in values]
     d_prev = describe_change(kind, cur, prev)
     d_year = describe_change(kind, cur, year_ago)
     return {
@@ -448,6 +449,7 @@ def build_stats(topic, meta, rows):
         "year_dir": d_year[0], "year_short": d_year[1], "year_long": d_year[2],
         "high_text": fmt_value(kind, hi_v), "high_label": period_label(hi_k, span),
         "low_text": fmt_value(kind, lo_v), "low_label": period_label(lo_k, span),
+        "recent": [[period_label(k, span), fmt_value(kind, v)] for k, v in recent],
         "series_title": meta.get("Title", ""), "cdid": meta.get("CDID", ""),
         "dataset": meta.get("Source dataset ID", ""),
         "release_date": release, "next_release": meta.get("Next release", ""),
@@ -504,27 +506,36 @@ SYSTEM_PROMPT = (
     "You write for i20, an independent UK publication that explains official statistics on the day "
     "they are published. Readers are informed UK adults. Use British English spelling.\n\n"
     "You will be given a fact sheet for one new release from the Office for National Statistics. "
-    "Write a short news analysis of it.\n\n"
+    "Write a short news analysis of it, in the style of a good newspaper data reporter: plain, "
+    "concrete sentences, each one adding something new.\n\n"
     "Hard rules:\n"
     "1. The fact sheet is your only source of numbers. Do not state any figure, percentage, amount "
     "or date that is not in it. Do not invent quotes, surveys, forecasts, policy announcements or "
     "anyone's views.\n"
     "2. Describe each change exactly as the fact sheet does (up, down or unchanged, and by how much). "
     "Do not use dramatic words such as plummet, soar, surge, skyrocket, staggering or alarming.\n"
-    "3. Do not claim causes the data cannot show. You may discuss possible explanations, clearly "
+    "3. Only call something a trend, or say it is consistent or steady, if the recent comparable "
+    "periods in the fact sheet actually show that. If the figure rose and then fell, say so.\n"
+    "4. Do not claim causes the data cannot show. You may discuss possible explanations, clearly "
     "framed as possibilities.\n"
-    "4. Name periods exactly as the fact sheet does, for example 'July to September 2026'.\n"
-    "5. No headings, bullet points or markdown.\n\n"
+    "5. Name periods exactly as the fact sheet does, for example 'July to September 2026'.\n"
+    "6. Do not repeat a figure you have already given. Avoid filler such as 'it is important to "
+    "note', 'overall', 'in conclusion', 'landscape', 'navigate', 'remains to be seen' and "
+    "'notable'. No headings, bullet points or markdown.\n\n"
     "Return a JSON object with exactly these keys:\n"
-    '  "headline": 8 to 14 words. It must state the measure, the latest figure, and whether it rose, '
-    "fell or held steady.\n"
-    '  "description": one sentence of 120 to 160 characters for search results, saying what the '
-    "reader will learn.\n"
-    '  "paragraphs": an array of 4 to 6 paragraphs, 400 to 600 words in total. Open with what '
-    "happened. Then compare with the previous period and with a year earlier. Then use the five-year "
-    "range for context. Finish with what it means, using the angle given."
+    '  "headline": 7 to 13 words. Start with the plain words people search for (for example '
+    "'UK unemployment rate' or 'UK inflation'), then give the latest figure and whether it rose, "
+    "fell or held steady. No vague endings such as 'amid shifts' or 'reflecting changes'.\n"
+    '  "description": one sentence of 120 to 160 characters for search results. State the latest '
+    "figure and the most important comparison as a plain fact. Do not start with Explore, "
+    "Discover, Learn, Find out, This article or This analysis.\n"
+    '  "paragraphs": an array of 4 or 5 paragraphs, 300 to 450 words in total. Open with what '
+    "happened. Then compare with the previous period and a year earlier, using the recent periods "
+    "to describe the path honestly. Then give context from the five-year range. Finish with what it "
+    "means, using the angle given."
 )
 
+BANNED_DESC_START = re.compile(r"^(explore|discover|learn|find out|this article|this analysis)\b", re.I)
 BANNED_HEADLINE_WORDS = re.compile(r"\b(plummet\w*|soar\w*|surg\w*|skyrocket\w*|staggering|alarming|shock\w*|crash\w*)\b", re.I)
 NUMBER_RE = re.compile(r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?")
 
@@ -549,6 +560,9 @@ def fact_sheet(topic, stats, latest):
             f"A year earlier ({stats['year_label']}): {stats['year_text']}. "
             f"Change over the year: {stats['year_long']}.",
         ]
+    if stats.get("recent"):
+        lines.append("Recent comparable periods, oldest first: "
+                     + "; ".join(f"{lbl}: {val}" for lbl, val in stats["recent"]) + ".")
     lines += [
         f"Five-year high: {stats['high_text']} ({stats['high_label']}). "
         f"Five-year low: {stats['low_text']} ({stats['low_label']}).",
@@ -598,12 +612,14 @@ def check_draft(topic, stats, draft, allowed):
 
     if not headline or not desc or not paras:
         return ["missing headline, description or paragraphs"]
-    if not 4 <= len(paras) <= 6:
-        problems.append(f"needs 4 to 6 paragraphs, got {len(paras)}")
-    if not 350 <= words <= 750:
-        problems.append(f"needs 400 to 600 words, got {words}")
+    if not 3 <= len(paras) <= 6:
+        problems.append(f"needs 4 or 5 paragraphs, got {len(paras)}")
+    if not 260 <= words <= 520:
+        problems.append(f"needs 300 to 450 words, got {words}")
     if not 90 <= len(desc) <= 180:
         problems.append(f"description should be 120 to 160 characters, got {len(desc)}")
+    if BANNED_DESC_START.search(desc):
+        problems.append("description must state the figure as a fact, not start with Explore/Discover/Learn")
     if BANNED_HEADLINE_WORDS.search(headline + " " + desc):
         problems.append("headline or description uses a dramatic word that rule 2 forbids")
     if re.search(r"\b(HEADLINE|DESCRIPTION|ARTICLE)\s*:", " ".join([headline, desc] + paras)):
@@ -619,9 +635,13 @@ def check_draft(topic, stats, draft, allowed):
         if topic["kind"] == "count_k":
             targets |= {round(stats["value"] * 1000), round(stats["value"], 0),
                         round(stats["value"] / 1000, 1), round(stats["value"] / 1000, 2)}
-        if not any(round(n, 2) in targets or round(n, 1) in targets or round(n) in targets
-                   for n in numbers_in(headline)):
+        def has_target(text):
+            return any(round(n, 2) in targets or round(n, 1) in targets or round(n) in targets
+                       for n in numbers_in(text))
+        if not has_target(headline):
             problems.append(f"headline must state the latest figure ({stats['value_text']})")
+        if not has_target(desc):
+            problems.append(f"description must state the latest figure ({stats['value_text']})")
     return problems
 
 
@@ -667,10 +687,10 @@ def fake_draft(topic, s):
         "description": (f"Test article: {topic['measure'].lower()} was {s['value_text']} in "
                         f"{s['period_label']}. What changed and what it means.")[:158],
         "paragraphs": [
-            f"{topic['measure']} was {s['value_text']} in {s['period_label']}. " + filler * 4,
-            f"That is {s['prev_long']} on {s['prev_label']}, when it was {s['prev_text']}. " + filler * 4,
-            f"A year earlier, in {s['year_label']}, it was {s['year_text']}. " + filler * 4,
-            f"Over five years it has ranged from {s['low_text']} to {s['high_text']}. " + filler * 4,
+            f"{topic['measure']} was {s['value_text']} in {s['period_label']}. " + filler * 3,
+            f"That is {s['prev_long']} on {s['prev_label']}, when it was {s['prev_text']}. " + filler * 3,
+            f"A year earlier, in {s['year_label']}, it was {s['year_text']}. " + filler * 3,
+            f"Over five years it has ranged from {s['low_text']} to {s['high_text']}. " + filler * 3,
         ],
     }
 
@@ -1094,7 +1114,9 @@ def main(argv):
         return 0
 
     fetched = {}
-    for t in TOPICS:
+    for i, t in enumerate(TOPICS):
+        if i:
+            time.sleep(1.5)  # ONS rate-limits bursts of requests
         s = fetch_topic(t)
         if s:
             fetched[t["id"]] = s
