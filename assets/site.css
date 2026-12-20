@@ -72,7 +72,7 @@ a{color:inherit}
 
 /* About + footer */
 .about-section{max-width:1240px;margin:0 auto;padding:1rem 1.5rem 0}
-.about-inner{border-top:1px solid var(--border-rule);padding-top:2.5rem;max-width:680px}
+.about-inner{border-top:1px solid var(--border-rule);padding-top:2.5rem}
 .about-heading{font-family:var(--font-display);font-weight:700;font-size:1.4rem;letter-spacing:-.02em;margin-bottom:.75rem}
 .about-text{font-family:var(--font-body);font-size:.98rem;line-height:1.7;color:var(--text-secondary);margin-bottom:.75rem}
 .site-footer{max-width:1240px;margin:0 auto;padding:2.5rem 1.5rem 3rem;font-size:.78rem;color:var(--text-muted)}
