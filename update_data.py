@@ -689,7 +689,9 @@ def check_draft(topic, stats, draft, allowed):
             problems.append(f"says '{m.group(0)}', but the recent periods went up and down; "
                             "describe the path as given in the fact sheet")
     if stats["prev_dir"] != "unchanged":
-        m = STEADY_WORDS.search(headline + " " + desc)
+        # For GDP, "flat" describes the economy (no growth), not the growth rate, so allow it
+        m = STEADY_WORDS.search(re.sub(r"\bflat at\b", "", headline + " " + desc, flags=re.I)
+                                if topic["kind"] == "growth" else headline + " " + desc)
         if m:
             problems.append(f"headline or description says '{m.group(0)}', but the figure changed "
                             f"({stats['prev_long']} on the previous period)")
