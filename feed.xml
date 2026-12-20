@@ -1,176 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>i20 — 20 insights reshaping the modern UK</title>
-    <link>https://i20.co.uk</link>
-    <description>Twenty weekly data-driven briefings across the economy, technology, healthcare, education, housing and politics — powered by official UK statistics.</description>
+    <title>i20 — UK jobs, pay and prices, explained from official data</title>
+    <link>https://i20.co.uk/</link>
+    <description>Plain-English analysis of new Office for National Statistics releases, published the morning each figure lands.</description>
     <language>en-gb</language>
-    <lastBuildDate>2026-12-14T23:38:25Z</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 14:45:39 +0000</lastBuildDate>
     <atom:link href="https://i20.co.uk/feed.xml" rel="self" type="application/rss+xml"/>
-    <image>
-      <url>https://i20.co.uk/google-news-logo.png</url>
-      <title>i20</title>
-      <link>https://i20.co.uk</link>
-    </image>
+    <image><url>https://i20.co.uk/google-news-logo.png</url><title>i20</title><link>https://i20.co.uk/</link></image>
     <item>
-      <title>UK High-Street Bank Closures Surge Amid 0.7% GDP Growth</title>
-      <link>https://i20.co.uk/insights/high-street-bank-deserts.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/high-street-bank-deserts.html</guid>
-      <description>UK GDP quarter-on-quarter growth (%): 0.7 (2026 Q3). Weekly analysis of High-street bank branch closures and banking deserts.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Economy</category>
+      <title>Annual change in rents falls to 4.1% in November 2026</title>
+      <link>https://i20.co.uk/insights/uk-rent-inflation-november-2026.html</link>
+      <guid isPermaLink="true">https://i20.co.uk/insights/uk-rent-inflation-november-2026.html</guid>
+      <description>This article analyses the latest rent changes, comparing them to previous periods and what it means for renters.</description>
+      <pubDate>Sun, 20 Dec 2026 14:45:39 +0000</pubDate>
+      <category>Rents</category>
     </item>
     <item>
-      <title>Economic Inactivity at 20.8%: A Warning for UK Democracy</title>
-      <link>https://i20.co.uk/insights/the-turnout-crisis.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/the-turnout-crisis.html</guid>
-      <description>UK economic inactivity rate, ages 16-64 (%): 20.8 (2026 AUG). Weekly analysis of Declining voter turnout and democratic disengagement.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Politics</category>
+      <title>Job vacancies in health and social work hold steady at 124,000</title>
+      <link>https://i20.co.uk/insights/uk-health-and-social-care-vacancies-august-to-october-2026.html</link>
+      <guid isPermaLink="true">https://i20.co.uk/insights/uk-health-and-social-care-vacancies-august-to-october-2026.html</guid>
+      <description>Explore the latest job vacancy figures in health and social work and their implications for recruitment pressures in the sector.</description>
+      <pubDate>Sun, 20 Dec 2026 14:45:27 +0000</pubDate>
+      <category>Health and care staffing</category>
     </item>
     <item>
-      <title>London and South East Lead UK with 0.7% GDP Growth in Q3</title>
-      <link>https://i20.co.uk/insights/regional-productivity-divide.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/regional-productivity-divide.html</guid>
-      <description>UK GDP quarter-on-quarter growth (%): 0.7 (2026 Q3). Weekly analysis of Regional productivity gap between London/SE and other UK regions.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Economy</category>
+      <title>Long-term sickness inactivity falls to 2,697,000 in July to September 2026</title>
+      <link>https://i20.co.uk/insights/uk-long-term-sickness-inactivity-july-to-september-2026.html</link>
+      <guid isPermaLink="true">https://i20.co.uk/insights/uk-long-term-sickness-inactivity-july-to-september-2026.html</guid>
+      <description>Explore the implications of the decline in long-term sickness-related inactivity for the workforce and healthcare systems.</description>
+      <pubDate>Sun, 20 Dec 2026 14:45:15 +0000</pubDate>
+      <category>Too ill to work</category>
     </item>
     <item>
-      <title>UK Employment Rate Hits 75.4% Amid Gig Economy Pension Crisis</title>
-      <link>https://i20.co.uk/insights/gig-economy-pension-void.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/gig-economy-pension-void.html</guid>
-      <description>UK employment rate, ages 16-64 (%): 75.4 (2026 AUG). Weekly analysis of Gig economy workers lacking pension provision.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Economy</category>
+      <title>Monthly GDP growth remains unchanged at 0.0% in October 2026</title>
+      <link>https://i20.co.uk/insights/uk-gdp-growth-october-2026.html</link>
+      <guid isPermaLink="true">https://i20.co.uk/insights/uk-gdp-growth-october-2026.html</guid>
+      <description>This analysis reviews the implications of the unchanged GDP growth figure for October 2026 in the context of recent economic trends.</description>
+      <pubDate>Sun, 20 Dec 2026 14:45:03 +0000</pubDate>
+      <category>The economy</category>
     </item>
     <item>
-      <title>Rural Broadband Connectivity: A 0.7% Growth in Digital Access Needed</title>
-      <link>https://i20.co.uk/insights/rural-broadband-last-mile.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/rural-broadband-last-mile.html</guid>
-      <description>UK GDP quarter-on-quarter growth (%): 0.7 (2026 Q3). Weekly analysis of Rural broadband connectivity and the digital divide.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Technology</category>
+      <title>CPI annual inflation rate holds steady at 3.6% in November 2026</title>
+      <link>https://i20.co.uk/insights/uk-inflation-rate-november-2026.html</link>
+      <guid isPermaLink="true">https://i20.co.uk/insights/uk-inflation-rate-november-2026.html</guid>
+      <description>Explore the implications of the unchanged CPI inflation rate for households and the Bank of England&#x27;s monetary policy.</description>
+      <pubDate>Sun, 20 Dec 2026 14:44:47 +0000</pubDate>
+      <category>Inflation</category>
     </item>
     <item>
-      <title>Digital-Only Services Risk Widening Gap for 20.8% of UK Workforce</title>
-      <link>https://i20.co.uk/insights/digital-only-by-default.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/digital-only-by-default.html</guid>
-      <description>UK economic inactivity rate, ages 16-64 (%): 20.8 (2026 AUG). Weekly analysis of Government services going digital-only, excluding vulnerable groups.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Technology</category>
+      <title>Annual pay growth at 3.3% in August to October 2026, down from 3.9%</title>
+      <link>https://i20.co.uk/insights/uk-wage-growth-august-to-october-2026.html</link>
+      <guid isPermaLink="true">https://i20.co.uk/insights/uk-wage-growth-august-to-october-2026.html</guid>
+      <description>Explore the latest pay growth figures and their implications in relation to inflation in the UK economy.</description>
+      <pubDate>Sun, 20 Dec 2026 14:44:31 +0000</pubDate>
+      <category>Pay growth</category>
     </item>
     <item>
-      <title>UK Job Vacancies Plummet to 690, Sparking Concerns Over AI Impact</title>
-      <link>https://i20.co.uk/insights/ai-and-the-entry-level-job.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/ai-and-the-entry-level-job.html</guid>
-      <description>UK job vacancies, total (thousands): 690.0 (2026 SEP). Weekly analysis of AI displacing entry-level and graduate jobs.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Technology</category>
+      <title>Redundancy rate rises to 4.1 per 1,000 employees in latest period</title>
+      <link>https://i20.co.uk/insights/uk-redundancy-rate-july-to-september-2026.html</link>
+      <guid isPermaLink="true">https://i20.co.uk/insights/uk-redundancy-rate-july-to-september-2026.html</guid>
+      <description>This analysis reveals the redundancy rate&#x27;s changes and implications for job security in the UK.</description>
+      <pubDate>Sun, 20 Dec 2026 14:44:19 +0000</pubDate>
+      <category>Redundancies</category>
     </item>
     <item>
-      <title>UK GDP Growth Hits 0.7% Amidst Data Centre Expansion Surge</title>
-      <link>https://i20.co.uk/insights/britains-data-centre-boom.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/britains-data-centre-boom.html</guid>
-      <description>UK GDP quarter-on-quarter growth (%): 0.7 (2026 Q3). Weekly analysis of UK data centre expansion and digital infrastructure growth.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Technology</category>
+      <title>Total UK job vacancies decline to 704,000 in August to October 2026</title>
+      <link>https://i20.co.uk/insights/uk-job-vacancies-august-to-october-2026.html</link>
+      <guid isPermaLink="true">https://i20.co.uk/insights/uk-job-vacancies-august-to-october-2026.html</guid>
+      <description>Explore the latest trends in UK job vacancies and their implications for job seekers and employers.</description>
+      <pubDate>Sun, 20 Dec 2026 14:44:07 +0000</pubDate>
+      <category>Job vacancies</category>
     </item>
     <item>
-      <title>Dental Care Crisis Deepens as Inflation Hits 3.7% in October</title>
-      <link>https://i20.co.uk/insights/nhs-dentistry-deserts.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/nhs-dentistry-deserts.html</guid>
-      <description>CPIH annual inflation rate (%): 3.7 (2026 OCT). Weekly analysis of NHS dental deserts and access to dental care.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Healthcare</category>
+      <title>Unemployment rate decreases to 4.7% in July to September 2026</title>
+      <link>https://i20.co.uk/insights/uk-unemployment-rate-july-to-september-2026.html</link>
+      <guid isPermaLink="true">https://i20.co.uk/insights/uk-unemployment-rate-july-to-september-2026.html</guid>
+      <description>Learn about the latest unemployment rate and its implications for job seekers in the current market.</description>
+      <pubDate>Sun, 20 Dec 2026 14:43:55 +0000</pubDate>
+      <category>Unemployment</category>
     </item>
     <item>
-      <title>20.8% Economic Inactivity Sparks 8am GP Appointment Crisis</title>
-      <link>https://i20.co.uk/insights/the-eight-am-gp-scramble.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/the-eight-am-gp-scramble.html</guid>
-      <description>UK economic inactivity rate, ages 16-64 (%): 20.8 (2026 AUG). Weekly analysis of The 8am GP appointment scramble and primary care access.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Healthcare</category>
+      <title>Tech job vacancies increase to 38,000, up by 2,000</title>
+      <link>https://i20.co.uk/insights/uk-tech-job-vacancies-august-to-october-2026.html</link>
+      <guid isPermaLink="true">https://i20.co.uk/insights/uk-tech-job-vacancies-august-to-october-2026.html</guid>
+      <description>Discover the latest trends in tech hiring as job vacancies in information and communication rise to 38,000.</description>
+      <pubDate>Sun, 20 Dec 2026 14:43:45 +0000</pubDate>
+      <category>Tech hiring</category>
     </item>
     <item>
-      <title>UK Faces Record 690,000 Job Vacancies Amid Social Care Crisis</title>
-      <link>https://i20.co.uk/insights/social-care-workforce-gap.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/social-care-workforce-gap.html</guid>
-      <description>UK job vacancies, total (thousands): 690.0 (2026 SEP). Weekly analysis of Social care workforce shortages and recruitment crisis.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Healthcare</category>
-    </item>
-    <item>
-      <title>Economic Inactivity Hits 20.8% Amid Rising Long-term Sickness</title>
-      <link>https://i20.co.uk/insights/too-ill-to-work.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/too-ill-to-work.html</guid>
-      <description>UK economic inactivity rate, ages 16-64 (%): 20.8 (2026 AUG). Weekly analysis of Long-term sickness keeping people out of the workforce.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Healthcare</category>
-    </item>
-    <item>
-      <title>Rising 4.6% Unemployment Rate Raises Questions on AI and Education Divide</title>
-      <link>https://i20.co.uk/insights/ai-state-school-divide.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/ai-state-school-divide.html</guid>
-      <description>UK unemployment rate, ages 16+ (%): 4.6 (2026 AUG). Weekly analysis of AI in education and the state-school vs private-school divide.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Education</category>
-    </item>
-    <item>
-      <title>Persistent School Absences Drive UK Economic Inactivity to 20.8%</title>
-      <link>https://i20.co.uk/insights/persistent-absence-generation.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/persistent-absence-generation.html</guid>
-      <description>UK economic inactivity rate, ages 16-64 (%): 20.8 (2026 AUG). Weekly analysis of Persistent school absence and its generational effects.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Education</category>
-    </item>
-    <item>
-      <title>Nearly 700,000 Job Vacancies Signal Education Sector&#x27;s Teacher Exodus</title>
-      <link>https://i20.co.uk/insights/teacher-retention-cliff.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/teacher-retention-cliff.html</guid>
-      <description>UK job vacancies, total (thousands): 690.0 (2026 SEP). Weekly analysis of Teacher retention crisis and experienced staff leaving.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Education</category>
-    </item>
-    <item>
-      <title>SEND Funding Crisis Deepens Amid 3.7% Inflation Pressure</title>
-      <link>https://i20.co.uk/insights/send-funding-squeeze.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/send-funding-squeeze.html</guid>
-      <description>CPIH annual inflation rate (%): 3.7 (2026 OCT). Weekly analysis of SEND funding shortfall and pressure on local authorities.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Education</category>
-    </item>
-    <item>
-      <title>Over 50s Face 3.7% Inflation While Stuck in Rental Crisis</title>
-      <link>https://i20.co.uk/insights/generation-rent-at-fifty.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/generation-rent-at-fifty.html</guid>
-      <description>CPIH annual inflation rate (%): 3.7 (2026 OCT). Weekly analysis of Older private renters and the generation stuck renting past 50.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Housing</category>
-    </item>
-    <item>
-      <title>Public Trust in Westminster Plummets Amid 3.7% Inflation Rate</title>
-      <link>https://i20.co.uk/insights/trust-in-westminster.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/trust-in-westminster.html</guid>
-      <description>CPIH annual inflation rate (%): 3.7 (2026 OCT). Weekly analysis of Public trust in Westminster and Parliament.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Politics</category>
-    </item>
-    <item>
-      <title>Rising Unemployment Fuels Surge in Children in Temporary Accommodation</title>
-      <link>https://i20.co.uk/insights/childhoods-in-temporary-accommodation.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/childhoods-in-temporary-accommodation.html</guid>
-      <description>UK unemployment rate, ages 16+ (%): 4.6 (2026 AUG). Weekly analysis of Children living in temporary accommodation.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Housing</category>
-    </item>
-    <item>
-      <title>Empty Homes Persist as UK GDP Grows by 0.7% in Q3 2026</title>
-      <link>https://i20.co.uk/insights/empty-homes-paradox.html</link>
-      <guid isPermaLink="true">https://i20.co.uk/insights/empty-homes-paradox.html</guid>
-      <description>UK GDP quarter-on-quarter growth (%): 0.7 (2026 Q3). Weekly analysis of Empty homes across the UK while housing demand rises.</description>
-      <pubDate>2026-12-14T23:38:25Z</pubDate>
-      <category>Housing</category>
+      <title>Youth unemployment rate decreases to 14.9%, reflecting job market shifts</title>
+      <link>https://i20.co.uk/insights/uk-youth-unemployment-rate-july-to-september-2026.html</link>
+      <guid isPermaLink="true">https://i20.co.uk/insights/uk-youth-unemployment-rate-july-to-september-2026.html</guid>
+      <description>Explore the latest youth unemployment rate and its implications for entry-level jobs amid evolving employer practices and economic conditions.</description>
+      <pubDate>Sun, 20 Dec 2026 14:43:32 +0000</pubDate>
+      <category>AI and the entry-level job</category>
     </item>
   </channel>
 </rss>
